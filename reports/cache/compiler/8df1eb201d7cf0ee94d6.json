@@ -1,0 +1,37 @@
+{
+ "sentence": "Looking 0 to 45 days ahead, if the cheapest competitor is above our rate and we're over 70% booked, raise by \u20ac10.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when cheapest competitor above us and >70% booked",
+  "conditions": [
+   {
+    "metric": "comp_min",
+    "op": ">",
+    "right": {
+     "metric": "own_rate"
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "const": 70
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 10
+  },
+  "min_lead": 0,
+  "max_lead": 45
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 129,
+  "output": 304,
+  "cache_read": 3849
+ }
+}

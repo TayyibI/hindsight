@@ -1,0 +1,46 @@
+recorded Flag any date in the next 60 days where our rate i
+recorded If pickup over the last week is above 12 rooms for
+recorded Flag dates 7 to 45 days out that are already over 
+recorded Flag dates that end up selling out where we're bel
+wrote web/demo.html 509 KB
+1 True
+2 True
+3 True
+4 True
+5 True
+6 True
+7 True
+8 True
+9 True
+10 True
+11 True
+12 True
+13 True
+14 True
+15 True
+16 True
+17 True
+18 True
+19 True
+20 True
+21 True
+22 True
+23 True
+24 True
+25 True
+26 True
+27 True
+28 True
+29 True
+30 True
+31 True
+32 True
+33 True
+34 True
+35 True
+36 True
+37 True
+38 True
+39 True
+40 True
+E9 40 / 40 clean first time; 0 fallbacks

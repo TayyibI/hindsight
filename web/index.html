@@ -1,0 +1,363 @@
+<title>Hindsight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a morning sheet. Agent rule sentence -> compiled rule -> the receipt (live vs naive) -> a year of
+   06:00 runs as a strip you can click into -> the tightened rule judged on unseen months. */
+:root {
+  --bg: #f3f5f7; --panel: #ffffff; --ink: #14202b; --muted: #5b6b78; --line: #d8dfe5;
+  --accent: #c2410c; --accent-soft: #fde7da;
+  --right: #15803d; --wrong: #b91c1c; --sold: #8a96a1; --marginal: #c9d2da; --hit: #15803d; --miss: #b91c1c;
+  --code: #eef2f5;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f161c; --panel: #172129; --ink: #e6edf2; --muted: #93a3b0; --line: #2a3742;
+  --accent: #fb8a4c; --accent-soft: #3b2216; --right: #4ade80; --wrong: #f87171; --sold: #6b7884; --marginal: #3a4752;
+  --hit: #4ade80; --miss: #f87171; --code: #10181e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f161c; --panel: #172129; --ink: #e6edf2; --muted: #93a3b0; --line: #2a3742;
+  --accent: #fb8a4c; --accent-soft: #3b2216; --right: #4ade80; --wrong: #f87171; --sold: #6b7884; --marginal: #3a4752;
+  --hit: #4ade80; --miss: #f87171; --code: #10181e; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+header { display: grid; gap: 6px }
+h1 { font: 800 clamp(34px, 6vw, 56px)/0.95 var(--display); font-stretch: 72%; letter-spacing: -0.01em; margin: 0; text-wrap: balance }
+h1 em { font-style: normal; color: var(--accent) }
+.lede { color: var(--muted); max-width: 68ch; margin: 0 }
+h2 { font: 600 15px/1.2 var(--body); color: var(--muted); margin: 0 }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0 }
+.flow-row { display: flex; gap: 10px; flex-wrap: wrap }
+textarea { flex: 1 1 420px; min-width: 0; font: 16px/1.45 var(--body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; resize: vertical; min-height: 64px }
+button, select { font: 600 14px var(--body); border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 9px 14px; cursor: pointer }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff }
+button:focus-visible, select:focus-visible, textarea:focus-visible, .dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+button:disabled { opacity: .55; cursor: wait }
+.examples { display: flex; gap: 8px; flex-wrap: wrap }
+.chip { font: 500 13px var(--body); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; color: var(--ink) }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft) }
+.rule { font: 14px/1.6 var(--mono); background: var(--code); border-radius: 4px; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap }
+.notes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none }
+.notes li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 14px }
+.tag { font: 600 12px/1.9 var(--body); border-radius: 3px; text-align: center; height: fit-content }
+.tag.amb { background: var(--code); color: var(--muted) } .tag.inj { background: var(--accent-soft); color: var(--accent) }
+.tag.warn { background: var(--code); color: var(--wrong) } .tag.ref { background: var(--wrong); color: #fff }
+.receipt { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.col { border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: grid; gap: 10px; min-width: 0 }
+.col.live { border-color: var(--ink) }
+.col h3 { margin: 0; font: 700 20px/1.1 var(--display); font-stretch: 85% }
+.col p { margin: 0; color: var(--muted); font-size: 13px }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14px; margin: 0 }
+.kv dt { color: var(--muted) } .kv dd { margin: 0; font: 500 14px var(--mono); font-variant-numeric: tabular-nums; text-align: right }
+.big { font: 800 40px/1 var(--display); font-stretch: 75%; font-variant-numeric: tabular-nums }
+.gap-note { background: var(--accent-soft); border-radius: 4px; padding: 10px 12px; font-size: 14px }
+.strip-wrap { overflow-x: auto }
+svg text { fill: var(--muted); font: 11px var(--body) }
+.dot { cursor: pointer }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted) }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c) }
+.drill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px }
+details summary { cursor: pointer; font-weight: 600; font-size: 14px }
+pre.sql { font: 12px/1.5 var(--mono); background: var(--code); padding: 10px; border-radius: 4px; overflow-x: auto; margin: 6px 0 0 }
+table { border-collapse: collapse; font-size: 13px; width: 100% }
+th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums }
+th:first-child, td:first-child { text-align: left }
+.verdict { font-size: 16px; line-height: 1.6; max-width: 70ch; margin: 0 }
+.muted { color: var(--muted) } .small { font-size: 13px }
+.status { font-size: 14px; color: var(--muted); min-height: 1.5em }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 4px }
+.night { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.cell { border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0 }
+.cell h3 { margin: 0; font: 600 13px/1.2 var(--body); color: var(--muted) }
+.cell .v { font: 800 30px/1 var(--display); font-stretch: 75%; font-variant-numeric: tabular-nums }
+.cell p { margin: 0; font-size: 13px } .cell.naive { background: var(--code) }
+.pill { display: inline-block; font: 600 12px/1.8 var(--body); padding: 0 8px; border-radius: 3px; color: #fff }
+.gate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+@media (max-width: 720px) { .receipt, .drill, .night, .gate { grid-template-columns: 1fr } .notes li { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: no-preference) { .dot { transition: r .15s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Hindsight</h1>
+    <p class="lede">Write an agent rule in plain English. See what it would have flagged every morning last year, using only what the hotel knew at 06:00.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="h-flow">
+    <h2 id="h-flow">Agent rule</h2>
+    <div class="examples" id="examples"></div>
+    <div class="flow-row">
+      <textarea id="sentence" aria-label="Agent rule in plain English"></textarea>
+      <div style="display:grid;gap:8px;align-content:start">
+        <select id="hotel" aria-label="Hotel" hidden><option value="real">Real Lisbon city hotel (bookings only)</option><option value="sim">Simulated test hotel</option></select>
+        <button class="primary" id="run">Replay the year</button>
+      </div>
+    </div>
+    <div class="status" id="status" role="status"></div>
+  </section>
+
+  <section class="panel" id="p-rule" hidden aria-labelledby="h-rule">
+    <h2 id="h-rule">How the AI read it</h2>
+    <div class="rule" id="rule"></div>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <section class="panel" id="p-receipt" hidden aria-labelledby="h-receipt">
+    <h2 id="h-receipt">Result</h2>
+    <div class="receipt" id="receipt"></div>
+    <div class="gap-note" id="gapnote"></div>
+  </section>
+
+  <section class="panel" id="p-strip" hidden aria-labelledby="h-strip">
+    <h2 id="h-strip">Every call · click a dot</h2>
+    <div class="legend" id="legend"></div>
+    <div class="strip-wrap"><svg id="strip" role="img" aria-label="Calls by morning"></svg></div>
+  </section>
+
+  <section class="panel" id="p-drill" hidden aria-labelledby="h-drill">
+    <h2 id="h-drill">One morning</h2>
+    <div id="drill"></div>
+  </section>
+
+  <section class="panel" id="p-gate" hidden aria-labelledby="h-gate">
+    <h2 id="h-gate">Before it goes live</h2>
+    <div class="gate" id="gate"></div>
+  </section>
+
+  <section class="panel" id="p-tight" hidden aria-labelledby="h-tight">
+    <h2 id="h-tight">Tightened</h2>
+    <div id="tight"></div>
+  </section>
+
+  <footer>
+    <span>Every number on this page comes from 79,330 real bookings at a city hotel in Lisbon, 2015–17 (Antonio, Almeida &amp; Nunes, 2019, CC BY 4.0).</span>
+    <span><a href="https://github.com/TayyibI/hindsight" style="color:inherit">github.com/TayyibI/hindsight</a></span>
+  </footer>
+</div>
+
+<script>
+const STATIC = window.HINDSIGHT_DATA || null;
+const $ = id => document.getElementById(id);
+const EXAMPLES = (STATIC && STATIC.flows.map(f => f.sentence)) || [
+  "Flag dates 7 to 45 days out that are already over 85% on the books.",
+  "For dates 60 to 120 days out, flag anything already above 30% on the books.",
+  "Alert me if any date 15 to 45 days out is 8 points or more behind STLY.",
+  "Flag dates that end up selling out where we're below the comp median."
+];
+const fmtEUR = v => (v < 0 ? "−€" : "€") + Math.abs(Math.round(v)).toLocaleString("en-IE");
+const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
+const GRADE = { right: "var(--right)", wrong: "var(--wrong)", "sold out": "var(--sold)", marginal: "var(--marginal)" };
+let current = null;
+
+function chips() {
+  const box = $("examples"); box.innerHTML = "";
+  EXAMPLES.forEach((s, i) => {
+    const b = document.createElement("button"); b.className = "chip"; b.type = "button";
+    b.textContent = s.length > 64 ? s.slice(0, 62) + "…" : s; b.title = s;
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => { $("sentence").value = s; [...box.children].forEach(c => c.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); if (STATIC) run(); };
+    box.appendChild(b);
+  });
+}
+
+async function api(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error((await r.text()).slice(0, 300));
+  return r.json();
+}
+
+async function run() {
+  const sentence = $("sentence").value.trim(); if (!sentence) return;
+  const hotel = $("hotel").value;
+  $("run").disabled = true;
+  ["p-rule", "p-receipt", "p-strip", "p-drill", "p-gate", "p-tight"].forEach(id => $(id).hidden = true);
+  try {
+    let c, r;
+    if (STATIC) {
+      const f = STATIC.flows.find(f => f.sentence === sentence && f.hotel === hotel) || STATIC.flows.find(f => f.sentence === sentence);
+      if (!f) { $("status").textContent = "This page has four recorded rules, all on real bookings. Pick one above."; return; }
+      $("hotel").value = f.hotel; c = f.compiled; r = f.replay; current = f;
+    } else {
+      $("status").textContent = "Compiling…";
+      c = await api("/api/compile", { sentence, hotel });
+      showRule(c);
+      if (c.status !== "ok" || !c.valid) { $("status").textContent = ""; return; }
+      $("status").textContent = "Replaying 365 mornings, twice: as it would have run, and naively…";
+      r = await api("/api/replay", { rule: c.rule, hotel });
+      current = { compiled: c, replay: r, hotel, drills: {} };
+    }
+    showRule(c);
+    if (r && r.ok) { showReceipt(r, c); showStrip(r); showGate(r, c); showTight(r); }
+    $("status").textContent = "";
+  } catch (e) { $("status").textContent = "Something failed: " + e.message; }
+  finally { $("run").disabled = false; }
+}
+
+function showRule(c) {
+  $("p-rule").hidden = false;
+  const notes = $("notes"); notes.innerHTML = "";
+  const add = (cls, label, text) => { const li = document.createElement("li"); li.innerHTML = `<span class="tag ${cls}">${label}</span><span></span>`; li.lastChild.textContent = text; notes.appendChild(li); };
+  if (c.status !== "ok") {
+    $("rule").textContent = c.status === "refused" ? "Refused: this needs data a 06:00 run can’t have." : "Not compiled.";
+    add("ref", "Refused", (c.reason || "").split(". ")[0] + ".");
+    return;
+  }
+  $("rule").textContent = c.final_text || c.rule_text;
+  (c.errors || []).forEach(e => add("ref", "refused", e));
+  (c.ambiguities || []).slice(0, 2).forEach(a => add("amb", "Read as", `“${a.term}” → ${a.chosen.length > 70 ? a.chosen.split(/[(,;]/)[0].trim() : a.chosen}`));
+  (c.injected || []).forEach(t => add("inj", "Added", t));
+  (c.warnings || []).forEach(t => add("warn", "Check", t));
+}
+
+function receiptCol(s, live, isRate, hotel) {
+  const rows = [["Calls", s.episodes]];
+  if (isRate && s.truth_eur != null) rows.push(["Gained €150+", s.right], ["Lost €50+", s.wrong], ["Date already full", s["sold out"]], ["If you acted on all", fmtEUR(s.truth_eur)]);
+  if (!isRate && s.hits != null) rows.push(["Came true", s.hits]);
+  const ci = s.precision_ci95 ? `${pct(s.precision_ci95[0])}–${pct(s.precision_ci95[1])}` : "";
+  return `<div class="col ${live ? "live" : ""}"><h3>${live ? "As it would have run" : "Naive backtest"}</h3>
+    <p>${live ? "Only data recorded before 06:00" : "Reads today's database"}</p>
+    <div class="big">${pct(s.precision)}</div><p>${isRate ? "of calls right" : "of calls came true"}${ci ? ` · 95% range ${ci}` : ""}</p>
+    <dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>`;
+}
+
+function showReceipt(r, c) {
+  $("p-receipt").hidden = false;
+  const isRate = c.rule && ["raise_rate", "lower_rate"].includes(c.rule.action.kind);
+  $("receipt").innerHTML = receiptCol(r.fenced, true, isRate) + receiptCol(r.naive, false, isRate);
+  const f = r.fenced, n = r.naive;
+  let note;
+  if (isRate && f.truth_eur != null) {
+    note = `Reading today's data, you'd think <b>${pct(n.precision)}</b> right. It was <b>${pct(f.precision)}</b>.`;
+  } else {
+    note = `Reading today's data, you'd think <b>${pct(n.precision)}</b> came true. It was <b>${pct(f.precision)}</b>.`;
+  }
+  $("gapnote").innerHTML = note;
+}
+
+function showStrip(r) {
+  $("p-strip").hidden = false;
+  const eps = r.episodes, svg = $("strip");
+  const W = 1000, H = 230, pad = { l: 40, r: 10, t: 10, b: 28 };
+  const d0 = new Date(r.window[0]), d1 = new Date(r.window[1]);
+  const days = (d1 - d0) / 864e5;
+  const maxLead = Math.max(30, ...eps.map(e => e.lead));
+  const x = d => pad.l + (new Date(d) - d0) / 864e5 / days * (W - pad.l - pad.r);
+  const y = L => H - pad.b - L / maxLead * (H - pad.t - pad.b);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.style.width = "100%"; svg.style.minWidth = "720px"; svg.style.height = "auto";
+  let g = "";
+  for (let L = 0; L <= maxLead; L += maxLead > 60 ? 30 : 15) g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(L)}" y2="${y(L)}" stroke="var(--line)"/><text x="${pad.l - 6}" y="${y(L) + 4}" text-anchor="end">${L}d</text>`;
+  for (let m = 0; m < 13; m++) { const d = new Date(d0); d.setMonth(d0.getMonth() + m, 1); if (d > d1) break;
+    g += `<text x="${x(d)}" y="${H - 8}">${d.toLocaleString("en-IE", { month: "short" })}</text>`; }
+  const isRate = eps.length && eps[0].grade !== undefined;
+  const color = e => isRate ? GRADE[e.grade] || "var(--marginal)" : (e.hit ? "var(--hit)" : "var(--miss)");
+  const order = [...eps.keys()].sort((a, b) => (eps[a].grade === "marginal") - (eps[b].grade === "marginal")).reverse();
+  for (const i of order) { const e = eps[i];
+    g += `<circle class="dot" tabindex="0" data-i="${i}" cx="${x(e.run_date).toFixed(1)}" cy="${y(e.lead).toFixed(1)}" r="${isRate && e.grade === "marginal" ? 2.6 : 3.6}" fill="${color(e)}"><title>${e.stay_date}, flagged ${e.run_date}${e.truth_eur != null ? " · " + fmtEUR(e.truth_eur) : ""}</title></circle>`; }
+  svg.innerHTML = g;
+  svg.querySelectorAll(".dot").forEach(c => { const go = () => openDrill(eps[+c.dataset.i]); c.onclick = go; c.onkeydown = ev => { if (ev.key === "Enter") go(); }; });
+  $("legend").innerHTML = isRate
+    ? ["right", "wrong", "sold out", "marginal"].map(k => `<span style="--c:${GRADE[k]}">${k} (${r.fenced[k] || 0})</span>`).join("")
+    : `<span style="--c:var(--hit)">came true (${r.fenced.hits})</span><span style="--c:var(--miss)">didn't (${r.fenced.episodes - r.fenced.hits})</span>`;
+  const first = eps.find(e => e.grade === "right") || eps.find(e => e.hit) || eps[0];
+  if (first && current.hotel !== "real" && (!STATIC || (current.drills && current.drills[first.stay_date + "|" + first.run_date]))) openDrill(first);
+}
+
+async function openDrill(e) {
+  $("p-drill").hidden = false;
+  const key = e.stay_date + "|" + e.run_date;
+  let d = current.drills && current.drills[key];
+  const hotel = current.hotel || $("hotel").value;
+  if (!STATIC && hotel === "real") {
+    $("drill").innerHTML = "<p class='muted'>Opening that morning…</p>";
+    d = current.drills[key] || await api("/api/drill_real", { rule: current.compiled.final_rule || current.compiled.rule, stay_day: e.stay_day, run_day: e.run_day });
+    current.drills[key] = d; showNight(e, d); return;
+  }
+  if (!d && !STATIC && hotel === "sim") { $("drill").innerHTML = "<p class='muted'>Opening that morning…</p>"; d = await api("/api/drill", { stay_day: e.stay_day, run_day: e.run_day }); current.drills[key] = d; }
+  const head = `<p style="margin:0"><b>${e.run_date}, 06:00</b> · stay date <b>${e.stay_date}</b> · ${e.lead} days out${e.delta ? ` · proposed move ${e.delta > 0 ? "+" : "−"}€${Math.abs(e.delta)}` : ""}</p>`;
+  if (!d) {
+    const out = e.truth_eur != null ? `Acting on it would have changed revenue by <b>${fmtEUR(e.truth_eur)}</b> (± ${fmtEUR(2 * e.truth_se)}).` :
+      `The date finished at <b>${Math.round(e.final_occ_pct)}%</b> occupied${e.stly_final_occ_pct != null ? `, against ${Math.round(e.stly_final_occ_pct)}% last year` : ""}.`;
+    $("drill").innerHTML = head + `<p style="margin:0">${out}</p>`;
+    return;
+  }
+  const v = d.values, nv = d.naive_values;
+  const rows = [["Rooms on the books", v.otb_rooms, nv.otb_rooms], ["Our rate", v.own_rate, nv.own_rate], ["Comp-set median", v.comp_median, nv.comp_median]];
+  const later = d.what_happened_next;
+  const path = series => { const pts = later.filter(p => p[series] != null); if (!pts.length) return "";
+    const W = 420, H = 110, mx = Math.max(...pts.map(p => p[series])), mn = Math.min(...pts.map(p => p[series]));
+    const X = i => 30 + i / Math.max(1, pts.length - 1) * (W - 40), Y = val => H - 18 - (val - mn) / Math.max(1, mx - mn) * (H - 34);
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts.map((p, i) => X(i).toFixed(1) + "," + Y(p[series]).toFixed(1)).join(" ")}"/>
+      <circle cx="${X(pts.length - 1)}" cy="${Y(pts[pts.length - 1][series])}" r="3.5" fill="var(--accent)"/>
+      <text x="30" y="${H - 4}">${pts[0].days_out} days out</text><text x="${W - 10}" y="${H - 4}" text-anchor="end">arrival</text>
+      <text x="26" y="${Y(mx) + 4}" text-anchor="end">${Math.round(mx)}</text><text x="26" y="${Y(mn) + 4}" text-anchor="end">${Math.round(mn)}</text></svg>`; };
+  const outcome = e.truth_eur != null ? `<p style="margin:0">Raising by €${Math.abs(e.delta)} would have made <b>${fmtEUR(e.truth_eur)}</b>.</p>` : "";
+  const scen = "";
+  $("drill").innerHTML = head + outcome + scen + `<div class="drill">
+    <div style="display:grid;gap:10px;min-width:0"><table><thead><tr><th>At 06:00</th><th>Real</th><th>Naive</th></tr></thead><tbody>
+      ${rows.map(([k, a, b]) => `<tr><td>${k}</td><td>${a == null || Number.isNaN(a) ? "–" : Math.round(a)}</td><td>${b == null || Number.isNaN(b) ? "–" : Math.round(b)}</td></tr>`).join("")}</tbody></table>
+      <p class="small muted" style="margin:0">Skips ${v.ignored_booked_later} bookings made after 06:00. Still counts ${v.cancelled_later_still_counted} cancelled later.</p>
+      <details><summary>SQL for this morning</summary>${d.queries.map(q => `<pre class="sql">${q.sql.replace(/</g, "&lt;")}</pre>`).join("")}</details></div>
+    <div style="display:grid;gap:4px;min-width:0"><span class="small muted">Rooms booked, up to arrival</span>${path("otb_rooms")}</div></div>`;
+}
+
+const fmtDay = s => new Date(s).toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+function showNight(e, d) {
+  const pill = (txt, ok) => `<span class="pill" style="background:${ok ? "var(--hit)" : "var(--miss)"}">${txt}</span>`;
+  $("drill").innerHTML = `<p style="margin:0"><b>${fmtDay(d.run_date)}, 06:00</b> · looking at <b>${fmtDay(d.stay_date)}</b> · ${d.lead} days out</p>
+  <div class="night">
+    <div class="cell"><h3>What it could see</h3><div class="v">${d.seen.pct}%</div>
+      <p>${d.seen.rooms} of ${d.cap} rooms on the books, from ${d.seen.bookings} bookings, the newest recorded ${fmtDay(d.seen.newest_booking)}.</p>
+      <p class="muted">${d.seen.booked_later_ignored} bookings made after 06:00 are not visible.</p></div>
+    <div class="cell"><h3>Decision</h3><div class="v">${d.decision === "alert" ? "Alert" : "No alert"}</div>
+      <p>Rule: <code>${d.conditions.join(" and ")}</code></p><p>Evidence: ${d.seen.pct}% on the books at 06:00.</p></div>
+    <div class="cell"><h3>What happened</h3><div class="v">${d.final_pct}%</div>
+      <p>The night finished ${d.final_pct}% full.</p><p>${pill(e.hit ? "Alert came true" : "Alert was wrong", e.hit)}</p></div>
+    <div class="cell naive"><h3>What a naive backtest sees</h3><div class="v">${d.naive.pct}%</div>
+      <p>${d.naive.rooms} rooms: today's data has already dropped the ${d.naive.later_cancelled} bookings cancelled later${d.naive.later_no_show ? ` and ${d.naive.later_no_show} no-shows` : ""}.</p>
+      <p>${d.naive.decision === "alert" ? "It alerts too." : "So it doesn't alert."}</p></div>
+  </div>`;
+}
+
+function showGate(r, c) {
+  $("p-gate").hidden = false;
+  const f = r.fenced, n = r.naive, u = c.usage || {};
+  const ci = f.precision_ci95 ? ` (95% range ${pct(f.precision_ci95[0])}–${pct(f.precision_ci95[1])})` : "";
+  $("gate").innerHTML = `
+    <div class="cell"><h3>Quality</h3><div class="v">${pct(f.precision)}</div>
+      <p>of ${f.episodes} alerts came true${ci}.</p><p class="muted">A naive backtest claimed ${pct(n.precision)}.</p></div>
+    <div class="cell"><h3>Cost per replay</h3><div class="v">${r.model_calls_per_replay} model calls</div>
+      <p>The replay runs on stored data only.</p><p class="muted">Compiling the rule once: 1 call, ${u.input ?? "–"} input + ${u.output ?? "–"} output tokens.</p></div>
+    <div class="cell"><h3>Latency per replay</h3><div class="v">${r.replay_ms} ms</div>
+      <p>${f.mornings} mornings of the year, replayed.</p><p class="muted">Median of ${r.replay_ms_runs} runs, measured ${STATIC ? "when this page was recorded" : "just now on this machine"}.</p></div>`;
+}
+
+function showTight(r) {
+  const t = r.tighten; if (!t) return;
+  $("p-tight").hidden = false;
+  const mon = d => new Date(d).toLocaleString("en-IE", { month: "short", year: "numeric" });
+  $("h-tight").textContent = `Tightened · tested on ${mon(t.test[0])}–${mon(t.test[1])}`;
+  const o = t.original, n = t.tightened, isRate = o.truth_eur != null;
+  const row = (k, a, b) => `<tr><td>${k}</td><td>${a ?? "–"}</td><td>${b ?? "–"}</td></tr>`;
+  $("tight").innerHTML = `<p style="margin:0">${t.guards.length ? "Added: <b>" + t.guards.join("</b>, <b>") + "</b>" : "Nothing to add."}</p>
+    <div style="overflow-x:auto"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody>
+    ${row("Calls", o.episodes, n.episodes)}
+    ${isRate ? row("Right", o.right, n.right) + row("Wrong", o.wrong, n.wrong) + row("Expected revenue", fmtEUR(o.truth_eur || 0), fmtEUR(n.truth_eur || 0)) : row("Came true", o.hits, n.hits)}
+    ${row("Precision", pct(o.precision), pct(n.precision))}</tbody></table></div>
+`;
+}
+
+$("run").onclick = run;
+if (STATIC) $("hotel").hidden = true;
+chips();
+$("sentence").value = EXAMPLES[0];
+$("examples").firstChild && $("examples").firstChild.setAttribute("aria-pressed", "true");
+if (!STATIC) $("sentence").value = "";
+if (STATIC) run();
+</script>

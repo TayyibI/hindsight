@@ -1,0 +1,43 @@
+{
+ "sentence": "Alert me if any date 15 to 45 days out is 8 points or more behind STLY.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "8 points or more behind STLY",
+   "chosen": "pace_vs_stly_pts <= -8 (occupancy-point gap, inclusive)",
+   "alternative": "pace_vs_stly_rooms in rooms; the sentence says points, so the % metric was used"
+  },
+  {
+   "term": "alert",
+   "chosen": "alert_risk, since being behind last year signals weak demand",
+   "alternative": "alert_opportunity, which would be wrong for a weak-demand signal"
+  }
+ ],
+ "rule": {
+  "name": "Alert: 15-45 days out, 8+ pts behind STLY",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": "<=",
+    "right": {
+     "const": -8,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 15,
+  "max_lead": 45,
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none"
+  },
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 113,
+  "output": 517,
+  "cache_read": 3850
+ }
+}

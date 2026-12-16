@@ -1,0 +1,49 @@
+{
+ "sentence": "Any date in the next 60 days with more than 100 rooms on the books and a rate below \u20ac220: raise by \u20ac20.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "rate",
+   "chosen": "own_rate (the hotel's current BAR for the stay date)",
+   "alternative": "adr_otb (average rate on the books)"
+  },
+  {
+   "term": "next 60 days",
+   "chosen": "min_lead 0, max_lead 60",
+   "alternative": "max_lead 59 if 'days out' is read as exclusive"
+  }
+ ],
+ "rule": {
+  "name": "Raise rate on well-booked dates priced below 220",
+  "conditions": [
+   {
+    "metric": "otb_rooms",
+    "op": ">",
+    "right": {
+     "const": 100
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "const": 220
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 20,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 120,
+  "output": 489,
+  "cache_read": 3850
+ }
+}

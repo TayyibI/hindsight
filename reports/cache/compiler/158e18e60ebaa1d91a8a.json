@@ -1,0 +1,41 @@
+{
+ "sentence": "For dates 3 to 21 days out, if the average competitor rate is more than \u20ac30 above ours and occupancy is over 50%, raise by \u20ac15.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when comp mean well above ours and occupancy over 50%",
+  "min_lead": 3,
+  "max_lead": 21,
+  "stay_dows": null,
+  "conditions": [
+   {
+    "metric": "comp_mean",
+    "op": ">",
+    "right": {
+     "metric": "own_rate",
+     "scale": 1.0,
+     "const": 30
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 50
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 15
+  }
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 131,
+  "output": 396,
+  "cache_read": 3849
+ }
+}

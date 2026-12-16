@@ -1,0 +1,32 @@
+{
+ "sentence": "Flag dates in the next 120 days where we're below last year's on-the-books percentage by more than 10 points.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Behind STLY occupancy by more than 10 pts",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -10
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 0,
+  "max_lead": 120,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 119,
+  "output": 310,
+  "cache_read": 3849
+ }
+}

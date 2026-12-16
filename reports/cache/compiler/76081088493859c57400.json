@@ -1,0 +1,48 @@
+{
+ "sentence": "Any date in the next 60 days with more than 100 rooms on the books and a rate below \u20ac220: raise by \u20ac20.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate on high-OTB, low-rate dates",
+  "conditions": [
+   {
+    "metric": "otb_rooms",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 100,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 220,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 20
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "a rate below \u20ac220",
+   "chosen": "own_rate (the hotel's current public BAR) < 220",
+   "alternative": "adr_otb (average rate of bookings on the books) < 220"
+  }
+ ],
+ "usage": {
+  "input": 120,
+  "output": 392,
+  "cache_read": 3849
+ }
+}

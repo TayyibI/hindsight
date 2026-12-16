@@ -1,0 +1,64 @@
+{
+ "sentence": "Where we're under 70% on the books 7 to 14 days out and more than \u20ac5 above the comp median, lower by \u20ac15.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "under 70% on the books",
+   "chosen": "otb_pct < 70 (strict)",
+   "alternative": "otb_pct <= 70"
+  },
+  {
+   "term": "7 to 14 days out",
+   "chosen": "min_lead 7, max_lead 14 (inclusive)",
+   "alternative": "exclusive of the endpoints"
+  },
+  {
+   "term": "more than \u20ac5 above the comp median",
+   "chosen": "own_rate > comp_median + 5 (strict)",
+   "alternative": "non-strict >= comp_median + 5"
+  },
+  {
+   "term": "lower by \u20ac15",
+   "chosen": "lower_rate by absolute EUR 15",
+   "alternative": "a percentage cut, which would need a different amount"
+  }
+ ],
+ "rule": {
+  "name": "Under 70% OTB 7-14 days out, rate >\u20ac5 above comp median: lower \u20ac15",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "const": 70,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "const": 5,
+     "metric": "comp_median",
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 7,
+  "max_lead": 14,
+  "stay_dows": null,
+  "action": {
+   "kind": "lower_rate",
+   "amount": 15,
+   "amount_type": "abs",
+   "target": null
+  }
+ },
+ "usage": {
+  "input": 122,
+  "output": 701,
+  "cache_read": 3850
+ }
+}

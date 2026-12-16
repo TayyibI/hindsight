@@ -1,0 +1,54 @@
+{
+ "sentence": "Raise rates on busy midweek nights.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rates on busy midweek nights",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 80,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "pct",
+   "amount": 5
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "busy",
+   "chosen": "otb_pct >= 80 (occupancy on the books at least 80%)",
+   "alternative": "A different occupancy threshold, or busy defined by pace vs last year or recent pickup"
+  },
+  {
+   "term": "Raise rates (amount)",
+   "chosen": "raise by 5%",
+   "alternative": "A fixed EUR amount, or moving to the comp median"
+  },
+  {
+   "term": "lead window",
+   "chosen": "No window given, so 0..90 days",
+   "alternative": "A shorter window, such as the next 30 days"
+  }
+ ],
+ "usage": {
+  "input": 98,
+  "output": 438,
+  "cache_read": 3849
+ }
+}

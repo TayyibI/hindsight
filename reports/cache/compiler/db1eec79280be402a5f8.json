@@ -1,0 +1,13 @@
+{
+ "sentence": "Flag dates that end up selling out where we're below the comp median.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "ambiguities": [],
+ "rule": null,
+ "reason": "\"Dates that end up selling out\" depends on whether a date sells out on the night, which is only known after the run (will_sell_out). I have not substituted an approximation. If you want a forward-looking flag, you could define it with knowable metrics, for example \"flag future dates where open_rooms is at most 5 and own_rate is below comp_median\" (alert_opportunity), and say which threshold you want. The \"below the comp median\" part maps to own_rate < comp_median.",
+ "usage": {
+  "input": 104,
+  "output": 339,
+  "cache_read": 3850
+ }
+}

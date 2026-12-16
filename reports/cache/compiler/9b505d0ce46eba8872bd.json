@@ -1,0 +1,12 @@
+{
+ "sentence": "Raise rates on dates where we'll be sold out by the weekend before arrival.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "\"Will be sold out by the weekend before arrival\" depends on a future outcome (will_sell_out), which is only known on the night, so a 06:00 run cannot evaluate it. I did not substitute an approximation. Knowable alternatives you could use instead: (1) raise rates when otb_pct is at or above a threshold you pick (e.g. >= 90%); (2) raise rates when open_rooms is at or below a number you pick (e.g. <= 5); (3) raise rates when pace_vs_stly_pts is ahead of last year and otb_pct is high. If you want one of these, tell me the thresholds, the raise amount and the lead window.",
+ "ambiguities": [],
+ "usage": {
+  "input": 110,
+  "output": 351,
+  "cache_read": 3849
+ }
+}

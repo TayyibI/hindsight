@@ -1,0 +1,12 @@
+{
+ "sentence": "If a group block is going to wash, lower the rate now.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "\"Going to wash\" means the group block will not pick up, and that depends on future pickup and attrition, which a 06:00 run cannot know (final_pickup / future_cancellations). I did not substitute a knowable approximation. If you want one, you could define it with listed metrics. For example: group_block_rooms > 0 with pace_vs_stly_rooms < 0 and pickup_7d <= 0 inside a set lead window, then lower the rate by a set EUR or % amount. Tell me which thresholds and which rate move you want and I'll compile that.",
+ "ambiguities": [],
+ "usage": {
+  "input": 101,
+  "output": 314,
+  "cache_read": 3849
+ }
+}

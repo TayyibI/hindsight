@@ -1,0 +1,48 @@
+{
+ "sentence": "Drop the rate by \u20ac10 on dates 5 to 20 days out where cancellations in the last week are 4 or more and pickup is negative.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Drop rate on cancellations and negative pickup",
+  "conditions": [
+   {
+    "metric": "cxl_7d",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 4,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "pickup_7d",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 0,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 10,
+   "amount_type": "abs"
+  },
+  "min_lead": 5,
+  "max_lead": 20,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "pickup is negative",
+   "chosen": "pickup_7d < 0 (net rooms on the books fell over the last 7 days)",
+   "alternative": "pickup_1d < 0 (net change since yesterday's run)"
+  }
+ ],
+ "usage": {
+  "input": 129,
+  "output": 383,
+  "cache_read": 3849
+ }
+}

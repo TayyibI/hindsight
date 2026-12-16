@@ -1,0 +1,37 @@
+{
+ "sentence": "Watch for dates in the next 2 weeks with more than 5 cancellations in the past 7 days.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Cancellation watch next 2 weeks",
+  "conditions": [
+   {
+    "metric": "cxl_7d",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 5,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk"
+  },
+  "min_lead": 0,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "Watch for",
+   "chosen": "alert_risk (flag only, no rate change)",
+   "alternative": "alert_opportunity, or a rate-lowering action"
+  }
+ ],
+ "usage": {
+  "input": 117,
+  "output": 331,
+  "cache_read": 3849
+ }
+}

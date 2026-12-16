@@ -1,0 +1,36 @@
+{
+ "sentence": "Alert if pickup since yesterday is down by more than 3 rooms for dates in the next 30 days.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Negative overnight pickup alert",
+  "conditions": [
+   {
+    "metric": "pickup_1d",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -3
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk"
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "down by more than 3 rooms",
+   "chosen": "pickup_1d < -3 (net change since yesterday is a loss of more than 3 rooms)",
+   "alternative": "Could be read as cancellations exceeding 3 (cxl_7d > 3), but pickup_1d is net of cancellations and matches the wording 'pickup since yesterday'."
+  }
+ ],
+ "usage": {
+  "input": 118,
+  "output": 401,
+  "cache_read": 3849
+ }
+}

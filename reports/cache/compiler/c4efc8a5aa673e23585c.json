@@ -1,0 +1,44 @@
+{
+ "sentence": "Thursday nights in the next 90 days: if we're more than 5 rooms ahead of last year and below the comp median by over \u20ac10, raise by \u20ac10.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Thursday ahead of STLY and underpriced vs comp median: raise EUR 10",
+  "stay_dows": [
+   3
+  ],
+  "min_lead": 0,
+  "max_lead": 90,
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 5,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1,
+     "const": -10
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 10
+  }
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 132,
+  "output": 379,
+  "cache_read": 3849
+ }
+}

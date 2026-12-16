@@ -1,0 +1,34 @@
+{
+ "sentence": "If we have more than 60 rooms left 3 days or less out, cut the rate by \u20ac20.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [],
+ "rule": {
+  "name": "Cut rate by EUR 20 when more than 60 rooms open within 3 days",
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": ">",
+    "right": {
+     "const": 60,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "abs",
+   "amount": 20,
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 3,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 113,
+  "output": 383,
+  "cache_read": 3850
+ }
+}

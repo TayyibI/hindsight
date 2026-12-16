@@ -1,0 +1,42 @@
+{
+ "sentence": "If we have fewer than 5 rooms left for a date 2 or more days out, raise the rate by 20%.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate 20% when fewer than 5 rooms left, 2+ days out",
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": "<",
+    "right": {
+     "const": 5
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "pct",
+   "amount": 20
+  },
+  "min_lead": 2,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "rooms left",
+   "chosen": "open_rooms (rooms sellable now)",
+   "alternative": "open_rooms computed differently, or rooms still unsold including OOO adjustments"
+  },
+  {
+   "term": "2 or more days out",
+   "chosen": "min_lead 2, with no upper bound so max_lead 90 by default",
+   "alternative": "an upper bound on lead time was not stated, so the 90-day default applies"
+  }
+ ],
+ "usage": {
+  "input": 119,
+  "output": 470,
+  "cache_read": 3850
+ }
+}

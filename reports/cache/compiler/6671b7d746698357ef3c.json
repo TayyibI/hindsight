@@ -1,0 +1,55 @@
+{
+ "sentence": "If the competitor median is more than \u20ac40 above us for a date in the next 21 days, move to the median.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "rule": {
+  "name": "Raise to comp median when competitors are more than EUR 40 above us (next 21 days)",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": "<",
+    "right": {
+     "const": -40,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 21,
+  "stay_dows": null,
+  "action": {
+   "kind": "raise_rate",
+   "amount": 0,
+   "amount_type": "to_metric",
+   "target": {
+    "metric": "comp_median",
+    "scale": 1.0,
+    "const": 0.0
+   }
+  }
+ },
+ "ambiguities": [
+  {
+   "term": "more than \u20ac40 above us",
+   "chosen": "comp_median - own_rate > 40, written as rate_gap_vs_comp_median < -40 (strict)",
+   "alternative": "non-strict comparison at exactly \u20ac40"
+  },
+  {
+   "term": "move to the median",
+   "chosen": "to_metric with target comp_median (rate raised to the competitor median)",
+   "alternative": "a fixed EUR 40 raise"
+  },
+  {
+   "term": "next 21 days",
+   "chosen": "lead window 0 to 21 days",
+   "alternative": "1 to 21 days"
+  }
+ ],
+ "usage": {
+  "input": 114,
+  "output": 838,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "sentence": "When the rate shop that comes in tomorrow night is higher than our rate, raise today.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "ambiguities": [],
+ "reason": "The condition depends on a rate shop that has not yet arrived (\"the rate shop that comes in tomorrow night\"). At the 06:00 run, competitor rates for tomorrow's shop are unknown, so this cannot be evaluated. The closest knowable version would compare today's latest competitor rates (comp_median, comp_min, comp_max) against own_rate, e.g. \"when the comp median is above our rate, raise.\" That would be a different rule from the one you wrote, so I have not substituted it. If you want that version, please confirm it.",
+ "rule": null,
+ "usage": {
+  "input": 112,
+  "output": 484,
+  "cache_read": 3850
+ }
+}

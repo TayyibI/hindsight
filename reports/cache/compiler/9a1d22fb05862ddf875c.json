@@ -1,0 +1,50 @@
+{
+ "sentence": "Show nights next week where we're priced out of the market.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "next week",
+   "chosen": "stay dates 0 to 7 days out (next 7 days convention)",
+   "alternative": "calendar week 7 to 13 days out, which depends on today's weekday and cannot be fixed by a lead window alone"
+  },
+  {
+   "term": "priced out of the market",
+   "chosen": "own_rate above the highest competitor rate (comp_max)",
+   "alternative": "own_rate above comp_median (or above comp_median by a margin)"
+  },
+  {
+   "term": "Show nights",
+   "chosen": "alert_risk flag, since the condition signals overpricing and no rate move is requested",
+   "alternative": "a rate-move action, or an opportunity alert"
+  }
+ ],
+ "rule": {
+  "name": "Priced out of market, next 7 days",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "metric": "comp_max",
+     "scale": 1.0,
+     "const": 0.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0.0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 7,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 100,
+  "output": 961,
+  "cache_read": 3850
+ }
+}

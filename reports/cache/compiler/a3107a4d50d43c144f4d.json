@@ -1,0 +1,35 @@
+{
+ "sentence": "Highlight any Sunday in the next 8 weeks that is behind last year by more than 5 rooms.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Sundays behind STLY by more than 5 rooms",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -5,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 0,
+  "max_lead": 56,
+  "stay_dows": [
+   6
+  ]
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 118,
+  "output": 333,
+  "cache_read": 3849
+ }
+}

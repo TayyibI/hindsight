@@ -1,0 +1,55 @@
+{
+ "sentence": "If OTA share for a date in the next 30 days is over 60% and we're above the comp median, flag it as a risk.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "ambiguities": [
+  {
+   "term": "above the comp median",
+   "chosen": "own_rate > comp_median (strict)",
+   "alternative": "own_rate >= comp_median"
+  },
+  {
+   "term": "over 60%",
+   "chosen": "ota_share_pct > 60 (strict)",
+   "alternative": "ota_share_pct >= 60"
+  }
+ ],
+ "rule": {
+  "name": "High OTA share and priced above comp median",
+  "conditions": [
+   {
+    "metric": "ota_share_pct",
+    "op": ">",
+    "right": {
+     "const": 60,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "const": 0,
+     "metric": "comp_median",
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 121,
+  "output": 517,
+  "cache_read": 3850
+ }
+}

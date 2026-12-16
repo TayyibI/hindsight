@@ -1,0 +1,49 @@
+{
+ "sentence": "Any night in the next 90 days that's 95% full or more and still under \u20ac200: put the rate up \u20ac25.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "still under \u20ac200",
+   "chosen": "own_rate < 200 (the current BAR for the stay date)",
+   "alternative": "adr_otb < 200 (average rate of bookings on the books)"
+  },
+  {
+   "term": "95% full or more",
+   "chosen": "otb_pct >= 95, non-strict",
+   "alternative": "none material; 'or more' is explicitly non-strict"
+  }
+ ],
+ "rule": {
+  "name": "Raise rate \u20ac25 on near-full nights under \u20ac200",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "const": 95
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "const": 200
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 25,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 116,
+  "output": 512,
+  "cache_read": 3850
+ }
+}

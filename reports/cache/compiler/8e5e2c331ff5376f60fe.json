@@ -1,0 +1,41 @@
+{
+ "sentence": "For dates 60 to 120 days out, flag anything already above 30% on the books.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "ambiguities": [
+  {
+   "term": "above 30% on the books",
+   "chosen": "otb_pct > 30 (strict)",
+   "alternative": "otb_pct >= 30 (non-strict)"
+  }
+ ],
+ "rule": {
+  "name": "Flag dates 60-120 days out above 30% booked",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 30,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0.0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 60,
+  "max_lead": 120,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 110,
+  "output": 544,
+  "cache_read": 3850
+ }
+}

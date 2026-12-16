@@ -1,0 +1,19 @@
+{
+ "sentence": "If a group block is going to wash, lower the rate now.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "reason": "\"Going to wash\" means the group block will end with unsold rooms (attrition), and that outcome is only known after the block's final pickup. None of the available metrics tells you that at 06:00. group_block_rooms shows only the rooms still unpicked today, not whether they will go unsold. I have not substituted a proxy such as \"group_block_rooms above X\" because that would fire on blocks that are on track to pick up. If you want a rule that acts on current group exposure, rephrase it around a knowable condition, for example: \"If group_block_rooms is above 10 and pace_vs_stly_rooms is below 0 for stay dates 0 to 14 days out, lower the rate by EUR 10.\" Then I can compile that.",
+ "ambiguities": [
+  {
+   "term": "going to wash",
+   "chosen": "group block will end with unsold rooms (future attrition), so refused",
+   "alternative": "a proxy reading, such as group rooms still unpicked now, which would be compiled as group_block_rooms above a threshold"
+  }
+ ],
+ "usage": {
+  "input": 101,
+  "output": 608,
+  "cache_read": 3850
+ }
+}

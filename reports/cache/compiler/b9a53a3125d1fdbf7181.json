@@ -1,0 +1,46 @@
+{
+ "sentence": "Any night in the next 90 days that's 95% full or more and still under \u20ac200: put the rate up \u20ac25.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when 95%+ full and under \u20ac200",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 95
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 200
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 25,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "still under \u20ac200",
+   "chosen": "own_rate (current public BAR) < 200",
+   "alternative": "adr_otb (average rate of bookings on the books) < 200"
+  }
+ ],
+ "usage": {
+  "input": 116,
+  "output": 353,
+  "cache_read": 3849
+ }
+}

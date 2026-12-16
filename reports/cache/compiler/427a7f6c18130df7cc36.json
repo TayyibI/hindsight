@@ -1,0 +1,55 @@
+{
+ "sentence": "Looking 0 to 45 days ahead, if the cheapest competitor is above our rate and we're over 70% booked, raise by \u20ac10.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "ambiguities": [
+  {
+   "term": "over 70% booked",
+   "chosen": "otb_pct > 70 (strict)",
+   "alternative": "otb_pct >= 70"
+  },
+  {
+   "term": "cheapest competitor is above our rate",
+   "chosen": "comp_min > own_rate (strict)",
+   "alternative": "comp_min >= own_rate"
+  }
+ ],
+ "rule": {
+  "name": "Raise EUR 10 when cheapest competitor is above us and occupancy over 70%",
+  "conditions": [
+   {
+    "metric": "comp_min",
+    "op": ">",
+    "right": {
+     "metric": "own_rate",
+     "const": 0,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 70,
+     "scale": 1
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 45,
+  "stay_dows": null,
+  "action": {
+   "kind": "raise_rate",
+   "amount": 10,
+   "amount_type": "abs",
+   "target": null
+  }
+ },
+ "usage": {
+  "input": 129,
+  "output": 598,
+  "cache_read": 3850
+ }
+}

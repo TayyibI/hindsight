@@ -1,0 +1,12 @@
+{
+ "sentence": "Use each night's actual occupancy to decide whether to raise by \u20ac10, thirty days out.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "\"Actual occupancy\" for a night is only known after the night has happened (final_occupancy_pct), so a 06:00 run thirty days out cannot use it. A knowable alternative is current occupancy on the books (otb_pct) or pace versus last year (pace_vs_stly_pts) for dates thirty days out, e.g. \"raise by \u20ac10 when otb_pct is at or above X% at 30 days out\". I have not substituted this for you because the threshold would be my guess.",
+ "ambiguities": [],
+ "usage": {
+  "input": 113,
+  "output": 298,
+  "cache_read": 3849
+ }
+}

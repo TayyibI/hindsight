@@ -1,0 +1,13 @@
+{
+ "sentence": "Flag dates that will have more than 5 no-shows.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "ambiguities": [],
+ "rule": null,
+ "reason": "No-shows are not a listed metric, and \"will have more than 5 no-shows\" depends on no-shows that have not happened yet, which a 06:00 run cannot know. No-show counts only become known on the night. Nothing in the available metrics measures no-shows. The closest knowable signals are cxl_7d (cancellations for the stay date in the last 7 days) and otb_rooms, but these are not no-shows and substituting them would be a quiet approximation. If the intent is to flag dates with many recent cancellations, rewrite the Flow as \"Flag dates with more than 5 cancellations in the last 7 days\" (cxl_7d > 5), which can be compiled.",
+ "usage": {
+  "input": 102,
+  "output": 423,
+  "cache_read": 3850
+ }
+}

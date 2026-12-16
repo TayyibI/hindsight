@@ -1,0 +1,51 @@
+{
+ "sentence": "Warn me about dates where cancellations are spiking.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "ambiguities": [
+  {
+   "term": "spiking",
+   "chosen": "cxl_7d >= 3 cancellations recorded for the stay date in the last 7 days",
+   "alternative": "a rise relative to the prior week or to typical levels, which no listed metric measures; the threshold of 3 is my assumption and can be changed"
+  },
+  {
+   "term": "dates",
+   "chosen": "no lead window given, so 0 to 90 days out",
+   "alternative": "a shorter forward window"
+  },
+  {
+   "term": "Warn me",
+   "chosen": "alert_risk flag with no rate move, since cancellations signal weak demand",
+   "alternative": "a rate-change action"
+  }
+ ],
+ "rule": {
+  "name": "Cancellation spike warning",
+  "conditions": [
+   {
+    "metric": "cxl_7d",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 3,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 101,
+  "output": 928,
+  "cache_read": 3850
+ }
+}

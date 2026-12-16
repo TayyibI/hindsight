@@ -1,0 +1,38 @@
+{
+ "sentence": "Raise to the highest competitor rate for any night in the next 14 days that's 98% or more on the books.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise to highest competitor rate when 98%+ on the books",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 98,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_max",
+    "scale": 1.0,
+    "const": 0
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 117,
+  "output": 322,
+  "cache_read": 3849
+ }
+}

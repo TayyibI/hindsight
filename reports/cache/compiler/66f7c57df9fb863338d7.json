@@ -1,0 +1,53 @@
+{
+ "sentence": "Where we're under 70% on the books 7 to 14 days out and more than \u20ac5 above the comp median, lower by \u20ac15.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate when under 70% OTB and >\u20ac5 above comp median, 7-14 days out",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 70,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "metric": "comp_median",
+     "const": 5,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 15,
+   "amount_type": "abs"
+  },
+  "min_lead": 7,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "under 70% on the books",
+   "chosen": "otb_pct < 70 (strict)",
+   "alternative": "otb_pct <= 70"
+  },
+  {
+   "term": "the comp median",
+   "chosen": "comp_median with own_rate > comp_median + 5",
+   "alternative": "rate_gap_vs_comp_median > 5 (equivalent)"
+  }
+ ],
+ "usage": {
+  "input": 122,
+  "output": 448,
+  "cache_read": 3849
+ }
+}

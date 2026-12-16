@@ -1,0 +1,58 @@
+{
+ "sentence": "For dates in the next 45 days where the comp median is above \u20ac220 and we're under \u20ac210, raise to \u20ac230.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise to 230 when comp median >220 and own rate <210",
+  "conditions": [
+   {
+    "metric": "comp_median",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 220,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 210,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": null,
+    "const": 230,
+    "scale": 1
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 45,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "we're under \u20ac210",
+   "chosen": "own_rate < 210 (strict)",
+   "alternative": "own_rate <= 210, or adr_otb < 210 (average rate on the books)"
+  },
+  {
+   "term": "above \u20ac220",
+   "chosen": "comp_median > 220 (strict)",
+   "alternative": "comp_median >= 220"
+  }
+ ],
+ "usage": {
+  "input": 117,
+  "output": 429,
+  "cache_read": 3849
+ }
+}

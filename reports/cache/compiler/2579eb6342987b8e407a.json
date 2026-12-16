@@ -1,0 +1,50 @@
+{
+ "sentence": "If pickup over the last week is above 12 rooms for a date at least 14 days out, raise the rate by 8%.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate 8% on strong 7-day pickup, 14+ days out",
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">",
+    "right": {
+     "const": 12,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 14,
+  "max_lead": 90,
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "pct",
+   "amount": 8,
+   "target": null
+  },
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "above 12 rooms",
+   "chosen": "strictly greater than 12 (pickup_7d > 12)",
+   "alternative": "12 or more (>=)"
+  },
+  {
+   "term": "at least 14 days out",
+   "chosen": "min_lead 14 with no upper bound, so max_lead defaults to 90",
+   "alternative": "a larger or unbounded window beyond 90 days"
+  },
+  {
+   "term": "pickup over the last week",
+   "chosen": "pickup_7d (change in rooms on the books over last 7 days)",
+   "alternative": "pickup_1d summed or other measure"
+  }
+ ],
+ "usage": {
+  "input": 121,
+  "output": 434,
+  "cache_read": 3850
+ }
+}

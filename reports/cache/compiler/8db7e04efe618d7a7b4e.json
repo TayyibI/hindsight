@@ -1,0 +1,13 @@
+{
+ "sentence": "Flag dates that end up selling out where we're below the comp median.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "rule": null,
+ "reason": "\"Dates that end up selling out\" depends on will_sell_out / final rooms sold, which is only known on the night and cannot be known at 06:00. A knowable alternative you could define explicitly: flag dates where open_rooms is at or below a threshold you choose (e.g. open_rooms <= 5), or otb_pct is at or above a threshold (e.g. >= 90%), or pace_vs_stly_pts is ahead of last year, combined with own_rate < comp_median. I have not substituted any of these automatically.",
+ "ambiguities": [],
+ "usage": {
+  "input": 104,
+  "output": 329,
+  "cache_read": 3849
+ }
+}

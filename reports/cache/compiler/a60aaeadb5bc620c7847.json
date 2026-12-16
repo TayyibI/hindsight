@@ -1,0 +1,41 @@
+{
+ "sentence": "If OTA share is under 40% and occupancy is over 80% for a date in the next 60 days, flag it.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Low OTA share with high occupancy",
+  "conditions": [
+   {
+    "metric": "ota_share_pct",
+    "op": "<",
+    "right": {
+     "const": 40
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "const": 80
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity"
+  },
+  "min_lead": 0,
+  "max_lead": 60
+ },
+ "ambiguities": [
+  {
+   "term": "flag it",
+   "chosen": "alert_opportunity (high occupancy with low OTA share signals strong demand and room to raise rate)",
+   "alternative": "alert_risk"
+  }
+ ],
+ "usage": {
+  "input": 119,
+  "output": 399,
+  "cache_read": 3849
+ }
+}

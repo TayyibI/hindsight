@@ -1,0 +1,66 @@
+[
+[
+0.25,
+"============================= test session starts =============================="
+],
+[
+0.84,
+"collecting ... collected 11 items"
+],
+[
+0.84,
+""
+],
+[
+1.25,
+"tests/test_fence.py::test_active_matches_brute_force PASSED              [  9%]"
+],
+[
+1.26,
+"tests/test_fence.py::test_run_is_0600_local_across_dst PASSED            [ 18%]"
+],
+[
+1.52,
+"tests/test_fence.py::test_late_shops_are_not_used_by_the_run_they_missed PASSED [ 27%]"
+],
+[
+1.53,
+"tests/test_fence.py::test_fence_reproduces_true_snapshots_after_migration PASSED [ 36%]"
+],
+[
+3.47,
+"tests/test_fence.py::test_nothing_recorded_later_changes_a_fenced_run[2026-02-11] PASSED [ 45%]"
+],
+[
+6.05,
+"tests/test_fence.py::test_nothing_recorded_later_changes_a_fenced_run[2026-10-25] PASSED [ 54%]"
+],
+[
+6.64,
+"tests/test_fence.py::test_naive_mode_does_leak PASSED                    [ 63%]"
+],
+[
+6.64,
+"tests/test_fence.py::test_validator_refuses_future_and_injects_freshness PASSED [ 72%]"
+],
+[
+6.7,
+"tests/test_fence.py::test_real_hotel_refuses_rates PASSED                [ 81%]"
+],
+[
+8.09,
+"tests/test_fence.py::test_real_bookings_rewind_cleanly PASSED            [ 90%]"
+],
+[
+13.14,
+"tests/test_sql.py::test_sql_matches_cube PASSED                          [100%]"
+],
+[
+13.14,
+""
+],
+[
+13.14,
+"============================= 11 passed in 12.89s =============================="
+]
+]

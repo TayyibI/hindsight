@@ -1,0 +1,172 @@
+{
+ "dates": [
+  "2016-08-15",
+  "2016-09-20",
+  "2016-10-25",
+  "2016-11-30",
+  "2017-01-10",
+  "2017-02-14",
+  "2017-03-21",
+  "2017-04-25",
+  "2017-05-30",
+  "2017-06-20",
+  "2017-07-11",
+  "2017-08-01"
+ ],
+ "by_date": [
+  {
+   "as_of": "2016-08-15",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 856680
+  },
+  {
+   "as_of": "2016-08-15",
+   "mode": "naive",
+   "changed": 39809,
+   "values": 856680
+  },
+  {
+   "as_of": "2016-09-20",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 922020
+  },
+  {
+   "as_of": "2016-09-20",
+   "mode": "naive",
+   "changed": 40563,
+   "values": 922020
+  },
+  {
+   "as_of": "2016-10-25",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 985545
+  },
+  {
+   "as_of": "2016-10-25",
+   "mode": "naive",
+   "changed": 38280,
+   "values": 985545
+  },
+  {
+   "as_of": "2016-11-30",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1050885
+  },
+  {
+   "as_of": "2016-11-30",
+   "mode": "naive",
+   "changed": 36820,
+   "values": 1050885
+  },
+  {
+   "as_of": "2017-01-10",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1125300
+  },
+  {
+   "as_of": "2017-01-10",
+   "mode": "naive",
+   "changed": 30988,
+   "values": 1125300
+  },
+  {
+   "as_of": "2017-02-14",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1188825
+  },
+  {
+   "as_of": "2017-02-14",
+   "mode": "naive",
+   "changed": 40465,
+   "values": 1188825
+  },
+  {
+   "as_of": "2017-03-21",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1252350
+  },
+  {
+   "as_of": "2017-03-21",
+   "mode": "naive",
+   "changed": 39649,
+   "values": 1252350
+  },
+  {
+   "as_of": "2017-04-25",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1315875
+  },
+  {
+   "as_of": "2017-04-25",
+   "mode": "naive",
+   "changed": 37683,
+   "values": 1315875
+  },
+  {
+   "as_of": "2017-05-30",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1373730
+  },
+  {
+   "as_of": "2017-05-30",
+   "mode": "naive",
+   "changed": 37197,
+   "values": 1373730
+  },
+  {
+   "as_of": "2017-06-20",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1399875
+  },
+  {
+   "as_of": "2017-06-20",
+   "mode": "naive",
+   "changed": 33129,
+   "values": 1399875
+  },
+  {
+   "as_of": "2017-07-11",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1419405
+  },
+  {
+   "as_of": "2017-07-11",
+   "mode": "naive",
+   "changed": 23195,
+   "values": 1419405
+  },
+  {
+   "as_of": "2017-08-01",
+   "mode": "fenced",
+   "changed": 0,
+   "values": 1432320
+  },
+  {
+   "as_of": "2017-08-01",
+   "mode": "naive",
+   "changed": 16982,
+   "values": 1432320
+  }
+ ],
+ "total": {
+  "fenced": {
+   "changed": 0,
+   "values": 14322810
+  },
+  "naive": {
+   "changed": 414760,
+   "values": 14322810
+  }
+ }
+}

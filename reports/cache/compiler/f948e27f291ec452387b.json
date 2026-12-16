@@ -1,0 +1,65 @@
+{
+ "sentence": "Raise by \u20ac20 any date in the next 30 days where pickup in the last 7 days exceeds 20 rooms and we're under the comp median.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "rule": {
+  "name": "Raise EUR 20 on strong-pickup dates under comp median",
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">",
+    "right": {
+     "const": 20,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "const": 0,
+     "scale": 1.0
+    }
+   }
+  ],
+  "max_lead": 30,
+  "min_lead": 0,
+  "action": {
+   "kind": "raise_rate",
+   "amount": 20,
+   "amount_type": "abs",
+   "target": null
+  },
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "under the comp median",
+   "chosen": "own_rate < comp_median (strict, no margin)",
+   "alternative": "own_rate at or below comp_median"
+  },
+  {
+   "term": "exceeds 20 rooms",
+   "chosen": "pickup_7d > 20 (strict)",
+   "alternative": "pickup_7d >= 20"
+  },
+  {
+   "term": "pickup in the last 7 days",
+   "chosen": "pickup_7d",
+   "alternative": "pickup_1d"
+  },
+  {
+   "term": "next 30 days",
+   "chosen": "lead 0 to 30 days",
+   "alternative": "lead 1 to 30 days"
+  }
+ ],
+ "usage": {
+  "input": 130,
+  "output": 635,
+  "cache_read": 3850
+ }
+}

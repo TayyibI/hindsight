@@ -1,0 +1,38 @@
+{
+ "sentence": "List midweek dates in the next 30 days that are more than 15 points ahead of last year.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Midweek dates >15 pts ahead of STLY",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 15,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none"
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 112,
+  "output": 345,
+  "cache_read": 3849
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "sentence": "Flag any date in the next 60 days where our rate is more than \u20ac15 below the comp set median, and suggest moving to the median.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "rule": {
+  "name": "Flag rate more than EUR 15 below comp median, next 60 days",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -15,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": null,
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "scale": 1.0,
+    "const": 0
+   }
+  }
+ },
+ "ambiguities": [
+  {
+   "term": "Flag ... and suggest moving to the median",
+   "chosen": "raise_rate proposal with to_metric target comp_median (the flag is the rate proposal itself)",
+   "alternative": "alert_opportunity flag only, with the median move described separately in text"
+  },
+  {
+   "term": "more than EUR 15 below the comp set median",
+   "chosen": "rate_gap_vs_comp_median < -15 (own_rate < comp_median - 15, strict)",
+   "alternative": "non-strict threshold at exactly EUR 15 below"
+  },
+  {
+   "term": "next 60 days",
+   "chosen": "lead window 0 to 60 days",
+   "alternative": "1 to 60 days, or 0 to 59"
+  }
+ ],
+ "usage": {
+  "input": 123,
+  "output": 1066,
+  "cache_read": 0
+ }
+}

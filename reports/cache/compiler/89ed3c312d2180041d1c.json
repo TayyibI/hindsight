@@ -1,0 +1,62 @@
+{
+ "sentence": "Show me weekend nights 0 to 30 days out where we're under 60% on the books and pickup since yesterday is zero or less.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "Show me",
+   "chosen": "alert_risk, since the conditions (low occupancy, no pickup) signal weak demand",
+   "alternative": "alert_opportunity"
+  },
+  {
+   "term": "pickup since yesterday",
+   "chosen": "pickup_1d (since yesterday's run), per the house convention",
+   "alternative": "pickup_7d"
+  },
+  {
+   "term": "Under 60% on the books",
+   "chosen": "otb_pct < 60 (strict)",
+   "alternative": "otb_pct <= 60"
+  }
+ ],
+ "rule": {
+  "name": "Weekend nights 0-30 days out, under 60% OTB, no pickup since yesterday",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "const": 60,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "pickup_1d",
+    "op": "<=",
+    "right": {
+     "const": 0,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": [
+   4,
+   5
+  ]
+ },
+ "usage": {
+  "input": 126,
+  "output": 606,
+  "cache_read": 3850
+ }
+}

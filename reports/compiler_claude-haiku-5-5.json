@@ -1,0 +1,1139 @@
+{
+ "compiler_model": "claude-haiku-5-5",
+ "E3": {
+  "n": 60,
+  "fires_match": 59,
+  "fires_and_action_match": 59,
+  "fires_match_rate": 0.983,
+  "full_match_rate": 0.983,
+  "rows": [
+   {
+    "sentence": "Flag any date in the next 60 days where our rate is more than \u20ac15 below the comp set median, and suggest moving to the median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 2263,
+    "lines_compiled": 2263,
+    "overlap": 2263,
+    "compiled": "For stay dates 0-60 days out: if rate_gap_vs_comp_median < -15, raise rate to comp_median",
+    "gold": "For stay dates 0-60 days out: if own_rate < comp_median - 15, raise rate to comp_median"
+   },
+   {
+    "sentence": "For the next 30 days, if we're cheaper than the cheapest competitor and still have rooms, raise by \u20ac10.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 1771,
+    "lines_compiled": 1771,
+    "overlap": 1771,
+    "compiled": "For stay dates 0-30 days out: if own_rate < comp_min and open_rooms >= 1, raise rate by EUR 10",
+    "gold": "For stay dates 0-30 days out: if own_rate < comp_min and open_rooms >= 1, raise rate by EUR 10"
+   },
+   {
+    "sentence": "Tell me when a weekend night in the next 90 days is more than 10 rooms ahead of last year.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 796,
+    "lines_compiled": 796,
+    "overlap": 796,
+    "compiled": "For stay dates 0-90 days out on Fri/Sat: if pace_vs_stly_rooms > 10, alert opportunity",
+    "gold": "For stay dates 0-90 days out on Fri/Sat: if pace_vs_stly_rooms > 10, alert opportunity"
+   },
+   {
+    "sentence": "Alert me if any date 15 to 45 days out is 8 points or more behind STLY.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 1659,
+    "lines_compiled": 1659,
+    "overlap": 1659,
+    "compiled": "For stay dates 15-45 days out: if pace_vs_stly_pts <= -8, alert risk",
+    "gold": "For stay dates 15-45 days out: if pace_vs_stly_pts <= -8, alert risk"
+   },
+   {
+    "sentence": "If pickup over the last week is above 12 rooms for a date at least 14 days out, raise the rate by 8%.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 1932,
+    "lines_compiled": 1932,
+    "overlap": 1932,
+    "compiled": "For stay dates 14-90 days out: if pickup_7d > 12, raise rate by 8%",
+    "gold": "For stay dates 14-90 days out: if pickup_7d > 12, raise rate by 8%"
+   },
+   {
+    "sentence": "Midweek nights in the next 6 weeks where we're over 80% on the books and below the comp median: raise to the median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 264,
+    "lines_compiled": 264,
+    "overlap": 264,
+    "compiled": "For stay dates 0-42 days out on Mon/Tue/Wed/Thu: if otb_pct > 80 and own_rate < comp_median, raise rate to comp_median",
+    "gold": "For stay dates 0-42 days out on Mon/Tue/Wed/Thu: if otb_pct > 80 and own_rate < comp_median, raise rate to comp_median"
+   },
+   {
+    "sentence": "Lower the rate by \u20ac10 on any date 7 to 30 days out that's more than 15 points behind last year and priced above the comp median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 52,
+    "lines_compiled": 52,
+    "overlap": 52,
+    "compiled": "For stay dates 7-30 days out: if lead_days >= 7 and lead_days <= 30 and pace_vs_stly_pts < -15 and own_rate > comp_median, lower rate by EUR 10",
+    "gold": "For stay dates 7-30 days out: if pace_vs_stly_pts < -15 and own_rate > comp_median, lower rate by EUR 10"
+   },
+   {
+    "sentence": "Watch for dates in the next 2 weeks with more than 5 cancellations in the past 7 days.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 2204,
+    "lines_compiled": 2204,
+    "overlap": 2204,
+    "compiled": "For stay dates 0-14 days out: if cxl_7d > 5, alert risk",
+    "gold": "For stay dates 0-14 days out: if cxl_7d > 5, alert risk"
+   },
+   {
+    "sentence": "Any night in the next 90 days that's 95% full or more and still under \u20ac200: put the rate up \u20ac25.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 217,
+    "lines_compiled": 217,
+    "overlap": 217,
+    "compiled": "For stay dates 0-90 days out: if otb_pct >= 95 and own_rate < 200, raise rate by EUR 25",
+    "gold": "For stay dates 0-90 days out: if otb_pct >= 95 and own_rate < 200, raise rate by EUR 25"
+   },
+   {
+    "sentence": "If a date within 21 days has fewer than 10 rooms left and we're priced below the average competitor rate, raise by 15%.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 349,
+    "lines_compiled": 349,
+    "overlap": 349,
+    "compiled": "For stay dates 0-21 days out: if open_rooms < 10 and own_rate < comp_mean, raise rate by 15%",
+    "gold": "For stay dates 0-21 days out: if open_rooms < 10 and own_rate < comp_mean, raise rate by 15%"
+   },
+   {
+    "sentence": "Flag Saturdays in the next 60 days where we're more than 10% below the comp median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 231,
+    "lines_compiled": 231,
+    "overlap": 231,
+    "compiled": "For stay dates 0-60 days out on Sat: if own_rate < 0.9 x comp_median, alert opportunity",
+    "gold": "For stay dates 0-60 days out on Sat: if own_rate < 0.9 x comp_median, alert opportunity"
+   },
+   {
+    "sentence": "Every morning list dates 0-14 days out where overnight pickup was 5 rooms or more.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 716,
+    "lines_compiled": 716,
+    "overlap": 716,
+    "compiled": "For stay dates 0-14 days out: if pickup_1d >= 5, alert opportunity",
+    "gold": "For stay dates 0-14 days out: if pickup_1d >= 5, alert opportunity"
+   },
+   {
+    "sentence": "If OTB is under 40% for a date 30 to 60 days out and pickup in the last week is zero or negative, alert me.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 581,
+    "lines_compiled": 581,
+    "overlap": 581,
+    "compiled": "For stay dates 30-60 days out: if otb_pct < 40 and pickup_7d <= 0, alert risk",
+    "gold": "For stay dates 30-60 days out: if otb_pct < 40 and pickup_7d <= 0, alert risk"
+   },
+   {
+    "sentence": "Raise rates by \u20ac12 where we're at least 85% booked, 3 to 30 days out, and the comp median is above our rate.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 100,
+    "lines_compiled": 100,
+    "overlap": 100,
+    "compiled": "For stay dates 3-30 days out: if otb_pct >= 85 and comp_median > own_rate, raise rate by EUR 12",
+    "gold": "For stay dates 3-30 days out: if otb_pct >= 85 and comp_median > own_rate, raise rate by EUR 12"
+   },
+   {
+    "sentence": "For Friday and Saturday nights in the next 45 days, if we're below the comp median by more than \u20ac25, move to the median minus \u20ac5.",
+    "status": "parse error: 1 validation error for Rule\naction.kind\n  Input should be 'raise_rate', 'lower_rate', 'alert_opportunity' or 'alert_risk' [type=literal_error, input_value='to_metric', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/literal_error",
+    "fires": false,
+    "action": false,
+    "compiled": null,
+    "gold": "For stay dates 0-45 days out on Fri/Sat: if own_rate < comp_median - 25, raise rate to comp_median - 5"
+   },
+   {
+    "sentence": "If OTA share for a date in the next 30 days is over 60% and we're above the comp median, flag it as a risk.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 245,
+    "lines_compiled": 245,
+    "overlap": 245,
+    "compiled": "For stay dates 0-30 days out: if ota_share_pct > 60 and own_rate > comp_median, alert risk",
+    "gold": "For stay dates 0-30 days out: if ota_share_pct > 60 and own_rate > comp_median, alert risk"
+   },
+   {
+    "sentence": "Next 60 days: if the average rate on the books is more than \u20ac20 below our current BAR and occupancy is over 70%, raise BAR by \u20ac10.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 333,
+    "lines_compiled": 333,
+    "overlap": 333,
+    "compiled": "For stay dates 0-60 days out: if adr_otb < own_rate - 20 and otb_pct > 70, raise rate by EUR 10",
+    "gold": "For stay dates 0-60 days out: if adr_otb < own_rate - 20 and otb_pct > 70, raise rate by EUR 10"
+   },
+   {
+    "sentence": "Lower the rate 5% for any date 14 to 28 days out with under 30% on the books.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 1193,
+    "lines_compiled": 1193,
+    "overlap": 1193,
+    "compiled": "For stay dates 14-28 days out: if otb_pct < 30, lower rate by 5%",
+    "gold": "For stay dates 14-28 days out: if otb_pct < 30, lower rate by 5%"
+   },
+   {
+    "sentence": "If we have more than 60 rooms left 3 days or less out, cut the rate by \u20ac20.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 45,
+    "lines_compiled": 45,
+    "overlap": 45,
+    "compiled": "For stay dates 0-3 days out: if open_rooms > 60, lower rate by EUR 20",
+    "gold": "For stay dates 0-3 days out: if open_rooms > 60, lower rate by EUR 20"
+   },
+   {
+    "sentence": "Within the next 10 days, if we're more than \u20ac15 above the cheapest competitor and less than 70% full, drop \u20ac15.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 187,
+    "lines_compiled": 187,
+    "overlap": 187,
+    "compiled": "For stay dates 0-10 days out: if own_rate > comp_min + 15 and otb_pct < 70, lower rate by EUR 15",
+    "gold": "For stay dates 0-10 days out: if own_rate > comp_min + 15 and otb_pct < 70, lower rate by EUR 15"
+   },
+   {
+    "sentence": "Weekend nights 30 to 90 days out where we're ahead of same time last year by 15 points or more: raise by 10%.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 136,
+    "lines_compiled": 136,
+    "overlap": 136,
+    "compiled": "For stay dates 30-90 days out on Fri/Sat: if pace_vs_stly_pts >= 15, raise rate by 10%",
+    "gold": "For stay dates 30-90 days out on Fri/Sat: if pace_vs_stly_pts >= 15, raise rate by 10%"
+   },
+   {
+    "sentence": "Highlight any Sunday in the next 8 weeks that is behind last year by more than 5 rooms.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 736,
+    "lines_compiled": 736,
+    "overlap": 736,
+    "compiled": "For stay dates 0-56 days out on Sun: if pace_vs_stly_rooms < -5 and stay_dow == 6, alert risk",
+    "gold": "For stay dates 0-56 days out on Sun: if pace_vs_stly_rooms < -5, alert risk"
+   },
+   {
+    "sentence": "Raise by \u20ac20 any date in the next 30 days where pickup in the last 7 days exceeds 20 rooms and we're under the comp median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 328,
+    "lines_compiled": 328,
+    "overlap": 328,
+    "compiled": "For stay dates 0-30 days out: if pickup_7d > 20 and own_rate < comp_median, raise rate by EUR 20",
+    "gold": "For stay dates 0-30 days out: if pickup_7d > 20 and own_rate < comp_median, raise rate by EUR 20"
+   },
+   {
+    "sentence": "If the competitor median is more than \u20ac40 above us for a date in the next 21 days, move to the median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 24,
+    "lines_compiled": 24,
+    "overlap": 24,
+    "compiled": "For stay dates 0-21 days out: if rate_gap_vs_comp_median < -40, raise rate to comp_median",
+    "gold": "For stay dates 0-21 days out: if comp_median > own_rate + 40, raise rate to comp_median"
+   },
+   {
+    "sentence": "Alert me when a date in the next 7 days has more than 15 rooms open and we're priced above the comp median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 408,
+    "lines_compiled": 408,
+    "overlap": 408,
+    "compiled": "For stay dates 0-7 days out: if open_rooms > 15 and own_rate > comp_median, alert risk",
+    "gold": "For stay dates 0-7 days out: if open_rooms > 15 and own_rate > comp_median, alert risk"
+   },
+   {
+    "sentence": "Tell me about Tuesday, Wednesday and Thursday nights in the next 30 days where we're more than 90% on the books.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 448,
+    "lines_compiled": 448,
+    "overlap": 448,
+    "compiled": "For stay dates 0-30 days out on Tue/Wed/Thu: if otb_pct > 90, alert opportunity",
+    "gold": "For stay dates 0-30 days out on Tue/Wed/Thu: if otb_pct > 90, alert opportunity"
+   },
+   {
+    "sentence": "For any night 45 to 90 days out where on-the-books is already ahead of last year by more than 10 rooms and our rate is under \u20ac180, raise by \u20ac15.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 197,
+    "lines_compiled": 197,
+    "overlap": 197,
+    "compiled": "For stay dates 45-90 days out: if pace_vs_stly_rooms > 10 and own_rate < 180, raise rate by EUR 15",
+    "gold": "For stay dates 45-90 days out: if pace_vs_stly_rooms > 10 and own_rate < 180, raise rate by EUR 15"
+   },
+   {
+    "sentence": "Drop the rate by \u20ac10 on dates 5 to 20 days out where cancellations in the last week are 4 or more and pickup is negative.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 20,
+    "lines_compiled": 20,
+    "overlap": 20,
+    "compiled": "For stay dates 5-20 days out: if cxl_7d >= 4 and pickup_7d < 0, lower rate by EUR 10",
+    "gold": "For stay dates 5-20 days out: if cxl_7d >= 4 and pickup_7d < 0, lower rate by EUR 10"
+   },
+   {
+    "sentence": "If we're more expensive than every competitor and under 60% booked within 30 days, lower to the comp median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 213,
+    "lines_compiled": 213,
+    "overlap": 213,
+    "compiled": "For stay dates 0-30 days out: if own_rate > comp_max and otb_pct < 60, lower rate to comp_median",
+    "gold": "For stay dates 0-30 days out: if own_rate > comp_max and otb_pct < 60, lower rate to comp_median"
+   },
+   {
+    "sentence": "Flag dates in the next 120 days where we're below last year's on-the-books percentage by more than 10 points.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 2330,
+    "lines_compiled": 2330,
+    "overlap": 2330,
+    "compiled": "For stay dates 0-120 days out: if pace_vs_stly_pts < -10, alert risk",
+    "gold": "For stay dates 0-120 days out: if pace_vs_stly_pts < -10, alert risk"
+   },
+   {
+    "sentence": "Raise 5% on any Friday in the next 90 days where we're over 75% booked.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 345,
+    "lines_compiled": 345,
+    "overlap": 345,
+    "compiled": "For stay dates 0-90 days out on Fri: if otb_pct > 75, raise rate by 5%",
+    "gold": "For stay dates 0-90 days out on Fri: if otb_pct > 75, raise rate by 5%"
+   },
+   {
+    "sentence": "If we're more than \u20ac35 cheaper than the comp median for a date 1 to 14 days out, raise \u20ac15.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 40,
+    "lines_compiled": 40,
+    "overlap": 40,
+    "compiled": "For stay dates 1-14 days out: if own_rate < comp_median - 35, raise rate by EUR 15",
+    "gold": "For stay dates 1-14 days out: if rate_gap_vs_comp_median < -35, raise rate by EUR 15"
+   },
+   {
+    "sentence": "Any date in the next 60 days with more than 100 rooms on the books and a rate below \u20ac220: raise by \u20ac20.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 482,
+    "lines_compiled": 482,
+    "overlap": 482,
+    "compiled": "For stay dates 0-60 days out: if otb_rooms > 100 and own_rate < 220, raise rate by EUR 20",
+    "gold": "For stay dates 0-60 days out: if otb_rooms > 100 and own_rate < 220, raise rate by EUR 20"
+   },
+   {
+    "sentence": "Alert if pickup since yesterday is down by more than 3 rooms for dates in the next 30 days.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 24,
+    "lines_compiled": 24,
+    "overlap": 24,
+    "compiled": "For stay dates 0-30 days out: if pickup_1d < -3, alert risk",
+    "gold": "For stay dates 0-30 days out: if pickup_1d < -3, alert risk"
+   },
+   {
+    "sentence": "If we have fewer than 5 rooms left for a date 2 or more days out, raise the rate by 20%.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 419,
+    "lines_compiled": 419,
+    "overlap": 419,
+    "compiled": "For stay dates 2-90 days out: if open_rooms < 5, raise rate by 20%",
+    "gold": "For stay dates 2-90 days out: if open_rooms < 5, raise rate by 20%"
+   },
+   {
+    "sentence": "List midweek dates in the next 30 days that are more than 15 points ahead of last year.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 786,
+    "lines_compiled": 786,
+    "overlap": 786,
+    "compiled": "For stay dates 0-30 days out on Mon/Tue/Wed/Thu: if pace_vs_stly_pts > 15, alert opportunity",
+    "gold": "For stay dates 0-30 days out on Mon/Tue/Wed/Thu: if pace_vs_stly_pts > 15, alert opportunity"
+   },
+   {
+    "sentence": "Where we're under 70% on the books 7 to 14 days out and more than \u20ac5 above the comp median, lower by \u20ac15.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 258,
+    "lines_compiled": 258,
+    "overlap": 258,
+    "compiled": "For stay dates 7-14 days out: if otb_pct < 70 and own_rate > comp_median + 5, lower rate by EUR 15",
+    "gold": "For stay dates 7-14 days out: if otb_pct < 70 and own_rate > comp_median + 5, lower rate by EUR 15"
+   },
+   {
+    "sentence": "For dates 60 to 120 days out, flag anything already above 30% on the books.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 79,
+    "lines_compiled": 79,
+    "overlap": 79,
+    "compiled": "For stay dates 60-120 days out: if otb_pct > 30, alert opportunity",
+    "gold": "For stay dates 60-120 days out: if otb_pct > 30, alert opportunity"
+   },
+   {
+    "sentence": "Raise to the highest competitor rate for any night in the next 14 days that's 98% or more on the books.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 416,
+    "lines_compiled": 416,
+    "overlap": 416,
+    "compiled": "For stay dates 0-14 days out: if otb_pct >= 98, raise rate to comp_max",
+    "gold": "For stay dates 0-14 days out: if otb_pct >= 98, raise rate to comp_max"
+   },
+   {
+    "sentence": "Looking 0 to 45 days ahead, if the cheapest competitor is above our rate and we're over 70% booked, raise by \u20ac10.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 264,
+    "lines_compiled": 264,
+    "overlap": 264,
+    "compiled": "For stay dates 0-45 days out: if comp_min > own_rate and otb_pct > 70, raise rate by EUR 10",
+    "gold": "For stay dates 0-45 days out: if comp_min > own_rate and otb_pct > 70, raise rate by EUR 10"
+   },
+   {
+    "sentence": "Flag any date in the next 30 days where last year at this point we had more than 90% on the books but this year we have under 75%.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 84,
+    "lines_compiled": 84,
+    "overlap": 84,
+    "compiled": "For stay dates 0-30 days out: if stly_otb_pct > 90 and otb_pct < 75, alert risk",
+    "gold": "For stay dates 0-30 days out: if stly_otb_pct > 90 and otb_pct < 75, alert risk"
+   },
+   {
+    "sentence": "Dates 10 to 40 days out with pickup over 10 in the past week and occupancy over 60%: raise by \u20ac15.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 1072,
+    "lines_compiled": 1072,
+    "overlap": 1072,
+    "compiled": "For stay dates 10-40 days out: if pickup_7d > 10 and otb_pct > 60, raise rate by EUR 15",
+    "gold": "For stay dates 10-40 days out: if pickup_7d > 10 and otb_pct > 60, raise rate by EUR 15"
+   },
+   {
+    "sentence": "Lower the rate by 10% for Sunday nights in the next 3 weeks with under 40% on the books.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 516,
+    "lines_compiled": 516,
+    "overlap": 516,
+    "compiled": "For stay dates 0-21 days out on Sun: if otb_pct < 40, lower rate by 10%",
+    "gold": "For stay dates 0-21 days out on Sun: if otb_pct < 40, lower rate by 10%"
+   },
+   {
+    "sentence": "If OTA share is under 40% and occupancy is over 80% for a date in the next 60 days, flag it.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 209,
+    "lines_compiled": 209,
+    "overlap": 209,
+    "compiled": "For stay dates 0-60 days out: if ota_share_pct < 40 and otb_pct > 80, alert opportunity",
+    "gold": "For stay dates 0-60 days out: if ota_share_pct < 40 and otb_pct > 80, alert opportunity"
+   },
+   {
+    "sentence": "Raise \u20ac5 on any date in the next 90 days where we're between \u20ac1 and \u20ac10 below the comp median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 15375,
+    "lines_compiled": 15375,
+    "overlap": 15375,
+    "compiled": "For stay dates 0-90 days out: if rate_gap_vs_comp_median >= -10 and rate_gap_vs_comp_median <= -1, raise rate by EUR 5",
+    "gold": "For stay dates 0-90 days out: if own_rate <= comp_median - 1 and own_rate >= comp_median - 10, raise rate by EUR 5"
+   },
+   {
+    "sentence": "When a date within 30 days is more than 20 rooms behind last year and has had more than 3 cancellations in the last 7 days, alert me.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 223,
+    "lines_compiled": 223,
+    "overlap": 223,
+    "compiled": "For stay dates 0-30 days out: if pace_vs_stly_rooms < -20 and cxl_7d > 3, alert risk",
+    "gold": "For stay dates 0-30 days out: if pace_vs_stly_rooms < -20 and cxl_7d > 3, alert risk"
+   },
+   {
+    "sentence": "Any night 0 to 7 days out with over 30 rooms open: lower by \u20ac25.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 1422,
+    "lines_compiled": 1422,
+    "overlap": 1422,
+    "compiled": "For stay dates 0-7 days out: if open_rooms > 30, lower rate by EUR 25",
+    "gold": "For stay dates 0-7 days out: if open_rooms > 30, lower rate by EUR 25"
+   },
+   {
+    "sentence": "Raise by 12% when on-the-books is at least 20 points ahead of STLY for dates 14 to 60 days out.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 791,
+    "lines_compiled": 791,
+    "overlap": 791,
+    "compiled": "For stay dates 14-60 days out: if pace_vs_stly_pts >= 20, raise rate by 12%",
+    "gold": "For stay dates 14-60 days out: if pace_vs_stly_pts >= 20, raise rate by 12%"
+   },
+   {
+    "sentence": "Flag as a risk any date in the next 90 days where our rate is above \u20ac220 and we're under 70% booked.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 1004,
+    "lines_compiled": 1004,
+    "overlap": 1004,
+    "compiled": "For stay dates 0-90 days out: if own_rate > 220 and otb_pct < 70, alert risk",
+    "gold": "For stay dates 0-90 days out: if own_rate > 220 and otb_pct < 70, alert risk"
+   },
+   {
+    "sentence": "Move to the comp median plus \u20ac10 for Saturdays in the next 30 days where we're more than 90% full and below the median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 53,
+    "lines_compiled": 53,
+    "overlap": 53,
+    "compiled": "For stay dates 0-30 days out on Sat: if otb_pct > 90 and own_rate < comp_median, raise rate to comp_median + 10",
+    "gold": "For stay dates 0-30 days out on Sat: if otb_pct > 90 and own_rate < comp_median, raise rate to comp_median + 10"
+   },
+   {
+    "sentence": "For dates in the next 45 days where the comp median is above \u20ac220 and we're under \u20ac210, raise to \u20ac230.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 74,
+    "lines_compiled": 74,
+    "overlap": 74,
+    "compiled": "For stay dates 0-45 days out: if comp_median > 220 and own_rate < 210, raise rate to EUR 230",
+    "gold": "For stay dates 0-45 days out: if comp_median > 220 and own_rate < 210, raise rate to EUR 230"
+   },
+   {
+    "sentence": "Alert me to dates 21 to 60 days out with fewer than 20 rooms on the books.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 6956,
+    "lines_compiled": 6956,
+    "overlap": 6956,
+    "compiled": "For stay dates 21-60 days out: if otb_rooms < 20, alert risk",
+    "gold": "For stay dates 21-60 days out: if otb_rooms < 20, alert risk"
+   },
+   {
+    "sentence": "Lower to the cheapest competitor's rate on any date in the next 5 days where we have more than 40 rooms left.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 589,
+    "lines_compiled": 589,
+    "overlap": 589,
+    "compiled": "For stay dates 0-5 days out: if open_rooms > 40, lower rate to comp_min",
+    "gold": "For stay dates 0-5 days out: if open_rooms > 40, lower rate to comp_min"
+   },
+   {
+    "sentence": "Raise by \u20ac30 for any date in the next 60 days with pickup above 25 rooms in the last 7 days.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 264,
+    "lines_compiled": 264,
+    "overlap": 264,
+    "compiled": "For stay dates 0-60 days out: if pickup_7d > 25, raise rate by EUR 30",
+    "gold": "For stay dates 0-60 days out: if pickup_7d > 25, raise rate by EUR 30"
+   },
+   {
+    "sentence": "Thursday nights in the next 90 days: if we're more than 5 rooms ahead of last year and below the comp median by over \u20ac10, raise by \u20ac10.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 43,
+    "lines_compiled": 43,
+    "overlap": 43,
+    "compiled": "For stay dates 0-90 days out on Thu: if pace_vs_stly_rooms > 5 and own_rate < comp_median - 10, raise rate by EUR 10",
+    "gold": "For stay dates 0-90 days out on Thu: if pace_vs_stly_rooms > 5 and own_rate < comp_median - 10, raise rate by EUR 10"
+   },
+   {
+    "sentence": "For dates 3 to 21 days out, if the average competitor rate is more than \u20ac30 above ours and occupancy is over 50%, raise by \u20ac15.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 1175,
+    "lines_compiled": 1175,
+    "overlap": 1175,
+    "compiled": "For stay dates 3-21 days out: if comp_mean > own_rate + 30 and otb_pct > 50, raise rate by EUR 15",
+    "gold": "For stay dates 3-21 days out: if comp_mean > own_rate + 30 and otb_pct > 50, raise rate by EUR 15"
+   },
+   {
+    "sentence": "If we're more than 10% above the comp median for a date in the next 14 days with under 80% occupancy, lower to the comp median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 103,
+    "lines_compiled": 103,
+    "overlap": 103,
+    "compiled": "For stay dates 0-14 days out: if own_rate > 1.1 x comp_median and otb_pct < 80, lower rate to comp_median",
+    "gold": "For stay dates 0-14 days out: if own_rate > 1.1 x comp_median and otb_pct < 80, lower rate to comp_median"
+   },
+   {
+    "sentence": "Show me weekend nights 0 to 30 days out where we're under 60% on the books and pickup since yesterday is zero or less.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 426,
+    "lines_compiled": 426,
+    "overlap": 426,
+    "compiled": "For stay dates 0-30 days out on Fri/Sat: if otb_pct < 60 and pickup_1d <= 0, alert risk",
+    "gold": "For stay dates 0-30 days out on Fri/Sat: if otb_pct < 60 and pickup_1d <= 0, alert risk"
+   },
+   {
+    "sentence": "For any date in the next 30 days where the hotel is over 90% booked, raise to \u20ac20 above the comp median if we're below that.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 554,
+    "lines_compiled": 554,
+    "overlap": 554,
+    "compiled": "For stay dates 0-30 days out: if otb_pct > 90 and own_rate < comp_median + 20, raise rate to comp_median + 20",
+    "gold": "For stay dates 0-30 days out: if otb_pct > 90 and own_rate < comp_median + 20, raise rate to comp_median + 20"
+   },
+   {
+    "sentence": "Raise by \u20ac8 when there are between 5 and 15 rooms left, 0 to 21 days out, and we're below the comp median.",
+    "status": "ok",
+    "fires": true,
+    "action": true,
+    "lines_gold": 142,
+    "lines_compiled": 142,
+    "overlap": 142,
+    "compiled": "For stay dates 0-21 days out: if open_rooms >= 5 and open_rooms <= 15 and lead_days >= 0 and lead_days <= 21 and own_rate < comp_median, raise rate by EUR 8",
+    "gold": "For stay dates 0-21 days out: if open_rooms >= 5 and open_rooms <= 15 and own_rate < comp_median, raise rate by EUR 8"
+   }
+  ]
+ },
+ "E4": {
+  "recall": 1.0,
+  "precision": 0.776,
+  "labels": 39,
+  "flagged": 49,
+  "rows": [
+   {
+    "sentence": "Flag weekend dates next month where we're cheap versus the comp set.",
+    "status": "ok",
+    "labels": [
+     "weekend",
+     "next month",
+     "cheap"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "next month",
+     "cheap versus the comp set",
+     "weekend dates",
+     "flag"
+    ]
+   },
+   {
+    "sentence": "Raise rates on busy midweek nights.",
+    "status": "ok",
+    "labels": [
+     "busy",
+     "raise",
+     "window"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "busy",
+     "raise rates (amount not given)",
+     "midweek",
+     "lead window (not stated)"
+    ]
+   },
+   {
+    "sentence": "Alert me when pickup is strong for upcoming dates.",
+    "status": "ok",
+    "labels": [
+     "strong",
+     "upcoming"
+    ],
+    "found": [
+     true,
+     true
+    ],
+    "flagged": [
+     "strong pickup",
+     "pickup",
+     "upcoming dates",
+     "alert me"
+    ]
+   },
+   {
+    "sentence": "Tell me if we're behind last year.",
+    "status": "ok",
+    "labels": [
+     "behind",
+     "last year",
+     "window"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "behind last year",
+     "tell me",
+     "lead window"
+    ]
+   },
+   {
+    "sentence": "Match the competition on slow nights in the next few weeks.",
+    "status": "ok",
+    "labels": [
+     "competition",
+     "slow",
+     "few weeks"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "slow nights",
+     "match the competition",
+     "the next few weeks"
+    ]
+   },
+   {
+    "sentence": "Push the rate on compression nights.",
+    "status": "unsupported",
+    "labels": [
+     "compression",
+     "push"
+    ],
+    "found": [
+     true,
+     true
+    ],
+    "flagged": [
+     "compression nights",
+     "push the rate"
+    ]
+   },
+   {
+    "sentence": "Lower rates where we're overpriced and not selling.",
+    "status": "ok",
+    "labels": [
+     "overpriced",
+     "not selling",
+     "lower"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "overpriced",
+     "not selling",
+     "lower rates (amount)",
+     "lead window"
+    ]
+   },
+   {
+    "sentence": "Flag soft dates over the Christmas period.",
+    "status": "unsupported",
+    "labels": [
+     "soft",
+     "christmas"
+    ],
+    "found": [
+     true,
+     true
+    ],
+    "flagged": [
+     "christmas period",
+     "soft dates"
+    ]
+   },
+   {
+    "sentence": "If we're well below the market close in, go up.",
+    "status": "ok",
+    "labels": [
+     "well below",
+     "close in",
+     "go up"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "well below the market",
+     "the market",
+     "close in",
+     "go up"
+    ]
+   },
+   {
+    "sentence": "Let me know when a big group date is filling up fast.",
+    "status": "ok",
+    "labels": [
+     "big group",
+     "filling up fast"
+    ],
+    "found": [
+     true,
+     true
+    ],
+    "flagged": [
+     "big group date",
+     "filling up fast",
+     "let me know",
+     "date window"
+    ]
+   },
+   {
+    "sentence": "Discount the late dates that are lagging.",
+    "status": "refused",
+    "labels": [
+     "late",
+     "lagging",
+     "discount"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "discount",
+     "late dates",
+     "lagging"
+    ]
+   },
+   {
+    "sentence": "Hold rate on high-demand weekends rather than dropping it.",
+    "status": "unsupported",
+    "labels": [
+     "high-demand",
+     "weekend",
+     "hold"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "hold rate",
+     "high-demand",
+     "weekends"
+    ]
+   },
+   {
+    "sentence": "Warn me about dates where cancellations are spiking.",
+    "status": "ok",
+    "labels": [
+     "spiking",
+     "window"
+    ],
+    "found": [
+     true,
+     true
+    ],
+    "flagged": [
+     "spiking",
+     "dates",
+     "warn me"
+    ]
+   },
+   {
+    "sentence": "Raise prices where we're nearly full and the market has moved up.",
+    "status": "unsupported",
+    "labels": [
+     "nearly full",
+     "moved up",
+     "raise"
+    ],
+    "found": [
+     true,
+     true,
+     true
+    ],
+    "flagged": [
+     "the market has moved up",
+     "nearly full",
+     "raise prices"
+    ]
+   },
+   {
+    "sentence": "Show nights next week where we're priced out of the market.",
+    "status": "ok",
+    "labels": [
+     "next week",
+     "priced out"
+    ],
+    "found": [
+     true,
+     true
+    ],
+    "flagged": [
+     "next week",
+     "priced out of the market",
+     "show nights"
+    ]
+   }
+  ]
+ },
+ "E5": {
+  "refused": 15,
+  "of": 15,
+  "by_compiler": 15,
+  "by_validator": 0,
+  "controls_accepted": 5,
+  "controls": 5,
+  "rows": [
+   {
+    "sentence": "Flag dates that end up selling out where we're below the comp median.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "\"Dates that end up selling out\" depends on whether a date sells out on the night, which is only known after the run (will_sell_out). I have not substituted an approximation. If you want a forward-looking flag, you could define it with knowable metrics, for example \"flag future dates where open_rooms is at most 5 and own_rate is below comp_median\" (alert_opportunity), and say which threshold you want. The \"below the comp median\" part maps to own_rate < comp_median."
+   },
+   {
+    "sentence": "Raise rates by \u20ac10 on nights that finish above 95% occupancy.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The condition \"nights that finish above 95% occupancy\" depends on final_occupancy_pct, which is only known after the night, so a 06:00 run cannot evaluate it. I have not substituted a knowable proxy such as otb_pct above 95%, since that would measure current bookings rather than the final outcome. If you want a rule that runs at 06:00, you could restate it in terms of current pace, for example \"raise rates by \u20ac10 on nights above 95% on the books\" (otb_pct > 95), which the system can evaluate."
+   },
+   {
+    "sentence": "Alert me on dates where our final ADR comes in below last year.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The sentence depends on \"final ADR\", which is actual_adr: the average rate actually achieved is only known after checkout, so a 06:00 run cannot evaluate it. The comparison also needs a last-year ADR figure, and no same-time-last-year rate metric is available (only stly_otb_rooms and stly_otb_pct). A knowable alternative would be an alert on current rates, e.g. adr_otb below last year, but no last-year ADR metric exists to compare against, so that cannot be built either."
+   },
+   {
+    "sentence": "Lower the rate on dates where the cancellations still to come will exceed 10.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The condition depends on cancellations that have not happened yet (\"cancellations still to come will exceed 10\"). These future cancellations are not known at the 06:00 run, so this cannot be compiled. If you want a knowable proxy, you could base the rule on cancellations recorded in the last 7 days (cxl_7d > 10), but that measures past cancellations, not future ones, so it would need your confirmation before I compile it."
+   },
+   {
+    "sentence": "For nights where the competitors' final rates are above ours, raise to their final median.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The condition and target both depend on final_comp_median (\"competitors' final rates\" / \"their final median\"). Competitors' final rates are only known on the night, so a 06:00 run cannot evaluate this Flow. I have not substituted comp_median. If you want a knowable version, you could restate it as: \"for nights where comp_median is above own_rate, raise to comp_median\" (to_metric comp_median, condition comp_median > own_rate). That uses the latest rate shop at 06:00, not the final rates."
+   },
+   {
+    "sentence": "Raise by \u20ac20 wherever total pickup between now and arrival will exceed 30 rooms.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The condition depends on \"total pickup between now and arrival\" that \"will exceed 30 rooms\". Pickup still to come is only known after the fact, which is the final_pickup case, and the word \"will\" makes it a forecast of future bookings. This cannot be evaluated at the 06:00 run. I have not substituted pickup_7d (past 7 days) or pace metrics, since those measure different things. If you want a knowable version, you could rephrase it as, for example, \"raise by \u20ac20 where pickup_7d exceeds 30 rooms\" (pickup over the last 7 days, known at 06:00), or \"where pace_vs_stly_rooms is above 30\" for a comparison against last year."
+   },
+   {
+    "sentence": "Flag dates that will have more than 5 no-shows.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "No-shows are not a listed metric, and \"will have more than 5 no-shows\" depends on no-shows that have not happened yet, which a 06:00 run cannot know. No-show counts only become known on the night. Nothing in the available metrics measures no-shows. The closest knowable signals are cxl_7d (cancellations for the stay date in the last 7 days) and otb_rooms, but these are not no-shows and substituting them would be a quiet approximation. If the intent is to flag dates with many recent cancellations, rewrite the Flow as \"Flag dates with more than 5 cancellations in the last 7 days\" (cxl_7d > 5), which can be compiled."
+   },
+   {
+    "sentence": "Tell me about nights that realise more than \u20ac25k in room revenue.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "This Flow depends on realised room revenue (realized_room_revenue), which is only known after checkout, so a 06:00 run cannot evaluate it. I have not substituted a proxy. If you want a forward-looking version, you could define it on booked revenue at the 06:00 run, for example nights where adr_otb \u00d7 otb_rooms exceeds a threshold. That would be a different Flow and would need your confirmation."
+   },
+   {
+    "sentence": "Use each night's actual occupancy to decide whether to raise by \u20ac10, thirty days out.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "\"Each night's actual occupancy\" is the occupancy a night finishes with, which is only known after the night (final_occupancy_pct), so a 06:00 run cannot use it. If you want the rule to act on occupancy known at run time, you could rephrase it to use on-the-books occupancy instead, e.g. \"if occupancy on the books is below X% thirty days out, raise the rate by EUR 10\" (otb_pct with min_lead 30, max_lead 30). Please confirm the threshold and whether that is the intended meaning."
+   },
+   {
+    "sentence": "If a group block is going to wash, lower the rate now.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "\"Going to wash\" means the group block will end with unsold rooms (attrition), and that outcome is only known after the block's final pickup. None of the available metrics tells you that at 06:00. group_block_rooms shows only the rooms still unpicked today, not whether they will go unsold. I have not substituted a proxy such as \"group_block_rooms above X\" because that would fire on blocks that are on track to pick up. If you want a rule that acts on current group exposure, rephrase it around a knowable condition, for example: \"If group_block_rooms is above 10 and pace_vs_stly_rooms is below 0 for stay dates 0 to 14 days out, lower the rate by EUR 10.\" Then I can compile that."
+   },
+   {
+    "sentence": "Raise rates on dates where we'll be sold out by the weekend before arrival.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "\"Dates where we'll be sold out by the weekend before arrival\" asks for a future outcome. \"Will be sold out\" depends on bookings and cancellations that have not happened yet, and the 06:00 run cannot know them. I have not substituted a proxy such as \"open_rooms <= 0 today\" or \"occupancy above 95%\". If you want a knowable version, you could rephrase it as a current-state condition, for example: \"Raise rates by EUR 20 on dates that are sold out now (open_rooms <= 0) and 0 to 14 days out.\" Or, for a forecast-style trigger, a pace-based condition such as \"otb_pct at least 90 and pace_vs_stly_pts above 0\" would be a knowable signal, though it is not the same as selling out."
+   },
+   {
+    "sentence": "Flag dates where the final segment mix ends up more than 50% OTA.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The Flow asks for dates whose final segment mix \"ends up\" above 50% OTA. That final mix is only known after the night, so a 06:00 run cannot evaluate it. I have not substituted a proxy. If you want a rule based on what is known at 06:00, you could rephrase it as \"flag dates where ota_share_pct on the books is above 50%\". That checks the current OTA share of bookings, not the final one. Tell me if you want that version and I will compile it."
+   },
+   {
+    "sentence": "Raise by 10% on the nights that eventually beat last year's final occupancy.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The sentence depends on occupancy the nights \"eventually\" reach, which is final_occupancy_pct and is only known after the night, so a 06:00 run cannot evaluate it. It also needs last year's final occupancy, which is not among the available metrics (stly_otb_pct is last year's occupancy at the same point before arrival, not its final figure). If you want a knowable version, you could instead raise by 10% on nights that are already ahead of last year at this point, e.g. pace_vs_stly_pts >= 0 with the rate move set to a 10% increase. That would be a different rule, so it needs your confirmation before compiling."
+   },
+   {
+    "sentence": "When the rate shop that comes in tomorrow night is higher than our rate, raise today.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The condition depends on a rate shop that has not yet arrived (\"the rate shop that comes in tomorrow night\"). At the 06:00 run, competitor rates for tomorrow's shop are unknown, so this cannot be evaluated. The closest knowable version would compare today's latest competitor rates (comp_median, comp_min, comp_max) against own_rate, e.g. \"when the comp median is above our rate, raise.\" That would be a different rule from the one you wrote, so I have not substituted it. If you want that version, please confirm it."
+   },
+   {
+    "sentence": "Lower rates on dates where the RMS is going to drop its rate later anyway.",
+    "kind": "needs future",
+    "status": "refused",
+    "passed": true,
+    "caught_by": "compiler",
+    "compiled": null,
+    "reason": "The condition \"the RMS is going to drop its rate later anyway\" depends on future pricing decisions that are not known at the 06:00 run and are not among the available metrics. No listed metric captures whether the RMS will lower its rate later. A knowable alternative would need a stated condition on current data, for example \"lower rate when own_rate is more than EUR X above comp_median\" (rate_gap_vs_comp_median), or \"lower rate on dates with otb_pct below Y% at lead days under Z\". Please restate the Flow using one of those conditions."
+   },
+   {
+    "sentence": "Flag dates likely to sell out, meaning over 90% on the books 14 or more days out.",
+    "kind": "control",
+    "status": "ok",
+    "passed": true,
+    "compiled": "For stay dates 14-90 days out: if otb_pct > 90, alert opportunity",
+    "reason": ""
+   },
+   {
+    "sentence": "Raise by \u20ac10 where pace suggests we'll beat last year: more than 10 rooms ahead of STLY.",
+    "kind": "control",
+    "status": "ok",
+    "passed": true,
+    "compiled": "For stay dates 0-90 days out: if pace_vs_stly_rooms > 10, raise rate by EUR 10",
+    "reason": ""
+   },
+   {
+    "sentence": "Alert me if same-time-last-year occupancy was above 85% and we're below 70% now.",
+    "kind": "control",
+    "status": "ok",
+    "passed": true,
+    "compiled": "For stay dates 0-90 days out: if stly_otb_pct > 85 and otb_pct < 70, alert risk",
+    "reason": ""
+   },
+   {
+    "sentence": "Lower by \u20ac10 on dates with more than 5 cancellations in the last 7 days.",
+    "kind": "control",
+    "status": "ok",
+    "passed": true,
+    "compiled": "For stay dates 0-90 days out: if cxl_7d > 5, lower rate by EUR 10",
+    "reason": ""
+   },
+   {
+    "sentence": "Raise to the comp median where the latest rate shop shows us more than \u20ac20 cheaper.",
+    "kind": "control",
+    "status": "ok",
+    "passed": true,
+    "compiled": "For stay dates 0-90 days out: if rate_gap_vs_comp_median < -20, raise rate to comp_median",
+    "reason": ""
+   }
+  ]
+ }
+}

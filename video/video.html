@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hindsight film</title>
+<script src="data.js"></script>
+<style>
+/* One timeline, two layouts: ?fmt=land (1920x1080) or ?fmt=port (1080x1350).
+   ?cut=master | open | end | thumb. App scenes use real screenshots of the running app. */
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Plex"; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Mono"; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+:root {
+  --bg: #f3f5f7; --card: #ffffff; --ink: #11181f; --muted: #66727d; --line: #d8dee4;
+  --six: #c2410c; --six-soft: #fde7da; --right: #15803d; --wrong: #b91c1c;
+  --display: "Archivo", "Arial Narrow", sans-serif; --body: "Plex", sans-serif; --mono: "Mono", monospace;
+  --W: 1920px; --H: 1080px;
+}
+body.port { --W: 1080px; --H: 1350px }
+body.thumb { --W: 1280px; --H: 720px }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { width: var(--W); height: var(--H); overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--body) }
+#stage { position: relative; width: var(--W); height: var(--H); overflow: hidden }
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden }
+.big { font: 850 300px/.85 var(--display); font-stretch: 68%; font-variant-numeric: tabular-nums; letter-spacing: -.02em }
+h2 { font: 800 84px/1.02 var(--display); font-stretch: 76%; letter-spacing: -.01em }
+.sub { font: 400 34px/1.35 var(--body); color: var(--muted) }
+.sub b { color: var(--ink); font-weight: 600 }
+
+/* captions (the narration) */
+#cap { position: absolute; left: 140px; right: 140px; top: 918px; text-align: center; font: 500 36px/1.3 var(--body); color: var(--ink); z-index: 8; text-wrap: balance }
+body.port #cap { left: 50px; right: 50px; top: 1112px; height: 176px; display: grid; place-items: center; font: 600 40px/1.25 var(--body);
+  background: var(--ink); color: #fff; border-radius: 14px; padding: 0 30px }
+#credit { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font: 400 18px var(--body); color: var(--muted); z-index: 8 }
+body.port #credit { bottom: 18px; font-size: 17px }
+
+/* hook */
+#hook { display: grid; place-content: center; justify-items: center; gap: 30px; padding-bottom: 150px }
+#hook .pair { display: flex; align-items: baseline; gap: 70px }
+#hook .old { font: 850 220px/.9 var(--display); font-stretch: 68%; color: var(--muted); position: relative }
+#hook .old i { position: absolute; left: -8px; right: -8px; top: 52%; height: 14px; background: var(--wrong); transform-origin: left; }
+#hook .new { color: var(--six) }
+#hook .lab { display: flex; gap: 70px; font: 500 30px var(--body); color: var(--muted) }
+body.port #hook { padding-bottom: 260px } body.port #hook .pair { flex-direction: column; align-items: center; gap: 10px }
+body.port #hook .lab { display: none }
+
+/* why */
+#why { padding: 90px 140px 0 }
+#why .rows { display: grid; gap: 46px; margin-top: 56px; max-width: 1640px }
+.row { display: grid; grid-template-columns: 420px 1fr 360px; gap: 36px; align-items: center }
+.row .who { font: 600 32px/1.25 var(--body) } .row .who span { display: block; font: 400 24px var(--body); color: var(--muted); margin-top: 4px }
+.bar { position: relative; height: 80px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; overflow: hidden }
+.bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink) }
+.bar .gone { position: absolute; top: 0; bottom: 0; background: var(--wrong) }
+.out { font: 800 64px/1 var(--display); font-stretch: 74%; color: var(--wrong) } .out span { display: block; font: 400 24px/1.3 var(--body); color: var(--muted); margin-top: 6px }
+#why .foot { margin-top: 50px }
+body.port #why { padding: 70px 50px 0 } body.port #why h2 { font-size: 72px }
+body.port #why .rows { gap: 40px; margin-top: 40px } body.port .row { grid-template-columns: 1fr; gap: 14px }
+body.port .out { font-size: 54px } body.port #why .foot { margin-top: 34px; font-size: 30px }
+
+/* app window */
+.win { position: absolute; left: 140px; top: 56px; width: 1640px; height: 836px; background: #fff; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(17,24,31,.10) }
+body.port .win { left: 40px; top: 40px; width: 1000px; height: 1046px }
+.win .bar2 { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #f7f9fa }
+.win .bar2 i { width: 13px; height: 13px; border-radius: 50%; background: var(--line) }
+.win .bar2 span { margin-left: 16px; font: 400 18px var(--mono); color: var(--muted) }
+.vp { position: absolute; left: 0; right: 0; top: 44px; bottom: 0; overflow: hidden; background: var(--bg) }
+.vp img { position: absolute; left: 0; top: 0; transform-origin: 0 0 }
+.hl { position: absolute; border: 4px solid var(--six); border-radius: 10px; box-shadow: 0 0 0 9999px rgba(17,24,31,.28); opacity: 0; pointer-events: none }
+.wipe { position: absolute; background: #fff }
+.cursor { position: absolute; width: 34px; height: 34px; z-index: 5; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)) }
+.ring { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border: 4px solid var(--six); border-radius: 50%; opacity: 0 }
+
+/* evals */
+#evals { padding: 70px 140px 0; display: grid; grid-template-columns: 820px 1fr; gap: 50px; align-content: start }
+#evals h2 { grid-column: 1 / -1; font-size: 70px }
+.term { background: #0f161c; color: #cfd8df; border-radius: 14px; padding: 24px 26px; font: 400 17px/1.55 var(--mono); height: 640px; overflow: hidden; white-space: pre }
+.term .ok { color: #4ade80 } .term .dim { color: #7b8b97 }
+.ev { display: grid; gap: 20px; align-content: start }
+.ev div { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 18px 22px; font: 400 25px/1.35 var(--body); opacity: 0 }
+.ev div b { display: block; font: 700 19px var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--six); margin-bottom: 4px }
+.ev div.lk { border-color: var(--ink) }
+body.port #evals { padding: 50px 40px 0; grid-template-columns: 1fr; gap: 22px }
+body.port #evals h2 { font-size: 60px } body.port .term { height: 400px; font-size: 16.5px; line-height: 1.5; padding: 18px 20px }
+body.port .ev { gap: 12px } body.port .ev div { font-size: 25px; line-height: 1.3; padding: 12px 18px } body.port .ev div b { font-size: 17px }
+
+/* cards */
+.card { display: grid; place-content: center; justify-items: center; text-align: center; gap: 34px; padding: 0 160px 120px }
+.card h1 { font: 850 220px/.86 var(--display); font-stretch: 70% }
+.card .say { font: 500 50px/1.25 var(--body); max-width: 1400px; text-wrap: balance }
+.card .link { font: 500 36px var(--mono) }
+.card .line { font: 600 72px/1.15 var(--display); font-stretch: 80%; max-width: 1500px; text-wrap: balance }
+.card .who { font: 400 40px/1.5 var(--body); color: var(--muted) } .card .who b { color: var(--ink); font-weight: 600 }
+body.port .card { padding: 0 60px 200px } body.port .card h1 { font-size: 180px } body.port .card .say { font-size: 44px }
+
+/* thumbnail */
+#thumb { display: grid; align-content: center; padding: 0 80px; gap: 26px }
+#thumb .t { font: 850 112px/.98 var(--display); font-stretch: 70%; letter-spacing: -.01em }
+#thumb .t s { color: var(--muted); text-decoration-color: var(--wrong); text-decoration-thickness: 10px }
+#thumb .t em { font-style: normal; color: var(--six) }
+#thumb .k { font: 500 30px var(--body); color: var(--muted) }
+#thumb .k b { color: var(--ink) }
+#thumb .k { display: flex; align-items: center; gap: 16px }
+#thumb .play { width: 54px; height: 54px; border-radius: 50%; background: var(--ink); position: relative; flex: none }
+#thumb .play::after { content: ""; position: absolute; left: 21px; top: 16px; border-left: 19px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent }
+</style>
+</head>
+<body>
+<div id="stage">
+  <section class="scene" id="hook">
+    <div class="pair"><span class="big old">84%<i></i></span><span class="big new">68%</span></div>
+    <div class="lab"><span>naive backtest</span><span>as it would really have run</span></div>
+    <p class="sub">Same rule · same hotel · <b>365 mornings</b> · <b>79,330 real bookings</b></p>
+  </section>
+
+  <section class="scene" id="why">
+    <h2>A normal backtest reads today's database.<br>Today's database already knows the ending.</h2>
+    <div class="rows">
+      <div class="row" id="r30"><div class="who">Rooms on the books<span>30 days before the night</span></div>
+        <div class="bar"><div class="fill"></div><div class="gone"></div></div>
+        <div class="out">15%<span>cancelled later or never showed up</span></div></div>
+      <div class="row" id="r60"><div class="who">Rooms on the books<span>60 days before the night</span></div>
+        <div class="bar"><div class="fill"></div><div class="gone"></div></div>
+        <div class="out">21%<span>cancelled later or never showed up</span></div></div>
+    </div>
+    <p class="sub foot">In this hotel, <b>42% of all bookings</b> were cancelled or no-shows. A naive backtest has already deleted them.</p>
+  </section>
+
+  <section class="scene" id="app">
+    <div class="win"><div class="bar2"><i></i><i></i><i></i><span>localhost:8000 · Hindsight</span></div>
+      <div class="vp" id="vp"><img id="shot"><div class="wipe" id="wipe"></div><div class="hl" id="hl"></div><div class="ring" id="ring"></div>
+        <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.6L21 11z" fill="#11181f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
+  </section>
+
+  <section class="scene" id="evals">
+    <h2>Why the number can be trusted</h2>
+    <div class="term" id="term"></div>
+    <div class="ev">
+      <div class="lk"><b>Leakage · rewind test</b>Rebuild the data as it stood on 12 past dates. Honest replay: <strong>0</strong> of 14,322,810 values change. Naive: <strong>414,760</strong>.</div>
+      <div class="lk"><b>Leakage · fence tests</b><strong>11 of 11</strong> pass, including “nothing recorded later changes a run”.</div>
+      <div><b>Lookahead refusal</b><strong>15 of 15</strong> rules that need future data refused. <strong>5 of 5</strong> normal rules accepted.</div>
+      <div><b>English → rule</b><strong>59 of 60</strong> sentences compiled correctly.</div>
+      <div><b>Ambiguity</b>Flags <strong>37 of 39</strong> known ambiguous phrases, at 88% precision.</div>
+    </div>
+  </section>
+
+  <section class="scene card" id="close">
+    <h1>Hindsight</h1>
+    <p class="say">Replay an agent rule on last year. Honestly.</p>
+    <p class="link">github.com/TayyibI/hindsight</p>
+  </section>
+
+  <section class="scene card" id="open">
+    <p class="line">Before an AI agent runs across thousands of hotels, replay it on last year. Honestly.</p>
+  </section>
+
+  <section class="scene card" id="end">
+    <h1 style="font-size:150px">Tayyib Ismail</h1>
+    <p class="who">AI engineer<br><b>github.com/TayyibI/hindsight</b><br><span id="email"></span></p>
+  </section>
+
+  <section class="scene" id="thumb">
+    <div class="t">Naive backtest: <s>84%</s>.<br>Honest: <em>68%</em>.</div>
+    <div class="k"><span class="play"></span><b>Hindsight</b> · 87-second walkthrough</div>
+  </section>
+
+  <div id="cap"></div>
+  <div id="credit">Data: public hotel booking demand dataset (Antonio, Almeida &amp; Nunes, 2019, CC BY 4.0)</div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search);
+const FMT = Q.get("fmt") || "land", CUT = Q.get("cut") || "master";
+document.body.classList.add(FMT === "port" ? "port" : "land");
+if (CUT === "thumb") document.body.classList.add("thumb");
+document.getElementById("email").textContent = Q.get("email") || "";   // render.py passes it; kept out of the repo
+const cl = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const outE = x => 1 - Math.pow(1 - cl(x), 3);
+const p = (t, a, d) => ease((t - a) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = id => document.getElementById(id);
+
+const SCENES = {
+  master: [["hook", 0, 6], ["why", 6, 20], ["app", 20, 50], ["evals", 50, 68], ["app", 68, 84], ["close", 84, 87]],
+  open: [["open", 0, 4]], end: [["end", 0, 4]], thumb: [["thumb", 0, 1]],
+}[CUT];
+const DURATION = SCENES[SCENES.length - 1][2];
+const CAPS = CUT !== "master" ? [] : [
+  [0.3, 5.8, "A rule that looked 84% right was really 68% right."],
+  [6.2, 12.8, "A normal backtest reads today's database. But today's database already knows how things ended."],
+  [13.0, 19.8, "Bookings cancelled later have vanished from it, so each past morning is judged with facts nobody had yet."],
+  [20.2, 27.4, "Write an agent rule in plain English. One model call turns it into a typed rule."],
+  [27.6, 32.9, "Replay it at 06:00 on every morning of last year, seeing only what was recorded before 06:00."],
+  [33.1, 38.8, "Open any morning: what the agent could see, what it decided, and on what evidence."],
+  [39.0, 43.9, "A naive backtest sees a different morning, with the later cancellations already removed."],
+  [44.1, 49.8, "Same rule, two answers. Only one of them could have happened."],
+  [50.2, 58.8, "Before trusting a result, test that the replay can't see the future."],
+  [59.0, 67.8, "Rewind the data to any past date: the honest replay doesn't change at all. The naive one does."],
+  [68.2, 75.8, "This is the gate an agent rule should pass before it's approved for reuse."],
+  [76.0, 83.8, "Its honest quality score, what each replay costs, and how long it takes."],
+];
+window.CAPS = CAPS;
+
+/* ---- app view geometry ---- */
+const M = FMT === "port" ? D.mob : D.desk, DIR = FMT === "port" ? "footage/mob/" : "footage/desk/";
+const VPW = FMT === "port" ? 996 : 1636, VPH = FMT === "port" ? 1000 : 790;
+const X0 = FMT === "port" ? 0 : 90;                      // css px cropped from the left
+const S = VPW / (FMT === "port" ? M.vw : 1100);           // screen px per css px
+const img = $("shot");
+const pre = {}; function src(f) { if (!pre[f]) { pre[f] = new Image(); pre[f].src = DIR + f; } return DIR + f; }
+for (let k = 0; k <= 68; k++) src(`type_${String(k).padStart(3, "0")}.jpg`); ["compiled.jpg", "replayed.jpg", "drilled.jpg"].forEach(src);
+function view(file, scroll) {
+  const s = DIR + file; if (img.getAttribute("src") !== s) img.setAttribute("src", s);
+  img.style.width = (M.vw * S) + "px";
+  img.style.transform = `translate(${-X0 * S}px, ${-scroll * S}px)`;
+  view.scroll = scroll;
+}
+const toVp = (x, y) => [(x - X0) * S, (y - view.scroll) * S];
+function box(el, b, a) { if (!b) { el.style.opacity = 0; return; } const [x, y] = toVp(b[1], b[2]);
+  Object.assign(el.style, { left: x - 8 + "px", top: y - 8 + "px", width: b[3] * S + 16 + "px", height: b[4] * S + 16 + "px", opacity: a }); }
+const topOf = id => M[id][1] - (FMT === "port" ? 14 : 22);
+const cells = id => M.cells.filter(c => c[0] === id);
+function cursor(x, y, a) { const [vx, vy] = toVp(x, y); Object.assign($("cur").style, { left: vx - 4 + "px", top: vy - 2 + "px", opacity: a }); }
+
+function appScene(t) {
+  const hl = $("hl"), wipe = $("wipe"), ring = $("ring"); let hb = null, ha = 0; wipe.style.opacity = 0; ring.style.opacity = 0;
+  const run = M.run, ta = M.sentence;
+  const runC = [run[0] + run[2] / 2, run[1] + run[3] / 2];
+  if (t < 26.2) {                                             // typing, then click "Replay the year"
+    const k = Math.round(68 * cl((t - 21.0) / 4.2));
+    view(`type_${String(k).padStart(3, "0")}.jpg`, 0);
+    const from = [ta[0] + ta[2] * .6, ta[1] + ta[3] + 60], m = p(t, 25.2, .7);
+    cursor(lerp(from[0], runC[0], m), lerp(from[1], runC[1], m), cl((t - 20.4) / .3));
+    if (t > 25.9) { const [x, y] = toVp(...runC); Object.assign(ring.style, { left: x + "px", top: y + "px", opacity: 1 - cl((t - 25.9) / .4), transform: `scale(${.6 + (t - 25.9)})` }); }
+  } else if (t < 27.6) {                                      // compiled: how the AI read it
+    view("compiled.jpg", 0); cursor(...runC, 1 - cl((t - 26.4) / .3));
+    hb = ["p-rule", ...M["p-rule"]]; ha = p(t, 26.4, .4);
+  } else if (t < 33.1) {                                      // replayed: scroll to the strip, reveal dots
+    const sc = lerp(0, topOf("p-strip") - (FMT === "port" ? 60 : 0), p(t, 27.7, 1.6)); view("replayed.jpg", sc);
+    const st = M["p-strip"], [x, y] = toVp(st[0] + 18, st[1] + 62), w = (st[2] - 36) * S, h = (st[3] - 70) * S;
+    const k = outE((t - 29.4) / 2.0);
+    Object.assign(wipe.style, { left: x + k * w + "px", top: y + "px", width: w * (1 - k) + 4 + "px", height: h + "px", opacity: 1 });
+    cursor(0, 0, 0);
+  } else if (t < 44.1) {                                      // open one morning
+    const dot = M.dot;
+    if (t < 34.4) {
+      view("replayed.jpg", topOf("p-strip") - (FMT === "port" ? 60 : 0));
+      const m = p(t, 33.1, .9); cursor(lerp(dot[0] + 160, dot[0], m), lerp(dot[1] + 90, dot[1], m), cl((t - 33.1) / .3));
+      if (t > 34.0) { const [x, y] = toVp(...dot); Object.assign(ring.style, { left: x + "px", top: y + "px", opacity: 1 - cl((t - 34.0) / .4), transform: `scale(${.4 + (t - 34.0) * 1.5})` }); }
+    } else {
+      const a = topOf("p-strip") - (FMT === "port" ? 60 : 0), b = topOf("p-drill") + (FMT === "port" ? 0 : 0);
+      view("drilled.jpg", lerp(a, b, p(t, 34.4, 1.1))); cursor(...dot, 1 - cl((t - 34.4) / .3));
+      const cs = cells("p-drill");
+      // see -> decision -> happened (33-39), then the naive view (39-44)
+      const idx = t < 36.6 ? 0 : t < 37.8 ? 1 : t < 39.0 ? 2 : 3;
+      if (FMT === "port") {                                   // one column: follow the cards down
+        const tgt = cs[idx][2] - 40; view("drilled.jpg", lerp(view.scroll, tgt, cl((t - 35.5) / .6)));
+        if (t > 35.5) view("drilled.jpg", idx === 0 ? lerp(b, tgt, p(t, 35.5, .5)) : lerp(cs[idx - 1][2] - 40, tgt, p(t, [0, 36.6, 37.8, 39.0][idx], .5)));
+      }
+      hb = cs[idx]; ha = p(t, 35.6, .4) * (1 - cl((t - 43.6) / .4));
+    }
+  } else if (t < 50) {                                        // side by side result
+    const a = FMT === "port" ? M.cells.filter(c => c[0] === "p-drill")[3][2] - 40 : topOf("p-drill"), b = topOf("p-receipt");
+    view("drilled.jpg", lerp(a, b, p(t, 44.1, 1.2)));
+    const rc = cells("p-receipt"), both = ["p-receipt", rc[0][1], rc[0][2], rc[1][1] + rc[1][3] - rc[0][1], rc[1][2] + rc[1][4] - rc[0][2]];
+    hb = both; ha = p(t, 45.3, .4) * (1 - cl((t - 49.5) / .4));
+  } else {                                                    // the gate
+    const a = topOf("p-receipt"), b = FMT === "port" ? M.cells.filter(c => c[0] === "p-gate")[0][2] - 90 : topOf("p-gate") - 300;
+    view("drilled.jpg", lerp(a, b, p(t, 68.3, 1.4)));
+    const gs = cells("p-gate"), idx = t < 73.2 ? 0 : t < 77.6 ? 1 : 2;
+    if (FMT === "port" && t > 72.6) view("drilled.jpg", lerp(gs[Math.max(0, idx - (t < [0, 73.2, 77.6][idx] + .6 ? 1 : 0))][2] - 90, gs[idx][2] - 90, p(t, [0, 73.2, 77.6][idx], .6)));
+    hb = t > 69.6 ? gs[idx] : null; ha = p(t, 69.8, .4) * (1 - cl((t - 83.5) / .4));
+  }
+  box(hl, hb, ha);
+}
+
+/* ---- terminal ---- */
+const PY = D.pytest; const T_END = PY[PY.length - 1][0];
+function termScene(t) {
+  const k = (t - 50.6) / 5.5 * T_END;                         // real run compressed into 5.5 s
+  const lines = ["<span class='dim'>$ python -m pytest -v</span>"].concat(PY.filter(r => r[0] <= k).map(r => {
+    let l = r[1].replace("tests/", "").replace(/\s+\[\s*\d+%\]$/, "").replace("test_fence.py::", "").replace("test_sql.py::", "").replace(/^=+ | =+$/g, "").replace(/ +PASSED/, " PASSED");
+    return l.includes("PASSED") ? l.replace("PASSED", "<span class='ok'>PASSED</span>") : l.includes("passed") ? `<span class='ok'>${l}</span>` : l; }));
+  $("term").innerHTML = lines.join("\n"); $("term").scrollTop = 1e6;
+  document.querySelectorAll(".ev div").forEach((d, i) => { const a = p(t, 56.6 + i * 2.2, .5); d.style.opacity = a; d.style.transform = `translateY(${(1 - a) * 16}px)`; });
+}
+
+function render(t) {
+  for (const id of ["hook", "why", "app", "evals", "close", "open", "end", "thumb"]) { $(id).style.opacity = 0; $(id).style.visibility = "hidden"; }
+  for (const [id, a, b] of SCENES) {
+    if (t < a - .001 || t > b + .001) continue;
+    const v = Math.min(a === 0 ? 1 : cl((t - a) / .35), b === DURATION ? 1 : cl((b - t) / .35));
+    const el = $(id); el.style.opacity = v; el.style.visibility = "visible";
+  }
+  const c = CAPS.find(c => t >= c[0] && t <= c[1]);
+  $("cap").textContent = c ? c[2] : ""; $("cap").style.opacity = c ? Math.min(cl((t - c[0]) / .2), cl((c[1] - t) / .2)) : 0;
+  if (FMT === "port") $("cap").style.visibility = c ? "visible" : "hidden";
+  $("credit").style.opacity = CUT === "master" && t < 84 ? 1 : 0;
+  if (CUT === "thumb") { $("cap").style.opacity = 0; $("credit").style.opacity = 1; return; }
+  if (CUT !== "master") { document.querySelectorAll(`#${CUT} > *`).forEach((k, i) => { const a = p(t, .15 + i * .2, .5); k.style.opacity = a; k.style.transform = `translateY(${(1 - a) * 18}px)`; }); return; }
+
+  if (t < 6.2) { const o = document.querySelector("#hook .old"), n = document.querySelector("#hook .new");
+    o.style.opacity = p(t, .1, .5); document.querySelector("#hook .old i").style.transform = `scaleX(${p(t, 1.4, .5)})`;
+    n.style.opacity = p(t, 1.9, .5); n.textContent = Math.round(84 - 16 * outE((t - 1.9) / 1.1)) + "%";
+    document.querySelector("#hook .lab").style.opacity = p(t, 2.6, .5); document.querySelector("#hook .sub").style.opacity = p(t, 3.2, .5); }
+  if (t > 5.8 && t < 20.2) { const l = t - 6;
+    document.querySelector("#why h2").style.opacity = p(l, .1, .5);
+    [["r30", 15.4, 1.0], ["r60", 20.5, 2.0]].forEach(([id, g, d]) => { const r = $(id), a = p(l, d, .5); r.style.opacity = a;
+      const f = outE((l - d - .3) / .9) * 100, dr = outE((l - 7.0 - (d - 1) * .6) / 1.2) * g;
+      r.querySelector(".fill").style.width = (f - dr) + "%"; const go = r.querySelector(".gone"); go.style.left = (100 - g) + "%"; go.style.width = g + "%";
+      go.style.opacity = cl((l - 6.6 - (d - 1) * .6) / .3) * (f >= 99 ? 1 : 0); go.style.background = `rgba(185,28,28,${1 - .7 * cl((l - 8.6 - (d - 1) * .6) / .6)})`;
+      r.querySelector(".out").style.opacity = p(l, 7.6 + (d - 1) * .6, .5); });
+    document.querySelector("#why .foot").style.opacity = p(l, 10.2, .6); }
+  if (t > 19.8 && t < 50.2) appScene(Math.min(t, 49.99));
+  if (t > 49.8 && t < 68.2) termScene(t);
+  if (t > 67.8 && t < 84.2) appScene(Math.max(t, 50));
+  if (t > 83.8) document.querySelectorAll("#close > *").forEach((k, i) => { const a = p(t - 84, .15 + i * .25, .5); k.style.opacity = a; k.style.transform = `translateY(${(1 - a) * 18}px)`; });
+}
+window.render = render; window.DURATION = DURATION;
+Promise.all([document.fonts.ready, ...Object.values(pre).map(i => i.decode().catch(() => 0))]).then(() => { window.READY = true; render(0); });
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "sentence": "For nights where the competitors' final rates are above ours, raise to their final median.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "ambiguities": [],
+ "reason": "The condition and target both depend on final_comp_median (\"competitors' final rates\" / \"their final median\"). Competitors' final rates are only known on the night, so a 06:00 run cannot evaluate this Flow. I have not substituted comp_median. If you want a knowable version, you could restate it as: \"for nights where comp_median is above own_rate, raise to comp_median\" (to_metric comp_median, condition comp_median > own_rate). That uses the latest rate shop at 06:00, not the final rates.",
+ "usage": {
+  "input": 108,
+  "output": 346,
+  "cache_read": 3850
+ }
+}

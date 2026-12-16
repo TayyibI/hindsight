@@ -1,0 +1,36 @@
+{
+ "sentence": "Weekend nights 30 to 90 days out where we're ahead of same time last year by 15 points or more: raise by 10%.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Weekend pace ahead of STLY: raise 10%",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 15,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 10,
+   "amount_type": "pct"
+  },
+  "min_lead": 30,
+  "max_lead": 90,
+  "stay_dows": [
+   4,
+   5
+  ]
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 125,
+  "output": 312,
+  "cache_read": 3849
+ }
+}

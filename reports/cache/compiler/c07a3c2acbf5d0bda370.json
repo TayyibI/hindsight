@@ -1,0 +1,55 @@
+{
+ "sentence": "Raise to the comp median where the latest rate shop shows us more than \u20ac20 cheaper.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise to comp median where we are more than EUR 20 below",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -20,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "const": 0,
+    "scale": 1.0
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "more than \u20ac20 cheaper (\"the latest rate shop shows us more than \u20ac20 cheaper\")",
+   "chosen": "Our own_rate is more than \u20ac20 below comp_median (rate_gap_vs_comp_median < -20), so we are the cheaper party",
+   "alternative": "Read as we are more than \u20ac20 above the comp median, which would be a rate reduction, not a raise"
+  },
+  {
+   "term": "No lead window given",
+   "chosen": "Default 0..90 days out",
+   "alternative": "A shorter window if the house intended one"
+  },
+  {
+   "term": "\"Latest rate shop\"",
+   "chosen": "Uses comp_median and rate_gap_vs_comp_median as of the 06:00 run, with no extra shop-age filter",
+   "alternative": "Add a comp_shop_age_h freshness condition"
+  }
+ ],
+ "reason": "",
+ "usage": {
+  "input": 113,
+  "output": 949,
+  "cache_read": 3850
+ }
+}

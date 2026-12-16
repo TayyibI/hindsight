@@ -1,0 +1,12 @@
+{
+ "sentence": "For nights where the competitors' final rates are above ours, raise to their final median.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "The rule depends on \"the competitors' final rates\" / \"their final median\" (final_comp_median), which is only known on the night and can't be known at the 06:00 run. A knowable alternative is to use the latest rate shop: condition own_rate < comp_median (or rate_gap_vs_comp_median < 0), with the action raise_rate to_metric comp_median. I did not substitute this automatically because it changes the meaning from final rates to current rates.",
+ "ambiguities": [],
+ "usage": {
+  "input": 108,
+  "output": 276,
+  "cache_read": 3849
+ }
+}

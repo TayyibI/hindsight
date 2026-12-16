@@ -1,0 +1,9 @@
+E1 {'cells': 80949, 'exact': 0.99988, 'mae_rooms': 0.0001, 'max_abs': 1.0}
+E2 time travel {'fenced': {'changed': 3488, 'cells': 17346840}, 'naive': {'changed': 412829, 'cells': 17346840}}
+E2 flows done 24
+E3 59 59
+E4 0.949 0.881
+E5 15 5
+E6/E7 {'episodes': 4468, 'marginal': 3140, 'right': 689, 'wrong': 408, 'sold out': 231, 'precision': 0.154, 'truth_eur': 267368} {'episodes': 4468, 'spearman_proxy_truth': 0.339, 'spearman_naive_proxy_truth': 0.368, 'sum_truth': 267368, 'sum_proxy': 33099, 'sum_naive_proxy': 190380, 'raise_sum_truth': 352176, 'raise_sum_proxy': 58235, 'raise_sum_naive_proxy': 396780, 'flows_truth_in_range': 20, 'flows': 40}
+E8 done 30
+wrote /home/claude/hindsight/reports/results_claude-sonnet-5-5.json

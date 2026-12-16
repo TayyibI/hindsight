@@ -1,0 +1,51 @@
+{
+ "sentence": "Alert me if same-time-last-year occupancy was above 85% and we're below 70% now.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Behind strong STLY occupancy",
+  "conditions": [
+   {
+    "metric": "stly_otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 85
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 70
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "same-time-last-year occupancy was above 85%",
+   "chosen": "stly_otb_pct > 85 (occupancy on the books at the same point last year)",
+   "alternative": "Last year's final occupancy for that date, which is not available at 06:00"
+  },
+  {
+   "term": "alert type",
+   "chosen": "alert_risk, since being well below last year's pace signals weak demand",
+   "alternative": "alert_opportunity, if the manager wants to be told about dates that were strong last year and may need action to capture demand"
+  }
+ ],
+ "usage": {
+  "input": 114,
+  "output": 486,
+  "cache_read": 3849
+ }
+}

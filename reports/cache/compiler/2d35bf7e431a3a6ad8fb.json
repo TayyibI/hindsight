@@ -1,0 +1,32 @@
+{
+ "sentence": "If we have more than 60 rooms left 3 days or less out, cut the rate by \u20ac20.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Cut rate when >60 rooms open within 3 days",
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 60
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 20,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 3,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 113,
+  "output": 280,
+  "cache_read": 3849
+ }
+}

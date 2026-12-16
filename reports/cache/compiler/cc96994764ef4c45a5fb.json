@@ -1,0 +1,13 @@
+{
+ "sentence": "Lower the rate on dates where the cancellations still to come will exceed 10.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "rule": null,
+ "reason": "The condition depends on \"cancellations still to come\" (future_cancellations), which cannot be known at 06:00. A knowable alternative is to use cancellations already recorded in the last 7 days (cxl_7d), e.g. \"lower the rate where cxl_7d > 10\", but I have not substituted that automatically since it measures past cancellations, not future ones.",
+ "ambiguities": [],
+ "usage": {
+  "input": 109,
+  "output": 277,
+  "cache_read": 3849
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "sentence": "Raise prices where we're nearly full and the market has moved up.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when nearly full and market above us",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 90,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "const": 0,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "const": 0,
+    "scale": 1
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "nearly full",
+   "chosen": "otb_pct >= 90",
+   "alternative": "a different threshold such as 85% or 95%, or a rooms-left count (open_rooms <= N)"
+  },
+  {
+   "term": "the market has moved up",
+   "chosen": "own_rate is below comp_median (market is priced above us right now), since no history of competitor rates is available to measure a move",
+   "alternative": "a rise in competitor rates versus a prior shop, or comp_median exceeding own_rate by a minimum EUR margin"
+  },
+  {
+   "term": "raise prices (amount)",
+   "chosen": "raise to the comp median (to_metric comp_median)",
+   "alternative": "a fixed EUR or percent increase"
+  },
+  {
+   "term": "lead window",
+   "chosen": "no window given, so 0..90 days",
+   "alternative": "a shorter window such as the next 30 days"
+  }
+ ],
+ "usage": {
+  "input": 104,
+  "output": 715,
+  "cache_read": 3849
+ }
+}

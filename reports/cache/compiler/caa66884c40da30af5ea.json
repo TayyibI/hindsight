@@ -1,0 +1,46 @@
+{
+ "sentence": "Alert if pickup since yesterday is down by more than 3 rooms for dates in the next 30 days.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "ambiguities": [
+  {
+   "term": "down by more than 3 rooms",
+   "chosen": "pickup_1d < -3 (strict, so a drop of exactly 3 does not fire)",
+   "alternative": "pickup_1d <= -3 (drop of 3 or more)"
+  },
+  {
+   "term": "alert (no rate move)",
+   "chosen": "alert_risk, since a drop in pickup signals weak demand or cancellations",
+   "alternative": "alert_opportunity"
+  }
+ ],
+ "rule": {
+  "name": "Pickup since yesterday down more than 3 rooms, next 30 days",
+  "conditions": [
+   {
+    "metric": "pickup_1d",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -3,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0.0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 118,
+  "output": 606,
+  "cache_read": 3850
+ }
+}

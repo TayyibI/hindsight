@@ -1,0 +1,13 @@
+{
+ "sentence": "Raise rates on dates where we'll be sold out by the weekend before arrival.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "reason": "\"Dates where we'll be sold out by the weekend before arrival\" asks for a future outcome. \"Will be sold out\" depends on bookings and cancellations that have not happened yet, and the 06:00 run cannot know them. I have not substituted a proxy such as \"open_rooms <= 0 today\" or \"occupancy above 95%\". If you want a knowable version, you could rephrase it as a current-state condition, for example: \"Raise rates by EUR 20 on dates that are sold out now (open_rooms <= 0) and 0 to 14 days out.\" Or, for a forecast-style trigger, a pace-based condition such as \"otb_pct at least 90 and pace_vs_stly_pts above 0\" would be a knowable signal, though it is not the same as selling out.",
+ "ambiguities": [],
+ "usage": {
+  "input": 110,
+  "output": 535,
+  "cache_read": 3850
+ }
+}

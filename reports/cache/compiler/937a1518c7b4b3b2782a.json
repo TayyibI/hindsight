@@ -1,0 +1,13 @@
+{
+ "sentence": "Tell me about nights that realise more than \u20ac25k in room revenue.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "ambiguities": [],
+ "reason": "This Flow depends on realised room revenue (realized_room_revenue), which is only known after checkout, so a 06:00 run cannot evaluate it. I have not substituted a proxy. If you want a forward-looking version, you could define it on booked revenue at the 06:00 run, for example nights where adr_otb \u00d7 otb_rooms exceeds a threshold. That would be a different Flow and would need your confirmation.",
+ "rule": null,
+ "usage": {
+  "input": 105,
+  "output": 354,
+  "cache_read": 3850
+ }
+}

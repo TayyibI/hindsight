@@ -1,0 +1,35 @@
+{
+ "sentence": "For dates 60 to 120 days out, flag anything already above 30% on the books.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Far-out dates above 30% on the books",
+  "min_lead": 60,
+  "max_lead": 120,
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 30
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity"
+  }
+ },
+ "ambiguities": [
+  {
+   "term": "flag",
+   "chosen": "alert_opportunity (high occupancy this far out signals strong demand)",
+   "alternative": "alert_risk, if the manager sees this as a pacing concern"
+  }
+ ],
+ "usage": {
+  "input": 110,
+  "output": 334,
+  "cache_read": 3849
+ }
+}

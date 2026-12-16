@@ -1,0 +1,35 @@
+{
+ "sentence": "Flag Saturdays in the next 60 days where we're more than 10% below the comp median.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [],
+ "rule": {
+  "name": "Saturdays >10% below comp median (next 60 days)",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 0.9,
+     "const": 0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": [
+   5
+  ]
+ },
+ "usage": {
+  "input": 113,
+  "output": 522,
+  "cache_read": 3850
+ }
+}

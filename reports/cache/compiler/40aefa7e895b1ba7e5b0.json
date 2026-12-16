@@ -1,0 +1,19 @@
+{
+ "sentence": "Use each night's actual occupancy to decide whether to raise by \u20ac10, thirty days out.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "reason": "\"Each night's actual occupancy\" is the occupancy a night finishes with, which is only known after the night (final_occupancy_pct), so a 06:00 run cannot use it. If you want the rule to act on occupancy known at run time, you could rephrase it to use on-the-books occupancy instead, e.g. \"if occupancy on the books is below X% thirty days out, raise the rate by EUR 10\" (otb_pct with min_lead 30, max_lead 30). Please confirm the threshold and whether that is the intended meaning.",
+ "ambiguities": [
+  {
+   "term": "actual occupancy",
+   "chosen": "Final occupancy the night finishes at, which is post-run and so refused",
+   "alternative": "Occupancy on the books at 06:00 (otb_pct), which the user may have meant"
+  }
+ ],
+ "usage": {
+  "input": 113,
+  "output": 580,
+  "cache_read": 3850
+ }
+}

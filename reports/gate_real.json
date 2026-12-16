@@ -1,0 +1,58 @@
+{
+ "rule": "Flag dates 7 to 45 days out that are already over 85% on the books.",
+ "hotel": "Real city hotel, Lisbon (Antonio et al. 2019)",
+ "bookings": 79330,
+ "cancelled_or_no_show_share": 0.417,
+ "fenced": {
+  "mornings": 365,
+  "episodes": 257,
+  "hits": 175,
+  "precision": 0.681,
+  "precision_ci95": [
+   0.624,
+   0.74
+  ]
+ },
+ "naive": {
+  "mornings": 365,
+  "episodes": 189,
+  "hits": 159,
+  "precision": 0.841,
+  "precision_ci95": [
+   0.788,
+   0.894
+  ]
+ },
+ "latency_per_replay_ms": {
+  "median": 4.7,
+  "max": 5.7,
+  "repeats": 20,
+  "machine": "x86_64, 2 CPU cores"
+ },
+ "model_calls_per_replay": 0,
+ "compile": {
+  "model": "claude-sonnet-5-5",
+  "calls": 1,
+  "tokens": {
+   "input": 109,
+   "output": 280,
+   "cache_read": 0
+  }
+ },
+ "hidden_rooms_share": {
+  "lead_30": 0.154,
+  "lead_60": 0.205,
+  "stays_from": "2016-08-01"
+ },
+ "example": {
+  "stay_date": "2016-11-05",
+  "seen_on": "2016-09-28",
+  "lead_days": 38,
+  "occ_seen_then_pct": 85.8,
+  "occ_naive_pct": 52.7,
+  "occ_final_pct": 81.9,
+  "rooms_on_books": 194,
+  "later_cancelled": 73,
+  "later_no_show": 2
+ }
+}

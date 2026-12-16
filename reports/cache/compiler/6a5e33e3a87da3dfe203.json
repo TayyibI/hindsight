@@ -1,0 +1,49 @@
+{
+ "sentence": "Tell me about Tuesday, Wednesday and Thursday nights in the next 30 days where we're more than 90% on the books.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Tue-Thu nights over 90% on the books (next 30 days)",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 90,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": [
+   1,
+   2,
+   3
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "Tuesday, Wednesday and Thursday nights",
+   "chosen": "Stay dates falling on Tue, Wed or Thu (stay_dows 1,2,3)",
+   "alternative": "Check-in (arrival) day rather than the night stayed, which is the same thing for single-night stays but not for multi-night ones"
+  },
+  {
+   "term": "tell me about",
+   "chosen": "alert_opportunity, since over 90% on the books signals strong demand",
+   "alternative": "A neutral informational listing; no such action exists, so the closest is an alert"
+  }
+ ],
+ "usage": {
+  "input": 126,
+  "output": 535,
+  "cache_read": 3849
+ }
+}

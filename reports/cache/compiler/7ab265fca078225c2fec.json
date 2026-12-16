@@ -1,0 +1,63 @@
+{
+ "sentence": "Match the competition on slow nights in the next few weeks.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "slow nights",
+   "chosen": "stay dates currently behind last year's pace (pace_vs_stly_rooms < 0)",
+   "alternative": "stay dates below a fixed occupancy threshold (otb_pct), which the sentence does not give"
+  },
+  {
+   "term": "match the competition",
+   "chosen": "move the rate to comp_median, applied only where own_rate is above comp_median (rate_gap_vs_comp_median > 0), so it is a lowering move",
+   "alternative": "move to comp_median in either direction, which would raise rates where own_rate is below the comp median"
+  },
+  {
+   "term": "the next few weeks",
+   "chosen": "3 weeks, lead 0 to 21 days",
+   "alternative": "another span such as 2 or 4 weeks"
+  }
+ ],
+ "rule": {
+  "name": "Match comp median on slow nights (next 3 weeks)",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "const": 0,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": ">",
+    "right": {
+     "const": 0,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 21,
+  "stay_dows": null,
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "scale": 1.0,
+    "const": 0
+   }
+  }
+ },
+ "usage": {
+  "input": 102,
+  "output": 1642,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "sentence": "If we're well below the market close in, go up.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when well below market, close in",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -15,
+     "scale": 1
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 14,
+  "stay_dows": null,
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 10,
+   "target": null
+  }
+ },
+ "ambiguities": [
+  {
+   "term": "well below the market",
+   "chosen": "own_rate more than EUR 15 below comp_median (rate_gap_vs_comp_median < -15)",
+   "alternative": "A different threshold (e.g. EUR 10 or 20 below, or a percentage such as 10% below), or measured against comp_mean/comp_min"
+  },
+  {
+   "term": "close in",
+   "chosen": "0 to 14 days before arrival (min_lead 0, max_lead 14)",
+   "alternative": "A shorter or longer window such as 0-7 or 0-30 days"
+  },
+  {
+   "term": "go up",
+   "chosen": "raise_rate by an absolute EUR 10",
+   "alternative": "A percentage increase, or moving the rate to the comp median (to_metric comp_median)"
+  }
+ ],
+ "usage": {
+  "input": 97,
+  "output": 505,
+  "cache_read": 3849
+ }
+}

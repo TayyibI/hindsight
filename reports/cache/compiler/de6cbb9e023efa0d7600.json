@@ -1,0 +1,64 @@
+{
+ "sentence": "When a date within 30 days is more than 20 rooms behind last year and has had more than 3 cancellations in the last 7 days, alert me.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Behind STLY with cancellations alert",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -20,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "cxl_7d",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 3,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0.0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "behind last year",
+   "chosen": "pace_vs_stly_rooms < -20 (room-count pace, strict)",
+   "alternative": "pace_vs_stly_pts in occupancy points, since the sentence is about rooms it is the rooms metric"
+  },
+  {
+   "term": "more than 3 cancellations",
+   "chosen": "cxl_7d > 3 (strict)",
+   "alternative": "cxl_7d >= 3 if read as 'at least 3'"
+  },
+  {
+   "term": "within 30 days",
+   "chosen": "lead 0 to 30 days",
+   "alternative": "lead 1 to 30 days if today is excluded"
+  },
+  {
+   "term": "alert me",
+   "chosen": "alert_risk, since the signal is weak demand and cancellations",
+   "alternative": "alert_opportunity, which would be wrong here"
+  }
+ ],
+ "usage": {
+  "input": 129,
+  "output": 729,
+  "cache_read": 3850
+ }
+}

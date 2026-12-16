@@ -1,0 +1,61 @@
+{
+ "sentence": "Highlight any Sunday in the next 8 weeks that is behind last year by more than 5 rooms.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "Highlight",
+   "chosen": "alert_risk flag with no rate move",
+   "alternative": "alert_opportunity; rejected because being behind last year signals weak demand"
+  },
+  {
+   "term": "next 8 weeks",
+   "chosen": "min_lead 0, max_lead 56 (7-day weeks)",
+   "alternative": "max_lead 55 or 57 if weeks are counted differently"
+  },
+  {
+   "term": "behind last year by more than 5 rooms",
+   "chosen": "pace_vs_stly_rooms < -5 (strict)",
+   "alternative": "pace_vs_stly_rooms <= -5 if 'more than' were read as 'at least'"
+  }
+ ],
+ "rule": {
+  "name": "Sunday behind STLY by more than 5 rooms",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -5,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "stay_dow",
+    "op": "==",
+    "right": {
+     "metric": null,
+     "const": 6,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0.0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 56,
+  "stay_dows": [
+   6
+  ]
+ },
+ "usage": {
+  "input": 118,
+  "output": 686,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "sentence": "If we're more expensive than every competitor and under 60% booked within 30 days, lower to the comp median.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower to comp median when priciest and under 60% booked",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "metric": "comp_max",
+     "scale": 1.0,
+     "const": 0
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "scale": 1.0,
+     "const": 60
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "scale": 1.0,
+    "const": 0
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "more expensive than every competitor",
+   "chosen": "own_rate > comp_max (strictly above the highest competitor rate)",
+   "alternative": "own_rate >= comp_max (including tying the highest competitor)"
+  }
+ ],
+ "usage": {
+  "input": 117,
+  "output": 441,
+  "cache_read": 3849
+ }
+}

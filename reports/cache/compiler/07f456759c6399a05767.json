@@ -1,0 +1,50 @@
+{
+ "sentence": "If a date within 21 days has fewer than 10 rooms left and we're priced below the average competitor rate, raise by 15%.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "we're priced",
+   "chosen": "own_rate (the hotel's current BAR for the stay date)",
+   "alternative": "adr_otb (average rate on the books)"
+  }
+ ],
+ "rule": {
+  "name": "Raise rate on tight dates priced below comp mean",
+  "min_lead": 0,
+  "max_lead": 21,
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 10,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_mean",
+     "const": 0,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "pct",
+   "amount": 15,
+   "target": null
+  },
+  "stay_dows": null
+ },
+ "reason": "",
+ "usage": {
+  "input": 125,
+  "output": 605,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "sentence": "If a date within 21 days has fewer than 10 rooms left and we're priced below the average competitor rate, raise by 15%.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise 15% when nearly full and below comp mean",
+  "min_lead": 0,
+  "max_lead": 21,
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 10,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_mean",
+     "const": 0,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "pct",
+   "amount": 15
+  }
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 125,
+  "output": 337,
+  "cache_read": 3849
+ }
+}

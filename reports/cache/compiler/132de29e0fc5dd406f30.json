@@ -1,0 +1,33 @@
+{
+ "sentence": "Every morning list dates 0-14 days out where overnight pickup was 5 rooms or more.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Overnight pickup 5+ rooms, 0-14 days out",
+  "conditions": [
+   {
+    "metric": "pickup_1d",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 5,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 0,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 115,
+  "output": 284,
+  "cache_read": 3849
+ }
+}

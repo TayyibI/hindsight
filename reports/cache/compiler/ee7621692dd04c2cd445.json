@@ -1,0 +1,63 @@
+{
+ "sentence": "Move to the comp median plus \u20ac10 for Saturdays in the next 30 days where we're more than 90% full and below the median.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Saturday near-full: move to comp median + 10",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "const": 90
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1,
+     "const": 0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "scale": 1,
+    "const": 10
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": [
+   5
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "Move to the comp median plus \u20ac10",
+   "chosen": "raise_rate to_metric with target comp_median + 10 EUR (rate raised since we are below the median)",
+   "alternative": "Treat as lower_rate or a direction-neutral move; not applicable as own_rate is below the median"
+  },
+  {
+   "term": "below the median",
+   "chosen": "own_rate < comp_median (strict)",
+   "alternative": "own_rate <= comp_median"
+  },
+  {
+   "term": "more than 90% full",
+   "chosen": "otb_pct > 90 (strict)",
+   "alternative": "otb_pct >= 90"
+  }
+ ],
+ "usage": {
+  "input": 123,
+  "output": 570,
+  "cache_read": 3849
+ }
+}

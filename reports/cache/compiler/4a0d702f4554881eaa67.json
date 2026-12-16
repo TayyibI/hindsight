@@ -1,0 +1,36 @@
+{
+ "sentence": "Tell me when a weekend night in the next 90 days is more than 10 rooms ahead of last year.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Weekend nights more than 10 rooms ahead of STLY",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 10,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none"
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": [
+   4,
+   5
+  ]
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 117,
+  "output": 336,
+  "cache_read": 3849
+ }
+}

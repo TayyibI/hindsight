@@ -1,0 +1,28 @@
+{
+ "sentence": "Hold rate on high-demand weekends rather than dropping it.",
+ "model": "claude-haiku-5-5",
+ "status": "unsupported",
+ "reason": "The rule engine has no \"hold rate\" action. \"Hold\" is a non-change, and a rule can only propose raise_rate, lower_rate, alert_opportunity or alert_risk. Without a separate lower_rate rule in the same Flow, there is nothing for this sentence to suppress. \"High-demand\" also has no defined metric in the list. If you want a flag instead, a workable version would be an alert_opportunity on weekend stay dates (stay_dows [4, 5]) with a stated occupancy threshold, such as otb_pct at or above a value you choose. A \"don't lower rate\" guard would need to be written as a lower_rate rule with an added condition that excludes those dates, and you would need to name the lower_rate rule it applies to.",
+ "ambiguities": [
+  {
+   "term": "Hold rate",
+   "chosen": "Do not change or lower the rate on the matching dates",
+   "alternative": "Set the rate to a fixed value, which is not what the sentence says"
+  },
+  {
+   "term": "high-demand",
+   "chosen": "Not defined, so no condition was written",
+   "alternative": "otb_pct above a threshold, or pickup_7d above a threshold"
+  },
+  {
+   "term": "weekends",
+   "chosen": "Friday and Saturday nights (stay_dows 4, 5), per house convention",
+   "alternative": "Friday to Sunday nights"
+  }
+ ],
+ "usage": {
+  "input": 105,
+  "output": 1062,
+  "cache_read": 3850
+ }
+}

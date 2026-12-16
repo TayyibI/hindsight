@@ -1,0 +1,41 @@
+{
+ "sentence": "Flag Saturdays in the next 60 days where we're more than 10% below the comp median.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Saturdays more than 10% below comp median",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 0.9,
+     "const": 0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": [
+   5
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "flag",
+   "chosen": "alert_opportunity (being priced well below the market signals underpricing)",
+   "alternative": "alert_risk, if the manager sees being far below comp as a sign of weak demand"
+  }
+ ],
+ "usage": {
+  "input": 113,
+  "output": 416,
+  "cache_read": 3849
+ }
+}

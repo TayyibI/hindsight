@@ -1,0 +1,54 @@
+{
+ "sentence": "For the next 30 days, if we're cheaper than the cheapest competitor and still have rooms, raise by \u20ac10.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "cheaper than the cheapest competitor",
+   "chosen": "own_rate < comp_min (strict)",
+   "alternative": "own_rate <= comp_min (matching the cheapest rate counts as cheaper)"
+  },
+  {
+   "term": "still have rooms",
+   "chosen": "open_rooms >= 1 (house convention)",
+   "alternative": "open_rooms > 0, which is equivalent for whole rooms"
+  }
+ ],
+ "rule": {
+  "name": "Raise by EUR 10 when below cheapest competitor with rooms open",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_min",
+     "scale": 1.0,
+     "const": 0.0
+    }
+   },
+   {
+    "metric": "open_rooms",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "scale": 1.0,
+     "const": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 10.0,
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 121,
+  "output": 595,
+  "cache_read": 3850
+ }
+}

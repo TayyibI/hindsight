@@ -1,0 +1,32 @@
+{
+ "sentence": "Lower the rate 5% for any date 14 to 28 days out with under 30% on the books.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate 5% for low occupancy 14-28 days out",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 30
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 5,
+   "amount_type": "pct"
+  },
+  "min_lead": 14,
+  "max_lead": 28,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 114,
+  "output": 253,
+  "cache_read": 3849
+ }
+}

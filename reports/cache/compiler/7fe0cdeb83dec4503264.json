@@ -1,0 +1,42 @@
+{
+ "sentence": "Show nights next week where we're priced out of the market.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Priced out of the market - next week",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": ">",
+    "right": {
+     "metric": "comp_median",
+     "scale": 0.1,
+     "const": 0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk"
+  },
+  "min_lead": 0,
+  "max_lead": 7,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "priced out of the market",
+   "chosen": "own_rate more than 10% above comp_median (rate_gap_vs_comp_median > 0.1 * comp_median)",
+   "alternative": "own_rate above comp_max, or above comp_median by a different margin or a fixed EUR amount"
+  },
+  {
+   "term": "next week",
+   "chosen": "next 7 days (lead 0..7)",
+   "alternative": "the calendar week starting next Monday (lead roughly 1..14 depending on today's weekday)"
+  }
+ ],
+ "usage": {
+  "input": 100,
+  "output": 494,
+  "cache_read": 3849
+ }
+}

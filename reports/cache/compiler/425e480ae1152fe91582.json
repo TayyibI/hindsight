@@ -1,0 +1,41 @@
+{
+ "sentence": "Next 60 days: if the average rate on the books is more than \u20ac20 below our current BAR and occupancy is over 70%, raise BAR by \u20ac10.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise BAR when ADR on books well below BAR and occupancy high",
+  "conditions": [
+   {
+    "metric": "adr_otb",
+    "op": "<",
+    "right": {
+     "metric": "own_rate",
+     "scale": 1.0,
+     "const": -20
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 70
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 10,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 131,
+  "output": 362,
+  "cache_read": 3849
+ }
+}

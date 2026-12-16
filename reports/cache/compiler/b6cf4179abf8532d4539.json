@@ -1,0 +1,12 @@
+{
+ "sentence": "Lower rates on dates where the RMS is going to drop its rate later anyway.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "The condition depends on what the RMS will do later (a future rate drop), which is not knowable at 06:00. No listed metric records planned or future RMS rate changes. A knowable alternative would be to define the condition with current metrics, e.g. lower the rate when pace_vs_stly_rooms is negative and own_rate is above comp_median for dates 0-90 days out.",
+ "ambiguities": [],
+ "usage": {
+  "input": 110,
+  "output": 262,
+  "cache_read": 3849
+ }
+}

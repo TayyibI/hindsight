@@ -1,0 +1,48 @@
+{
+ "sentence": "For Friday and Saturday nights in the next 45 days, if we're below the comp median by more than \u20ac25, move to the median minus \u20ac5.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "move to the median minus \u20ac5",
+   "chosen": "set own rate to comp_median \u2212 \u20ac5 (to_metric, target comp_median with const \u22125)",
+   "alternative": "a relative move of \u2212\u20ac5 from the current rate"
+  }
+ ],
+ "reason": "",
+ "rule": {
+  "name": "Weekend nights >\u20ac25 below comp median: move to median minus \u20ac5",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1.0,
+     "const": -25
+    }
+   }
+  ],
+  "action": {
+   "kind": "to_metric",
+   "amount": 0,
+   "amount_type": "to_metric",
+   "target": {
+    "metric": "comp_median",
+    "scale": 1.0,
+    "const": -5
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 45,
+  "stay_dows": [
+   4,
+   5
+  ]
+ },
+ "usage": {
+  "input": 126,
+  "output": 669,
+  "cache_read": 3850
+ }
+}

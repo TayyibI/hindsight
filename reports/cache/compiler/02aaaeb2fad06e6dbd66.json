@@ -1,0 +1,68 @@
+{
+ "sentence": "Lower the rate by \u20ac10 on any date 7 to 30 days out that's more than 15 points behind last year and priced above the comp median.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "more than 15 points behind last year",
+   "chosen": "pace_vs_stly_pts < -15 (strict, occupancy points)",
+   "alternative": "pace_vs_stly_rooms in rooms; the sentence says points, so occupancy points were used"
+  },
+  {
+   "term": "priced above the comp median",
+   "chosen": "own_rate > comp_median (strict)",
+   "alternative": "non-strict >= if 'above' were read as at or above"
+  },
+  {
+   "term": "7 to 30 days out",
+   "chosen": "min_lead 7, max_lead 30 (inclusive)",
+   "alternative": "exclusive bounds at 8 and 29"
+  }
+ ],
+ "rule": {
+  "name": "Lower rate on dates 15+ pts behind STLY and above comp median",
+  "conditions": [
+   {
+    "metric": "lead_days",
+    "op": ">=",
+    "right": {
+     "const": 7
+    }
+   },
+   {
+    "metric": "lead_days",
+    "op": "<=",
+    "right": {
+     "const": 30
+    }
+   },
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": "<",
+    "right": {
+     "const": -15
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 10,
+   "amount_type": "abs"
+  },
+  "min_lead": 7,
+  "max_lead": 30
+ },
+ "usage": {
+  "input": 127,
+  "output": 747,
+  "cache_read": 3850
+ }
+}

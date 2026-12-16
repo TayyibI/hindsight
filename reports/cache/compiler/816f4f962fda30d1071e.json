@@ -1,0 +1,13 @@
+{
+ "sentence": "Raise by \u20ac20 wherever total pickup between now and arrival will exceed 30 rooms.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "\"Total pickup between now and arrival\" is final_pickup, which is not known at 06:00. Bookings still to come cannot be observed in a morning run. Knowable alternatives you could use instead: recent pickup (pickup_7d > 30 rooms, meaning rooms picked up over the last 7 days), or a pace-based condition such as pace_vs_stly_rooms above some threshold. Tell me which you prefer and I can compile it, with the EUR 20 raise.",
+ "rule": null,
+ "ambiguities": [],
+ "usage": {
+  "input": 115,
+  "output": 324,
+  "cache_read": 3849
+ }
+}

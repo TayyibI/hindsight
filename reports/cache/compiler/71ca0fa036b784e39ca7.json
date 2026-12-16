@@ -1,0 +1,52 @@
+{
+ "sentence": "Raise by \u20ac8 when there are between 5 and 15 rooms left, 0 to 21 days out, and we're below the comp median.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise \u20ac8 when 5-15 rooms left and below comp median",
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": ">=",
+    "right": {
+     "const": 5
+    }
+   },
+   {
+    "metric": "open_rooms",
+    "op": "<=",
+    "right": {
+     "const": 15
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 8,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 21,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "below the comp median",
+   "chosen": "own_rate < comp_median (any amount below, strict)",
+   "alternative": "below by some minimum margin, but none was specified"
+  }
+ ],
+ "usage": {
+  "input": 126,
+  "output": 387,
+  "cache_read": 3849
+ }
+}

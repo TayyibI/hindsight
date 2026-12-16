@@ -1,0 +1,43 @@
+{
+ "sentence": "Tell me if we're behind last year.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Behind last year",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "behind last year",
+   "chosen": "pace_vs_stly_rooms < 0 (on-the-books rooms below same time last year)",
+   "alternative": "pace_vs_stly_pts < 0 (occupancy percentage points behind last year)"
+  },
+  {
+   "term": "behind (threshold)",
+   "chosen": "any shortfall, strictly below 0",
+   "alternative": "behind by a minimum margin, e.g. 5 or more rooms"
+  }
+ ],
+ "usage": {
+  "input": 96,
+  "output": 459,
+  "cache_read": 3849
+ }
+}

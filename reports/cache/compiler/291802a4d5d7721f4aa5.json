@@ -1,0 +1,64 @@
+{
+ "sentence": "Let me know when a big group date is filling up fast.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Big group date filling up fast",
+  "conditions": [
+   {
+    "metric": "group_block_rooms",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 20,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "pickup_7d",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 15,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "big group date",
+   "chosen": "group_block_rooms >= 20 (at least 20 rooms held in unpicked-up group blocks)",
+   "alternative": "A different block size threshold, or group rooms as a share of hotel capacity; or total otb_rooms including picked-up group rooms"
+  },
+  {
+   "term": "filling up fast",
+   "chosen": "pickup_7d >= 15 rooms over the last 7 days",
+   "alternative": "Overnight pickup (pickup_1d), pace ahead of last year (pace_vs_stly_rooms), or a high otb_pct"
+  },
+  {
+   "term": "let me know",
+   "chosen": "alert_opportunity (strong demand signal)",
+   "alternative": "No rate change; could be treated as a neutral notification"
+  },
+  {
+   "term": "lead window",
+   "chosen": "0 to 90 days (no window given)",
+   "alternative": "A shorter window such as the next 30 days"
+  }
+ ],
+ "usage": {
+  "input": 100,
+  "output": 632,
+  "cache_read": 3849
+ }
+}

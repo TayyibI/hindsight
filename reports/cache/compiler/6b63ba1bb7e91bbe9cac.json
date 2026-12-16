@@ -1,0 +1,54 @@
+{
+ "sentence": "Tell me about Tuesday, Wednesday and Thursday nights in the next 30 days where we're more than 90% on the books.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "Tell me about",
+   "chosen": "alert_opportunity (flag only, no rate move)",
+   "alternative": "alert_risk, or a rate-raising action"
+  },
+  {
+   "term": "more than 90% on the books",
+   "chosen": "otb_pct > 90 (strict)",
+   "alternative": "otb_pct >= 90"
+  },
+  {
+   "term": "next 30 days",
+   "chosen": "min_lead 0, max_lead 30",
+   "alternative": "max_lead 29 or 31 if counting differently"
+  }
+ ],
+ "rule": {
+  "name": "Tue/Wed/Thu nights over 90% booked, next 30 days",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "const": 90,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": [
+   1,
+   2,
+   3
+  ]
+ },
+ "usage": {
+  "input": 126,
+  "output": 538,
+  "cache_read": 3850
+ }
+}

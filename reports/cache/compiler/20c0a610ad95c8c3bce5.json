@@ -1,0 +1,69 @@
+{
+ "sentence": "Midweek nights in the next 6 weeks where we're over 80% on the books and below the comp median: raise to the median.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "over 80% on the books",
+   "chosen": "otb_pct > 80 (strict)",
+   "alternative": "otb_pct >= 80"
+  },
+  {
+   "term": "below the comp median",
+   "chosen": "own_rate < comp_median (strict, no margin)",
+   "alternative": "a margin below the median, e.g. more than some EUR amount"
+  },
+  {
+   "term": "raise to the median",
+   "chosen": "to_metric target comp_median (move BAR to the comp median)",
+   "alternative": "a fixed EUR increase"
+  }
+ ],
+ "rule": {
+  "name": "Midweek over 80% booked, below comp median: raise to median",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "const": 80,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "const": 0,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 42,
+  "stay_dows": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "const": 0,
+    "scale": 1.0
+   }
+  }
+ },
+ "reason": "",
+ "usage": {
+  "input": 122,
+  "output": 711,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "run_date": "2016-09-28",
+ "stay_date": "2016-11-05",
+ "lead": 38,
+ "cap": 226,
+ "seen": {
+  "rooms": 194,
+  "pct": 85.8,
+  "bookings": 194,
+  "newest_booking": "2016-09-27",
+  "booked_later_ignored": 100
+ },
+ "conditions": [
+  "otb_pct > 85"
+ ],
+ "decision": "alert",
+ "naive": {
+  "rooms": 119,
+  "pct": 52.7,
+  "later_cancelled": 73,
+  "later_no_show": 2,
+  "decision": "no alert"
+ },
+ "final_pct": 81.9
+}

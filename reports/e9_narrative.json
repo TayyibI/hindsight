@@ -1,0 +1,2898 @@
+{
+ "n": 40,
+ "first_draft_clean": 40,
+ "fallbacks": 0,
+ "rows": [
+  {
+   "flow": "Flag any date in the next 60 days where our rate is more than \u20ac15 below the comp set median, and suggest moving to the median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over 365 mornings at 06:00, the Flow made 424 calls, and only 12% were right: 51 gained \u20ac150 or more, 21 lost \u20ac50 or more, and 12 fell on dates already sold out. Had every call been acted on, the expected revenue change would have been \u20ac33,026. The naive backtest looked better, with 21% right and \u20ac45,791, but it is higher on both measures than the honest replay, so it overstates what the Flow would have delivered. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the lead_days >= 7 guard made 100 calls, still only 1% right, with 11 wrong calls losing \u20ac50 or more and an expected change of \u2212\u20ac125, worse than the as-written version's \u2212\u20ac45, although it removed the one sold-out call.",
+   "drafts": [
+    {
+     "text": "Over 365 mornings at 06:00, the Flow made 424 calls, and only 12% were right: 51 gained \u20ac150 or more, 21 lost \u20ac50 or more, and 12 fell on dates already sold out. Had every call been acted on, the expected revenue change would have been \u20ac33,026. The naive backtest looked better, with 21% right and \u20ac45,791, but it is higher on both measures than the honest replay, so it overstates what the Flow would have delivered. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the lead_days >= 7 guard made 100 calls, still only 1% right, with 11 wrong calls losing \u20ac50 or more and an expected change of \u2212\u20ac125, worse than the as-written version's \u2212\u20ac45, although it removed the one sold-out call.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Flag any date in the next 60 days where our rate is more than \u20ac15 below the comp set median, and suggest moving to the median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 2263,
+     "calls": 424,
+     "percent_of_calls_right": 12,
+     "right_calls_gaining_150_eur_or_more": 51,
+     "wrong_calls_losing_50_eur_or_more": 21,
+     "calls_on_dates_already_sold_out": 12,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 33026
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 5884,
+     "calls": 389,
+     "percent_of_calls_right": 21,
+     "right_calls_gaining_150_eur_or_more": 82,
+     "wrong_calls_losing_50_eur_or_more": 48,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 45791
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     12319,
+     127241
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 589,
+      "calls": 121,
+      "percent_of_calls_right": 1,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 11,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -45
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 419,
+      "calls": 100,
+      "percent_of_calls_right": 1,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 11,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -125
+     }
+    }
+   }
+  },
+  {
+   "flow": "For the next 30 days, if we're cheaper than the cheapest competitor and still have rooms, raise by \u20ac10.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow would have listed 324 calls at the 06:00 run over the past year, and only 2% of them were right, though 7 of those calls gained \u20ac150 or more and no wrong call lost \u20ac50 or more. Its expected revenue change was \u20ac5,627 if every call had been acted on, while a naive backtest claimed a higher 9% right and \u20ac11,433, so the naive figures overstated the result. The history-only estimate ranges from \u20ac1,534 to \u20ac46,858, which is too wide to rely on. The tightened version, with the otb_pct and lead_days guards, produced 113 calls and 1% right on unseen dates from 2026-09-01 to 2026-12-31, with an expected \u20ac882. Its single listed call was right and worth \u20ac228, which is too few to prove anything.",
+   "drafts": [
+    {
+     "text": "The Flow would have listed 324 calls at the 06:00 run over the past year, and only 2% of them were right, though 7 of those calls gained \u20ac150 or more and no wrong call lost \u20ac50 or more. Its expected revenue change was \u20ac5,627 if every call had been acted on, while a naive backtest claimed a higher 9% right and \u20ac11,433, so the naive figures overstated the result. The history-only estimate ranges from \u20ac1,534 to \u20ac46,858, which is too wide to rely on. The tightened version, with the otb_pct and lead_days guards, produced 113 calls and 1% right on unseen dates from 2026-09-01 to 2026-12-31, with an expected \u20ac882. Its single listed call was right and worth \u20ac228, which is too few to prove anything.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "For the next 30 days, if we're cheaper than the cheapest competitor and still have rooms, raise by \u20ac10.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 1771,
+     "calls": 324,
+     "percent_of_calls_right": 2,
+     "right_calls_gaining_150_eur_or_more": 7,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 5627
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 3497,
+     "calls": 325,
+     "percent_of_calls_right": 9,
+     "right_calls_gaining_150_eur_or_more": 29,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 11433
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     1534,
+     46858
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "otb_pct >= 70",
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 586,
+      "calls": 113,
+      "percent_of_calls_right": 1,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 882
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 1,
+      "calls": 1,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 228
+     }
+    }
+   }
+  },
+  {
+   "flow": "If pickup over the last week is above 12 rooms for a date at least 14 days out, raise the rate by 8%.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Replayed honestly at 06:00 over 365 mornings, the Flow made 332 calls on the 1932 dates it listed. Only 29% were right, though 96 right calls gained \u20ac150 or more against 19 wrong calls that lost \u20ac50 or more, for an expected \u20ac60,342 if every call had been acted on. The naive backtest claimed a higher hit rate of 38%, which overstated accuracy, but its expected \u20ac50,471 is lower than the honest figure, so it understated the money at stake. History alone gave a much wider and lower range of \u20ac5,636 to \u20ac31,452. On unseen dates from 2026-09-01 to 2026-12-31, the guards otb_pct >= 70 and open_rooms >= 1 cut the as-written version from 102 calls at 13% right, with 7 wrong calls losing \u20ac50 or more, to 13 calls at 77% right with none of those large losses, but expected revenue also fell from \u20ac7,255 to \u20ac5,620 because far fewer calls fired.",
+   "drafts": [
+    {
+     "text": "Replayed honestly at 06:00 over 365 mornings, the Flow made 332 calls on the 1932 dates it listed. Only 29% were right, though 96 right calls gained \u20ac150 or more against 19 wrong calls that lost \u20ac50 or more, for an expected \u20ac60,342 if every call had been acted on. The naive backtest claimed a higher hit rate of 38%, which overstated accuracy, but its expected \u20ac50,471 is lower than the honest figure, so it understated the money at stake. History alone gave a much wider and lower range of \u20ac5,636 to \u20ac31,452. On unseen dates from 2026-09-01 to 2026-12-31, the guards otb_pct >= 70 and open_rooms >= 1 cut the as-written version from 102 calls at 13% right, with 7 wrong calls losing \u20ac50 or more, to 13 calls at 77% right with none of those large losses, but expected revenue also fell from \u20ac7,255 to \u20ac5,620 because far fewer calls fired.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "If pickup over the last week is above 12 rooms for a date at least 14 days out, raise the rate by 8%.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 1932,
+     "calls": 332,
+     "percent_of_calls_right": 29,
+     "right_calls_gaining_150_eur_or_more": 96,
+     "wrong_calls_losing_50_eur_or_more": 19,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 60342
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 1080,
+     "calls": 232,
+     "percent_of_calls_right": 38,
+     "right_calls_gaining_150_eur_or_more": 89,
+     "wrong_calls_losing_50_eur_or_more": 8,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 50471
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     5636,
+     31452
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "otb_pct >= 70",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 443,
+      "calls": 102,
+      "percent_of_calls_right": 13,
+      "right_calls_gaining_150_eur_or_more": 13,
+      "wrong_calls_losing_50_eur_or_more": 7,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 7255
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 41,
+      "calls": 13,
+      "percent_of_calls_right": 77,
+      "right_calls_gaining_150_eur_or_more": 10,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 5620
+     }
+    }
+   }
+  },
+  {
+   "flow": "Midweek nights in the next 6 weeks where we're over 80% on the books and below the comp median: raise to the median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year the Flow would have listed 264 dates across 365 mornings, producing 84 calls, of which only 6% were right, though its five right calls each gained \u20ac150 or more and none of its calls lost \u20ac50 or more. Its expected revenue change of \u20ac2,480 sits above the \u20ac722 to \u20ac2,420 range estimated from history alone, but 15 of the calls fell on dates already sold out, so the Flow could not have acted on them. The naive backtest looked better than the honest replay, with 7% right and an expected \u20ac3,018, so it would have overstated the Flow's performance. The tightened version, adding lead_days >= 7 and judged on unseen dates from 2026-09-01 to 2026-12-31, made only 19 calls with 5% right and \u20ac460 expected, while the tightened variant made a single call, which was right and worth \u20ac387, too few to show it works.",
+   "drafts": [
+    {
+     "text": "Over the past year the Flow would have listed 264 dates across 365 mornings, producing 84 calls, of which only 6% were right, though its five right calls each gained \u20ac150 or more and none of its calls lost \u20ac50 or more. Its expected revenue change of \u20ac2,480 sits above the \u20ac722 to \u20ac2,420 range estimated from history alone, but 15 of the calls fell on dates already sold out, so the Flow could not have acted on them. The naive backtest looked better than the honest replay, with 7% right and an expected \u20ac3,018, so it would have overstated the Flow's performance. The tightened version, adding lead_days >= 7 and judged on unseen dates from 2026-09-01 to 2026-12-31, made only 19 calls with 5% right and \u20ac460 expected, while the tightened variant made a single call, which was right and worth \u20ac387, too few to show it works.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Midweek nights in the next 6 weeks where we're over 80% on the books and below the comp median: raise to the median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 264,
+     "calls": 84,
+     "percent_of_calls_right": 6,
+     "right_calls_gaining_150_eur_or_more": 5,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 15,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 2480
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 257,
+     "calls": 60,
+     "percent_of_calls_right": 7,
+     "right_calls_gaining_150_eur_or_more": 4,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 3018
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     722,
+     2420
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 50,
+      "calls": 19,
+      "percent_of_calls_right": 5,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 460
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 7,
+      "calls": 1,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 387
+     }
+    }
+   }
+  },
+  {
+   "flow": "Lower the rate by \u20ac10 on any date 7 to 30 days out that's more than 15 points behind last year and priced above the comp median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year, the Flow would have been wrong on all 13 of its calls, with 7 losing \u20ac50 or more, and acting on every call would have cost \u2212\u20ac2,151 in expected revenue. The naive backtest's \u2212\u20ac1,436 across 7 calls was higher than that, so it flattered the Flow, and the estimate from history alone runs from \u2212\u20ac2,760 to \u2212\u20ac590. On unseen dates from 2026-09-01 to 2026-12-31, the guarded version (otb_pct >= 70 and open_rooms >= 1) cut calls from 3 to 2 and moved the expected change from \u2212\u20ac73 to \u2212\u20ac67, but none of those calls were right. The tightening reduced the damage slightly but did not fix the Flow's accuracy.",
+   "drafts": [
+    {
+     "text": "Over the past year, the Flow would have been wrong on all 13 of its calls, with 7 losing \u20ac50 or more, and acting on every call would have cost \u2212\u20ac2,151 in expected revenue. The naive backtest's \u2212\u20ac1,436 across 7 calls was higher than that, so it flattered the Flow, and the estimate from history alone runs from \u2212\u20ac2,760 to \u2212\u20ac590. On unseen dates from 2026-09-01 to 2026-12-31, the guarded version (otb_pct >= 70 and open_rooms >= 1) cut calls from 3 to 2 and moved the expected change from \u2212\u20ac73 to \u2212\u20ac67, but none of those calls were right. The tightening reduced the damage slightly but did not fix the Flow's accuracy.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Lower the rate by \u20ac10 on any date 7 to 30 days out that's more than 15 points behind last year and priced above the comp median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 52,
+     "calls": 13,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 7,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -2151
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 38,
+     "calls": 7,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 4,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -1436
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -2760,
+     -590
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "otb_pct >= 70",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 10,
+      "calls": 3,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -73
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 2,
+      "calls": 2,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -67
+     }
+    }
+   }
+  },
+  {
+   "flow": "Any night in the next 90 days that's 95% full or more and still under \u20ac200: put the rate up \u20ac25.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year the Flow would have listed 73 dates at 06:00. Only 19% of those calls were right, but the right ones paid: 14 gained \u20ac150 or more, no wrong call lost \u20ac50 or more, and acting on every call would have added an expected \u20ac5,575. Its main weakness is that 22 of the calls fell on dates already sold out, where a \u20ac25 rise cannot help. The naive backtest would have shown lower results on both measures, at 0% right and \u20ac499 expected, and the estimate from history alone (\u20ac208 to \u20ac364) also sits well below the honest replay. On the unseen dates from 2026-09-01 to 2026-12-31, the Flow as written would have made 26 calls with 8% right and an expected \u20ac1,313, while the tightened version with the open_rooms >= 10 guard makes no calls on those dates.",
+   "drafts": [
+    {
+     "text": "Over the past year the Flow would have listed 73 dates at 06:00. Only 19% of those calls were right, but the right ones paid: 14 gained \u20ac150 or more, no wrong call lost \u20ac50 or more, and acting on every call would have added an expected \u20ac5,575. Its main weakness is that 22 of the calls fell on dates already sold out, where a \u20ac25 rise cannot help. The naive backtest would have shown lower results on both measures, at 0% right and \u20ac499 expected, and the estimate from history alone (\u20ac208 to \u20ac364) also sits well below the honest replay. On the unseen dates from 2026-09-01 to 2026-12-31, the Flow as written would have made 26 calls with 8% right and an expected \u20ac1,313, while the tightened version with the open_rooms >= 10 guard makes no calls on those dates.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Any night in the next 90 days that's 95% full or more and still under \u20ac200: put the rate up \u20ac25.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 217,
+     "calls": 73,
+     "percent_of_calls_right": 19,
+     "right_calls_gaining_150_eur_or_more": 14,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 22,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 5575
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 68,
+     "calls": 37,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 1,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 499
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     208,
+     364
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "open_rooms >= 10"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 68,
+      "calls": 26,
+      "percent_of_calls_right": 8,
+      "right_calls_gaining_150_eur_or_more": 2,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 7,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 1313
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 0,
+      "calls": 0
+     }
+    }
+   }
+  },
+  {
+   "flow": "If a date within 21 days has fewer than 10 rooms left and we're priced below the average competitor rate, raise by 15%.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Judged from the 06:00 run over the past year, the Flow listed 349 dates and made 104 calls, of which 29% were right, with 30 right calls gaining \u20ac150 or more and no wrong call losing \u20ac50 or more. Its 28 calls on dates that were already sold out wasted effort, and if every call had been acted on, the expected revenue change would have been \u20ac12,908, well above the \u20ac736 to \u20ac1,397 estimate from history alone. The naive backtest showed 22% right and \u20ac5,943, both lower than the honest replay, so it understated the Flow rather than flattering it. Adding the lead_days >= 7 guard barely changed the hit rate on unseen dates from 2026-09-01 to 2026-12-31, with 8% right across 24 calls and \u20ac1,272 expected, and the tightened version's 100% right result rests on just 2 calls, so it is too thin to rely on.",
+   "drafts": [
+    {
+     "text": "Judged from the 06:00 run over the past year, the Flow listed 349 dates and made 104 calls, of which 29% were right, with 30 right calls gaining \u20ac150 or more and no wrong call losing \u20ac50 or more. Its 28 calls on dates that were already sold out wasted effort, and if every call had been acted on, the expected revenue change would have been \u20ac12,908, well above the \u20ac736 to \u20ac1,397 estimate from history alone. The naive backtest showed 22% right and \u20ac5,943, both lower than the honest replay, so it understated the Flow rather than flattering it. Adding the lead_days >= 7 guard barely changed the hit rate on unseen dates from 2026-09-01 to 2026-12-31, with 8% right across 24 calls and \u20ac1,272 expected, and the tightened version's 100% right result rests on just 2 calls, so it is too thin to rely on.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "If a date within 21 days has fewer than 10 rooms left and we're priced below the average competitor rate, raise by 15%.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 349,
+     "calls": 104,
+     "percent_of_calls_right": 29,
+     "right_calls_gaining_150_eur_or_more": 30,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 28,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 12908
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 143,
+     "calls": 59,
+     "percent_of_calls_right": 22,
+     "right_calls_gaining_150_eur_or_more": 13,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 5943
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     736,
+     1397
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 48,
+      "calls": 24,
+      "percent_of_calls_right": 8,
+      "right_calls_gaining_150_eur_or_more": 2,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 10,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 1272
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 7,
+      "calls": 2,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 2,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 622
+     }
+    }
+   }
+  },
+  {
+   "flow": "Raise rates by \u20ac12 where we're at least 85% booked, 3 to 30 days out, and the comp median is above our rate.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year, the Flow would have made 47 calls across 100 listed dates at the 06:00 run, and only 13% of them were right. None of the wrong calls lost \u20ac50 or more, 6 right calls gained \u20ac150 or more, and nine calls fell on dates already sold out, for an expected change of \u20ac3,872 if every call had been acted on. The naive backtest's \u20ac4,965 overstates that expected revenue, while its 9% right rate is lower and it missed the sold-out dates entirely, so it gives a less honest picture. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the lead_days and open_rooms guards made just 1 call, which was right and worth \u20ac273, compared with \u20ac523 from the version as written, which had 11% right and 2 sold-out calls.",
+   "drafts": [
+    {
+     "text": "Over the past year, the Flow would have made 47 calls across 100 listed dates at the 06:00 run, and only 13% of them were right. None of the wrong calls lost \u20ac50 or more, 6 right calls gained \u20ac150 or more, and nine calls fell on dates already sold out, for an expected change of \u20ac3,872 if every call had been acted on. The naive backtest's \u20ac4,965 overstates that expected revenue, while its 9% right rate is lower and it missed the sold-out dates entirely, so it gives a less honest picture. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the lead_days and open_rooms guards made just 1 call, which was right and worth \u20ac273, compared with \u20ac523 from the version as written, which had 11% right and 2 sold-out calls.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Raise rates by \u20ac12 where we're at least 85% booked, 3 to 30 days out, and the comp median is above our rate.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 100,
+     "calls": 47,
+     "percent_of_calls_right": 13,
+     "right_calls_gaining_150_eur_or_more": 6,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 9,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 3872
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 192,
+     "calls": 45,
+     "percent_of_calls_right": 9,
+     "right_calls_gaining_150_eur_or_more": 4,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 4965
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     902,
+     1981
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 22,
+      "calls": 9,
+      "percent_of_calls_right": 11,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 2,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 523
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 4,
+      "calls": 1,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 273
+     }
+    }
+   }
+  },
+  {
+   "flow": "For Friday and Saturday nights in the next 45 days, if we're below the comp median by more than \u20ac25, move to the median minus \u20ac5.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Run at 06:00 over the past year, the Flow would have been right on only 5% of its 42 calls. It gained \u20ac150 or more on 2 of those right calls and lost \u20ac50 or more on none of the wrong ones, for an expected revenue change of \u20ac2,048 if every call had been acted on. The naive backtest looked better on both measures, claiming 20% right and \u20ac5,864, so its figures should not be used as the measure of performance. The estimate from history alone ranges from \u20ac1,130 to \u20ac12,806, too wide a spread to support acting on the rule with confidence. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the lead_days >= 7 guard cut the calls from 12 to 9 and dropped the call on a sold-out date, but it still got 0% right, and its \u20ac312 expected change is only marginally below the \u20ac316 for the rule as written.",
+   "drafts": [
+    {
+     "text": "Run at 06:00 over the past year, the Flow would have been right on only 5% of its 42 calls. It gained \u20ac150 or more on 2 of those right calls and lost \u20ac50 or more on none of the wrong ones, for an expected revenue change of \u20ac2,048 if every call had been acted on. The naive backtest looked better on both measures, claiming 20% right and \u20ac5,864, so its figures should not be used as the measure of performance. The estimate from history alone ranges from \u20ac1,130 to \u20ac12,806, too wide a spread to support acting on the rule with confidence. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the lead_days >= 7 guard cut the calls from 12 to 9 and dropped the call on a sold-out date, but it still got 0% right, and its \u20ac312 expected change is only marginally below the \u20ac316 for the rule as written.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "For Friday and Saturday nights in the next 45 days, if we're below the comp median by more than \u20ac25, move to the median minus \u20ac5.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 176,
+     "calls": 42,
+     "percent_of_calls_right": 5,
+     "right_calls_gaining_150_eur_or_more": 2,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 1,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 2048
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 721,
+     "calls": 56,
+     "percent_of_calls_right": 20,
+     "right_calls_gaining_150_eur_or_more": 11,
+     "wrong_calls_losing_50_eur_or_more": 7,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 5864
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     1130,
+     12806
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 54,
+      "calls": 12,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 316
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 23,
+      "calls": 9,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 312
+     }
+    }
+   }
+  },
+  {
+   "flow": "Next 60 days: if the average rate on the books is more than \u20ac20 below our current BAR and occupancy is over 70%, raise BAR by \u20ac10.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "At 06:00 over the past year, the Flow would have made 31 calls across 333 listed dates, and 90% of them were right, with 28 gaining \u20ac150 or more and none losing \u20ac50 or more. One call fell on a date that was already sold out, and acting on every call would have changed revenue by \u20ac9,624, well above the \u20ac660 to \u20ac1,300 range that history alone suggests. The naive backtest reported a higher hit rate of 100% but lower expected revenue of \u20ac1,581, so it is not a reliable basis for judging the Flow. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the open_rooms >= 5 and lead_days >= 2 guards kept the same 8 calls, 88% right, and \u20ac2,293 expected change, but cut the listed dates from 88 to 55.",
+   "drafts": [
+    {
+     "text": "At 06:00 over the past year, the Flow would have made 31 calls across 333 listed dates, and 90% of them were right, with 28 gaining \u20ac150 or more and none losing \u20ac50 or more. One call fell on a date that was already sold out, and acting on every call would have changed revenue by \u20ac9,624, well above the \u20ac660 to \u20ac1,300 range that history alone suggests. The naive backtest reported a higher hit rate of 100% but lower expected revenue of \u20ac1,581, so it is not a reliable basis for judging the Flow. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the open_rooms >= 5 and lead_days >= 2 guards kept the same 8 calls, 88% right, and \u20ac2,293 expected change, but cut the listed dates from 88 to 55.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Next 60 days: if the average rate on the books is more than \u20ac20 below our current BAR and occupancy is over 70%, raise BAR by \u20ac10.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 333,
+     "calls": 31,
+     "percent_of_calls_right": 90,
+     "right_calls_gaining_150_eur_or_more": 28,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 1,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 9624
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 123,
+     "calls": 6,
+     "percent_of_calls_right": 100,
+     "right_calls_gaining_150_eur_or_more": 6,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 1581
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     660,
+     1300
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "open_rooms >= 5",
+      "lead_days >= 2"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 88,
+      "calls": 8,
+      "percent_of_calls_right": 88,
+      "right_calls_gaining_150_eur_or_more": 7,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 2293
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 55,
+      "calls": 8,
+      "percent_of_calls_right": 88,
+      "right_calls_gaining_150_eur_or_more": 7,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 2293
+     }
+    }
+   }
+  },
+  {
+   "flow": "Lower the rate 5% for any date 14 to 28 days out with under 30% on the books.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year the Flow made 185 calls at 06:00 in the honest replay, and 0% of them were right, with 13 wrong calls losing \u20ac50 or more. Acting on every call would have changed revenue by \u2212\u20ac3,380, and the history-only estimate ranges from \u2212\u20ac32,579 to \u2212\u20ac360, so the Flow would have cost money. The naive backtest showed 281 calls, the same 0% right, and an expected change of \u2212\u20ac11,351, which is lower than the honest replay's figure, so it looked worse rather than better. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version made 74 calls instead of 80, but its expected change was \u2212\u20ac1,100 against \u2212\u20ac1,064 as written, and wrong calls losing \u20ac50 or more rose from 1 to 2, so the added guards did not help.",
+   "drafts": [
+    {
+     "text": "Over the past year the Flow made 185 calls at 06:00 in the honest replay, and 0% of them were right, with 13 wrong calls losing \u20ac50 or more. Acting on every call would have changed revenue by \u2212\u20ac3,380, and the history-only estimate ranges from \u2212\u20ac32,579 to \u2212\u20ac360, so the Flow would have cost money. The naive backtest showed 281 calls, the same 0% right, and an expected change of \u2212\u20ac11,351, which is lower than the honest replay's figure, so it looked worse rather than better. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version made 74 calls instead of 80, but its expected change was \u2212\u20ac1,100 against \u2212\u20ac1,064 as written, and wrong calls losing \u20ac50 or more rose from 1 to 2, so the added guards did not help.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Lower the rate 5% for any date 14 to 28 days out with under 30% on the books.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 1193,
+     "calls": 185,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 13,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -3380
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 2251,
+     "calls": 281,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 54,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -11351
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -32579,
+     -360
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "pickup_7d >= 5",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 531,
+      "calls": 80,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 1,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -1064
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 377,
+      "calls": 74,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 2,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -1100
+     }
+    }
+   }
+  },
+  {
+   "flow": "If we have more than 60 rooms left 3 days or less out, cut the rate by \u20ac20.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the simulated year, the Flow listed 45 dates across 365 mornings at the 06:00 run, made 20 calls, and got none of them right. One wrong call lost \u20ac50 or more, and acting on every call would have changed revenue by \u2212\u20ac455. A naive backtest would have claimed 37 calls with the same 0% hit rate, but a lower expected revenue of \u2212\u20ac938, and history alone suggests a range of \u2212\u20ac1,560 to \u20ac0. On unseen dates from 2026-09-01 to 2026-12-31, the rule as written made 7 calls over 122 mornings, again none right, with one wrong call and an expected change of \u2212\u20ac176. The tightened version, which adds the lead_days >= 7 guard, lists no dates at all in that window, so it would never act, though no revenue figure is given for it, so the Flow should not be used as written.",
+   "drafts": [
+    {
+     "text": "Over the simulated year, the Flow listed 45 dates across 365 mornings at the 06:00 run, made 20 calls, and got none of them right. One wrong call lost \u20ac50 or more, and acting on every call would have changed revenue by \u2212\u20ac455. A naive backtest would have claimed 37 calls with the same 0% hit rate, but a lower expected revenue of \u2212\u20ac938, and history alone suggests a range of \u2212\u20ac1,560 to \u20ac0. On unseen dates from 2026-09-01 to 2026-12-31, the rule as written made 7 calls over 122 mornings, again none right, with one wrong call and an expected change of \u2212\u20ac176. The tightened version, which adds the lead_days >= 7 guard, lists no dates at all in that window, so it would never act, though no revenue figure is given for it, so the Flow should not be used as written.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "If we have more than 60 rooms left 3 days or less out, cut the rate by \u20ac20.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 45,
+     "calls": 20,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 1,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -455
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 89,
+     "calls": 37,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 2,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -938
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -1560,
+     0
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 12,
+      "calls": 7,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 1,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -176
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 0,
+      "calls": 0
+     }
+    }
+   }
+  },
+  {
+   "flow": "Within the next 10 days, if we're more than \u20ac15 above the cheapest competitor and less than 70% full, drop \u20ac15.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow would not have worked: none of its 83 calls over the past year were right, and acting on every call would have cost \u20ac1,095, with 4 wrong calls each losing \u20ac50 or more. It never fired on dates that had already sold out, so that was not the problem. The naive backtest reported the same 0% right but a larger loss of \u2212\u20ac12,533, so its figure understated how bad the honest replay was. The tightened version, judged on unseen dates from 2026-09-01 to 2026-12-31, cut the calls from 34 to 25 and the expected loss from \u2212\u20ac192 to \u2212\u20ac71, with no wrong calls losing \u20ac50 or more. It still got none of its calls right, so the guards reduce the damage without fixing the rule.",
+   "drafts": [
+    {
+     "text": "The Flow would not have worked: none of its 83 calls over the past year were right, and acting on every call would have cost \u20ac1,095, with 4 wrong calls each losing \u20ac50 or more. It never fired on dates that had already sold out, so that was not the problem. The naive backtest reported the same 0% right but a larger loss of \u2212\u20ac12,533, so its figure understated how bad the honest replay was. The tightened version, judged on unseen dates from 2026-09-01 to 2026-12-31, cut the calls from 34 to 25 and the expected loss from \u2212\u20ac192 to \u2212\u20ac71, with no wrong calls losing \u20ac50 or more. It still got none of its calls right, so the guards reduce the damage without fixing the rule.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Within the next 10 days, if we're more than \u20ac15 above the cheapest competitor and less than 70% full, drop \u20ac15.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 187,
+     "calls": 83,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 4,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -1095
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 259,
+     "calls": 103,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 49,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -12533
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -15038,
+     0
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 81,
+      "calls": 34,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -192
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 53,
+      "calls": 25,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -71
+     }
+    }
+   }
+  },
+  {
+   "flow": "Weekend nights 30 to 90 days out where we're ahead of same time last year by 15 points or more: raise by 10%.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year the Flow listed 136 dates across 365 mornings at 06:00, made 5 calls, and was right 60% of the time. Three right calls gained \u20ac150 or more, two wrong calls lost \u20ac50 or more, and acting on every call would have changed revenue by \u20ac3,535. The naive backtest showed 2 calls, 50% right, and \u20ac1,654, so it came out lower than the honest replay on both accuracy and expected revenue, which means it understated the Flow rather than overstating it. The tightened version added no guards, so its results on unseen dates from 2026-09-01 to 2026-12-31 are identical to the Flow as written: 4 calls, 50% right, and \u20ac1,552 expected. Two of those four calls were wrong by \u20ac50 or more, so the Flow still needs caution before it is acted on blindly.",
+   "drafts": [
+    {
+     "text": "Over the past year the Flow listed 136 dates across 365 mornings at 06:00, made 5 calls, and was right 60% of the time. Three right calls gained \u20ac150 or more, two wrong calls lost \u20ac50 or more, and acting on every call would have changed revenue by \u20ac3,535. The naive backtest showed 2 calls, 50% right, and \u20ac1,654, so it came out lower than the honest replay on both accuracy and expected revenue, which means it understated the Flow rather than overstating it. The tightened version added no guards, so its results on unseen dates from 2026-09-01 to 2026-12-31 are identical to the Flow as written: 4 calls, 50% right, and \u20ac1,552 expected. Two of those four calls were wrong by \u20ac50 or more, so the Flow still needs caution before it is acted on blindly.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Weekend nights 30 to 90 days out where we're ahead of same time last year by 15 points or more: raise by 10%.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 136,
+     "calls": 5,
+     "percent_of_calls_right": 60,
+     "right_calls_gaining_150_eur_or_more": 3,
+     "wrong_calls_losing_50_eur_or_more": 2,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 3535
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 58,
+     "calls": 2,
+     "percent_of_calls_right": 50,
+     "right_calls_gaining_150_eur_or_more": 1,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 1654
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     1034,
+     1034
+    ],
+    "tightened_version": {
+     "guards_added": [],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 82,
+      "calls": 4,
+      "percent_of_calls_right": 50,
+      "right_calls_gaining_150_eur_or_more": 2,
+      "wrong_calls_losing_50_eur_or_more": 2,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 1552
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 82,
+      "calls": 4,
+      "percent_of_calls_right": 50,
+      "right_calls_gaining_150_eur_or_more": 2,
+      "wrong_calls_losing_50_eur_or_more": 2,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 1552
+     }
+    }
+   }
+  },
+  {
+   "flow": "Raise by \u20ac20 any date in the next 30 days where pickup in the last 7 days exceeds 20 rooms and we're under the comp median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow would have made 130 calls over the year, but only 9% were right, so acting on every call would have been a weak bet. The honest 06:00 replay found 12 right calls that gained \u20ac150 or more, 1 wrong call that lost \u20ac50 or more, and 3 calls on dates that were already sold out, for an expected \u20ac5,083 if every call had been acted on. The naive backtest claimed 27% right and \u20ac19,234, both higher than the honest replay, so it overstated the Flow's performance. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version shows 50% right, but that rests on only 4 calls and an expected \u20ac485, while the version as written made 42 calls, was 5% right and was expected to earn \u20ac550.",
+   "drafts": [
+    {
+     "text": "The Flow would have made 130 calls over the year, but only 9% were right, so acting on every call would have been a weak bet. The honest 06:00 replay found 12 right calls that gained \u20ac150 or more, 1 wrong call that lost \u20ac50 or more, and 3 calls on dates that were already sold out, for an expected \u20ac5,083 if every call had been acted on. The naive backtest claimed 27% right and \u20ac19,234, both higher than the honest replay, so it overstated the Flow's performance. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version shows 50% right, but that rests on only 4 calls and an expected \u20ac485, while the version as written made 42 calls, was 5% right and was expected to earn \u20ac550.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Raise by \u20ac20 any date in the next 30 days where pickup in the last 7 days exceeds 20 rooms and we're under the comp median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 328,
+     "calls": 130,
+     "percent_of_calls_right": 9,
+     "right_calls_gaining_150_eur_or_more": 12,
+     "wrong_calls_losing_50_eur_or_more": 1,
+     "calls_on_dates_already_sold_out": 3,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 5083
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 523,
+     "calls": 177,
+     "percent_of_calls_right": 27,
+     "right_calls_gaining_150_eur_or_more": 47,
+     "wrong_calls_losing_50_eur_or_more": 4,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 19234
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     918,
+     7152
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "otb_pct >= 70"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 72,
+      "calls": 42,
+      "percent_of_calls_right": 5,
+      "right_calls_gaining_150_eur_or_more": 2,
+      "wrong_calls_losing_50_eur_or_more": 1,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 550
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 6,
+      "calls": 4,
+      "percent_of_calls_right": 50,
+      "right_calls_gaining_150_eur_or_more": 2,
+      "wrong_calls_losing_50_eur_or_more": 1,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 485
+     }
+    }
+   }
+  },
+  {
+   "flow": "If the competitor median is more than \u20ac40 above us for a date in the next 21 days, move to the median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year the Flow made 15 calls at 06:00 across 24 listed dates, and only 13% were right. Two right calls gained \u20ac150 or more, none of the wrong calls lost \u20ac50 or more, and one call fell on a date already sold out. The honest expected revenue change was \u20ac940, which sits inside a history-only estimate range of \u20ac215 to \u20ac3,546, so the result is modest and uncertain. The naive backtest reported 20 calls, a lower 10% right, and a higher \u20ac1,214, so it overstated the expected gain by counting more calls than the honest replay did. The tightened version (lead_days >= 3 and otb_pct >= 50) made 4 calls on unseen dates from 2026-09-01 to 2026-12-31 as written, none right, for an expected \u20ac64, and with the guards applied it made no calls at all.",
+   "drafts": [
+    {
+     "text": "Over the past year the Flow made 15 calls at 06:00 across 24 listed dates, and only 13% were right. Two right calls gained \u20ac150 or more, none of the wrong calls lost \u20ac50 or more, and one call fell on a date already sold out. The honest expected revenue change was \u20ac940, which sits inside a history-only estimate range of \u20ac215 to \u20ac3,546, so the result is modest and uncertain. The naive backtest reported 20 calls, a lower 10% right, and a higher \u20ac1,214, so it overstated the expected gain by counting more calls than the honest replay did. The tightened version (lead_days >= 3 and otb_pct >= 50) made 4 calls on unseen dates from 2026-09-01 to 2026-12-31 as written, none right, for an expected \u20ac64, and with the guards applied it made no calls at all.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "If the competitor median is more than \u20ac40 above us for a date in the next 21 days, move to the median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 24,
+     "calls": 15,
+     "percent_of_calls_right": 13,
+     "right_calls_gaining_150_eur_or_more": 2,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 1,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 940
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 60,
+     "calls": 20,
+     "percent_of_calls_right": 10,
+     "right_calls_gaining_150_eur_or_more": 2,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 1214
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     215,
+     3546
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 3",
+      "otb_pct >= 50"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 6,
+      "calls": 4,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 64
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 0,
+      "calls": 0
+     }
+    }
+   }
+  },
+  {
+   "flow": "For any night 45 to 90 days out where on-the-books is already ahead of last year by more than 10 rooms and our rate is under \u20ac180, raise by \u20ac15.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over 365 mornings at 06:00, the Flow listed 197 dates and made 12 calls, 67% of them right. Eight right calls gained \u20ac150 or more, no wrong call lost \u20ac50 or more, and none landed on a sold-out date, for an expected revenue change of \u20ac7,296 if every call had been acted on, above the \u20ac2,562 to \u20ac5,122 estimate from history alone. The naive backtest, which would have claimed 10 calls at 40% right with 5 wrong calls losing \u20ac50 or more and \u20ac1,766 expected, came out lower than the honest replay on both percent right and expected revenue. The tightened version added no guards and gave identical results on the unseen dates 2026-09-01 to 2026-12-31 (4 calls, 100% right, \u20ac2,994), so as written it changes nothing.",
+   "drafts": [
+    {
+     "text": "Over 365 mornings at 06:00, the Flow listed 197 dates and made 12 calls, 67% of them right. Eight right calls gained \u20ac150 or more, no wrong call lost \u20ac50 or more, and none landed on a sold-out date, for an expected revenue change of \u20ac7,296 if every call had been acted on, above the \u20ac2,562 to \u20ac5,122 estimate from history alone. The naive backtest, which would have claimed 10 calls at 40% right with 5 wrong calls losing \u20ac50 or more and \u20ac1,766 expected, came out lower than the honest replay on both percent right and expected revenue. The tightened version added no guards and gave identical results on the unseen dates 2026-09-01 to 2026-12-31 (4 calls, 100% right, \u20ac2,994), so as written it changes nothing.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "For any night 45 to 90 days out where on-the-books is already ahead of last year by more than 10 rooms and our rate is under \u20ac180, raise by \u20ac15.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 197,
+     "calls": 12,
+     "percent_of_calls_right": 67,
+     "right_calls_gaining_150_eur_or_more": 8,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 7296
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 117,
+     "calls": 10,
+     "percent_of_calls_right": 40,
+     "right_calls_gaining_150_eur_or_more": 4,
+     "wrong_calls_losing_50_eur_or_more": 5,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 1766
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     2562,
+     5122
+    ],
+    "tightened_version": {
+     "guards_added": [],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 97,
+      "calls": 4,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 4,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 2994
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 97,
+      "calls": 4,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 4,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 2994
+     }
+    }
+   }
+  },
+  {
+   "flow": "Drop the rate by \u20ac10 on dates 5 to 20 days out where cancellations in the last week are 4 or more and pickup is negative.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over 365 mornings at 06:00, the Flow listed 20 dates and made 7 calls, and none of them were right (0%). Five of those wrong calls would have lost \u20ac50 or more each, and no right call gained \u20ac150 or more. Acting on every call would have changed revenue by \u2212\u20ac783, which sits within the history-only estimate of \u2212\u20ac1,225 to \u2212\u20ac270. The naive backtest listed no dates and made no calls, so it offers no meaningful comparison and should not be read as support for the rule. On unseen dates from 2026-09-01 to 2026-12-31, the rule as written made 4 calls with an expected change of \u2212\u20ac602, and adding the open_rooms >= 3 and otb_pct >= 50 guards cut that to 2 calls, still 0% right, with an expected change of \u2212\u20ac488. The guards reduce the damage but do not fix it, so the Flow should not be deployed in either form.",
+   "drafts": [
+    {
+     "text": "Over 365 mornings at 06:00, the Flow listed 20 dates and made 7 calls, and none of them were right (0%). Five of those wrong calls would have lost \u20ac50 or more each, and no right call gained \u20ac150 or more. Acting on every call would have changed revenue by \u2212\u20ac783, which sits within the history-only estimate of \u2212\u20ac1,225 to \u2212\u20ac270. The naive backtest listed no dates and made no calls, so it offers no meaningful comparison and should not be read as support for the rule. On unseen dates from 2026-09-01 to 2026-12-31, the rule as written made 4 calls with an expected change of \u2212\u20ac602, and adding the open_rooms >= 3 and otb_pct >= 50 guards cut that to 2 calls, still 0% right, with an expected change of \u2212\u20ac488. The guards reduce the damage but do not fix it, so the Flow should not be deployed in either form.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Drop the rate by \u20ac10 on dates 5 to 20 days out where cancellations in the last week are 4 or more and pickup is negative.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 20,
+     "calls": 7,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 5,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -783
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 0,
+     "calls": 0
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": null,
+     "expected_revenue_is": null
+    },
+    "estimate_from_history_alone_eur_range": [
+     -1225,
+     -270
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "open_rooms >= 3",
+      "otb_pct >= 50"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 16,
+      "calls": 4,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 3,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -602
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 8,
+      "calls": 2,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 2,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -488
+     }
+    }
+   }
+  },
+  {
+   "flow": "If we're more expensive than every competitor and under 60% booked within 30 days, lower to the comp median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the 365 mornings the Flow ran at 06:00, it listed 213 dates and made 72 calls, and none of them were right: none gained \u20ac150 or more, and 43 lost \u20ac50 or more. Acting on every call would have changed expected revenue by \u2212\u20ac27,062, which falls within the history-only estimate of \u2212\u20ac27,130 to \u2212\u20ac10,002. The naive backtest looked less damaging, at 49 calls and \u2212\u20ac19,235, though it showed the same 0% right rate, so its figure is the more optimistic one and should not be relied on. The tightened version, with the guards lead_days >= 7 and open_rooms >= 1, produced exactly the same results on the unseen dates from 2026-09-01 to 2026-12-31 (29 calls, 16 wrong, \u2212\u20ac8,837), so the guards changed nothing and the Flow should not be used as written.",
+   "drafts": [
+    {
+     "text": "Over the 365 mornings the Flow ran at 06:00, it listed 213 dates and made 72 calls, and none of them were right: none gained \u20ac150 or more, and 43 lost \u20ac50 or more. Acting on every call would have changed expected revenue by \u2212\u20ac27,062, which falls within the history-only estimate of \u2212\u20ac27,130 to \u2212\u20ac10,002. The naive backtest looked less damaging, at 49 calls and \u2212\u20ac19,235, though it showed the same 0% right rate, so its figure is the more optimistic one and should not be relied on. The tightened version, with the guards lead_days >= 7 and open_rooms >= 1, produced exactly the same results on the unseen dates from 2026-09-01 to 2026-12-31 (29 calls, 16 wrong, \u2212\u20ac8,837), so the guards changed nothing and the Flow should not be used as written.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "If we're more expensive than every competitor and under 60% booked within 30 days, lower to the comp median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 213,
+     "calls": 72,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 43,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -27062
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 197,
+     "calls": 49,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 21,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -19235
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -27130,
+     -10002
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 80,
+      "calls": 29,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 16,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -8837
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 80,
+      "calls": 29,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 16,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -8837
+     }
+    }
+   }
+  },
+  {
+   "flow": "Raise 5% on any Friday in the next 90 days where we're over 75% booked.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year, the 06:00 Flow listed 345 dates across 365 mornings and made 41 calls, 37% of them right. Its 15 right calls each gained \u20ac150 or more, no wrong call lost \u20ac50 or more, and none landed on a sold-out date, so acting on every call would have produced an expected \u20ac4,686. The naive backtest reported lower figures, 34% right and \u20ac2,873, so it understated the Flow's performance rather than overstating it. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the guards lead_days >= 7 and open_rooms >= 1 made 9 calls at 44% right, down from 14 calls at 29% right, with an expected gain of \u20ac1,000 against \u20ac1,079 for the version as written, so it trades volume for accuracy at a small cost in expected revenue.",
+   "drafts": [
+    {
+     "text": "Over the past year, the 06:00 Flow listed 345 dates across 365 mornings and made 41 calls, 37% of them right. Its 15 right calls each gained \u20ac150 or more, no wrong call lost \u20ac50 or more, and none landed on a sold-out date, so acting on every call would have produced an expected \u20ac4,686. The naive backtest reported lower figures, 34% right and \u20ac2,873, so it understated the Flow's performance rather than overstating it. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the guards lead_days >= 7 and open_rooms >= 1 made 9 calls at 44% right, down from 14 calls at 29% right, with an expected gain of \u20ac1,000 against \u20ac1,079 for the version as written, so it trades volume for accuracy at a small cost in expected revenue.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Raise 5% on any Friday in the next 90 days where we're over 75% booked.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 345,
+     "calls": 41,
+     "percent_of_calls_right": 37,
+     "right_calls_gaining_150_eur_or_more": 15,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 4686
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 200,
+     "calls": 35,
+     "percent_of_calls_right": 34,
+     "right_calls_gaining_150_eur_or_more": 12,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 2873
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     148,
+     745
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 113,
+      "calls": 14,
+      "percent_of_calls_right": 29,
+      "right_calls_gaining_150_eur_or_more": 4,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 1079
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 34,
+      "calls": 9,
+      "percent_of_calls_right": 44,
+      "right_calls_gaining_150_eur_or_more": 4,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 1000
+     }
+    }
+   }
+  },
+  {
+   "flow": "If we're more than \u20ac35 cheaper than the comp median for a date 1 to 14 days out, raise \u20ac15.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow would have been a poor guide for this 110-room hotel. At the 06:00 run it made 18 calls across 40 listed dates, none were right, and none gained \u20ac150 or more or lost \u20ac50 or more. Four of those calls were on dates that were already sold out, and the \u20ac559 expected revenue change if every call had been acted on falls within the \u20ac75 to \u20ac1,905 range estimated from history alone. The naive backtest also shows 0% right but claims \u20ac891 from 27 calls, which is higher than the honest replay, so it would have made acting on the Flow look more valuable than it was. On the unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the lead-time and on-the-books guards made no calls at all, whereas the version as written made 7 calls, was 0% right, and carried an expected \u20ac152.",
+   "drafts": [
+    {
+     "text": "The Flow would have been a poor guide for this 110-room hotel. At the 06:00 run it made 18 calls across 40 listed dates, none were right, and none gained \u20ac150 or more or lost \u20ac50 or more. Four of those calls were on dates that were already sold out, and the \u20ac559 expected revenue change if every call had been acted on falls within the \u20ac75 to \u20ac1,905 range estimated from history alone. The naive backtest also shows 0% right but claims \u20ac891 from 27 calls, which is higher than the honest replay, so it would have made acting on the Flow look more valuable than it was. On the unseen dates from 2026-09-01 to 2026-12-31, the tightened version with the lead-time and on-the-books guards made no calls at all, whereas the version as written made 7 calls, was 0% right, and carried an expected \u20ac152.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "If we're more than \u20ac35 cheaper than the comp median for a date 1 to 14 days out, raise \u20ac15.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 40,
+     "calls": 18,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 4,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 559
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 91,
+     "calls": 27,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 891
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     75,
+     1905
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "otb_pct >= 70"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 10,
+      "calls": 7,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 152
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 0,
+      "calls": 0
+     }
+    }
+   }
+  },
+  {
+   "flow": "Any date in the next 60 days with more than 100 rooms on the books and a rate below \u20ac220: raise by \u20ac20.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year, the Flow as written would have made 113 calls across 365 mornings at 06:00, and 27% of them were right, with 31 gaining \u20ac150 or more and none losing \u20ac50 or more, for an expected \u20ac10,881 if every call had been acted on. However, 18 of those calls were on dates that were already sold out, so raising the rate on them could not have earned anything. The naive backtest came out lower on both measures, at 1% right and \u20ac3,551. On unseen dates from 2026-09-01 to 2026-12-31, the Flow as written made 36 calls, 14% right, 5 gains of \u20ac150 or more, 7 on sold-out dates and \u20ac2,742 expected, while the tightened version with the open_rooms >= 10 guard listed no dates at all, so it would have avoided those sold-out calls but also given up the gains.",
+   "drafts": [
+    {
+     "text": "Over the past year, the Flow as written would have made 113 calls across 365 mornings at 06:00, and 27% of them were right, with 31 gaining \u20ac150 or more and none losing \u20ac50 or more, for an expected \u20ac10,881 if every call had been acted on. However, 18 of those calls were on dates that were already sold out, so raising the rate on them could not have earned anything. The naive backtest came out lower on both measures, at 1% right and \u20ac3,551. On unseen dates from 2026-09-01 to 2026-12-31, the Flow as written made 36 calls, 14% right, 5 gains of \u20ac150 or more, 7 on sold-out dates and \u20ac2,742 expected, while the tightened version with the open_rooms >= 10 guard listed no dates at all, so it would have avoided those sold-out calls but also given up the gains.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Any date in the next 60 days with more than 100 rooms on the books and a rate below \u20ac220: raise by \u20ac20.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 482,
+     "calls": 113,
+     "percent_of_calls_right": 27,
+     "right_calls_gaining_150_eur_or_more": 31,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 18,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 10881
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 232,
+     "calls": 85,
+     "percent_of_calls_right": 1,
+     "right_calls_gaining_150_eur_or_more": 1,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 3551
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     484,
+     1060
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "open_rooms >= 10"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 153,
+      "calls": 36,
+      "percent_of_calls_right": 14,
+      "right_calls_gaining_150_eur_or_more": 5,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 7,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 2742
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 0,
+      "calls": 0
+     }
+    }
+   }
+  },
+  {
+   "flow": "If we have fewer than 5 rooms left for a date 2 or more days out, raise the rate by 20%.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over 365 mornings at 06:00, the Flow listed 71 calls out of 419 dates, and 89% of them were right, with 63 gaining \u20ac150 or more and none losing \u20ac50 or more. One call fell on a date that was already sold out, and acting on every call would have changed expected revenue by \u20ac28,895. The naive backtest understated the Flow, showing only 5 calls, 0% right and \u20ac336, both lower than the honest replay. The tightened version, which adds a lead_days \u2265 7 guard, made 8 calls on unseen dates from 2026-09-01 to 2026-12-31, all of them right and none on sold-out dates, but its expected gain of \u20ac4,585 is below the \u20ac6,732 the original rule would have delivered over the same period.",
+   "drafts": [
+    {
+     "text": "Over 365 mornings at 06:00, the Flow listed 71 calls out of 419 dates, and 89% of them were right, with 63 gaining \u20ac150 or more and none losing \u20ac50 or more. One call fell on a date that was already sold out, and acting on every call would have changed expected revenue by \u20ac28,895. The naive backtest understated the Flow, showing only 5 calls, 0% right and \u20ac336, both lower than the honest replay. The tightened version, which adds a lead_days \u2265 7 guard, made 8 calls on unseen dates from 2026-09-01 to 2026-12-31, all of them right and none on sold-out dates, but its expected gain of \u20ac4,585 is below the \u20ac6,732 the original rule would have delivered over the same period.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "If we have fewer than 5 rooms left for a date 2 or more days out, raise the rate by 20%.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 419,
+     "calls": 71,
+     "percent_of_calls_right": 89,
+     "right_calls_gaining_150_eur_or_more": 63,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 1,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 28895
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 9,
+     "calls": 5,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 336
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     530,
+     721
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 105,
+      "calls": 18,
+      "percent_of_calls_right": 83,
+      "right_calls_gaining_150_eur_or_more": 15,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 6732
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 45,
+      "calls": 8,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 8,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 4585
+     }
+    }
+   }
+  },
+  {
+   "flow": "Where we're under 70% on the books 7 to 14 days out and more than \u20ac5 above the comp median, lower by \u20ac15.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow would have been wrong on every call it made: none of its 114 calls was right, 46 of them lost \u20ac50 or more, and acting on all of them would have cost \u2212\u20ac14,109 over the year. The naive backtest showed the same 0% right rate but a smaller loss of \u2212\u20ac11,855 across 72 calls, so its expected revenue figure was higher than the honest replay's and made the Flow look less bad than it was. None of the calls fell on dates already sold out, and the estimate from history alone ranged from \u2212\u20ac30,262 to \u2212\u20ac5,768. The tightened version, judged on unseen dates from 2026-09-01 to 2026-12-31, lowered the expected loss to \u2212\u20ac2,841 across 39 calls with one fewer wrong call, but it still got none right and still lost \u20ac50 or more on 13 of them, so it should not be deployed.",
+   "drafts": [
+    {
+     "text": "The Flow would have been wrong on every call it made: none of its 114 calls was right, 46 of them lost \u20ac50 or more, and acting on all of them would have cost \u2212\u20ac14,109 over the year. The naive backtest showed the same 0% right rate but a smaller loss of \u2212\u20ac11,855 across 72 calls, so its expected revenue figure was higher than the honest replay's and made the Flow look less bad than it was. None of the calls fell on dates already sold out, and the estimate from history alone ranged from \u2212\u20ac30,262 to \u2212\u20ac5,768. The tightened version, judged on unseen dates from 2026-09-01 to 2026-12-31, lowered the expected loss to \u2212\u20ac2,841 across 39 calls with one fewer wrong call, but it still got none right and still lost \u20ac50 or more on 13 of them, so it should not be deployed.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Where we're under 70% on the books 7 to 14 days out and more than \u20ac5 above the comp median, lower by \u20ac15.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 258,
+     "calls": 114,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 46,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -14109
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 223,
+     "calls": 72,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 39,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -11855
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -30262,
+     -5768
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "pickup_7d >= 5",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 107,
+      "calls": 40,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 14,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -3006
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 106,
+      "calls": 39,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 13,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -2841
+     }
+    }
+   }
+  },
+  {
+   "flow": "Raise to the highest competitor rate for any night in the next 14 days that's 98% or more on the books.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow as written would have made 81 calls over 365 mornings, but only 9% were right. Seven right calls gained \u20ac150 or more, while 14 wrong calls lost \u20ac50 or more, and 33 calls fell on dates already sold out. Acting on every call would have changed revenue by \u20ac1,066, a figure well above the \u20ac90 to \u20ac246 range the history alone suggests. The naive backtest looked worse on both measures, with 0% right and \u20ac0, so it does not flatter the Flow. On the unseen dates from 2026-09-01 to 2026-12-31, the as-written Flow made 20 calls, 5% right, with one right call gaining \u20ac150 or more, no wrong calls losing \u20ac50 or more, 11 calls on sold-out dates, and \u20ac557 expected. The tightened version with the open_rooms >= 3 guard made no calls at all across those 122 mornings, so it avoids the sold-out and losing calls but also gives up the \u20ac557 and the one large win.",
+   "drafts": [
+    {
+     "text": "The Flow as written would have made 81 calls over 365 mornings, but only 9% were right. Seven right calls gained \u20ac150 or more, while 14 wrong calls lost \u20ac50 or more, and 33 calls fell on dates already sold out. Acting on every call would have changed revenue by \u20ac1,066, a figure well above the \u20ac90 to \u20ac246 range the history alone suggests. The naive backtest looked worse on both measures, with 0% right and \u20ac0, so it does not flatter the Flow. On the unseen dates from 2026-09-01 to 2026-12-31, the as-written Flow made 20 calls, 5% right, with one right call gaining \u20ac150 or more, no wrong calls losing \u20ac50 or more, 11 calls on sold-out dates, and \u20ac557 expected. The tightened version with the open_rooms >= 3 guard made no calls at all across those 122 mornings, so it avoids the sold-out and losing calls but also gives up the \u20ac557 and the one large win.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Raise to the highest competitor rate for any night in the next 14 days that's 98% or more on the books.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 416,
+     "calls": 81,
+     "percent_of_calls_right": 9,
+     "right_calls_gaining_150_eur_or_more": 7,
+     "wrong_calls_losing_50_eur_or_more": 14,
+     "calls_on_dates_already_sold_out": 33,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 1066
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 18,
+     "calls": 14,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 1,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 0
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     90,
+     246
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "open_rooms >= 3"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 101,
+      "calls": 20,
+      "percent_of_calls_right": 5,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 11,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 557
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 0,
+      "calls": 0
+     }
+    }
+   }
+  },
+  {
+   "flow": "Looking 0 to 45 days ahead, if the cheapest competitor is above our rate and we're over 70% booked, raise by \u20ac10.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow would have performed poorly over the past year when run at 06:00. It listed 99 calls across 365 mornings, only 2% were right, just 2 gained \u20ac150 or more, none lost \u20ac50 or more, and 12 fell on dates already sold out, leaving an expected \u20ac1,612 if every call had been acted on. The naive backtest looked better, with 11% right and \u20ac3,540, but both figures were higher than the honest replay, so it overstated the Flow's results. On unseen dates from 2026-09-01 to 2026-12-31, the rule as written made 29 calls at 3% right for \u20ac387, while the tightened version with lead_days >= 7 made just 1 call, which was right and gained \u20ac228, but one call is too few to trust, so I would not act on this rule yet.",
+   "drafts": [
+    {
+     "text": "The Flow would have performed poorly over the past year when run at 06:00. It listed 99 calls across 365 mornings, only 2% were right, just 2 gained \u20ac150 or more, none lost \u20ac50 or more, and 12 fell on dates already sold out, leaving an expected \u20ac1,612 if every call had been acted on. The naive backtest looked better, with 11% right and \u20ac3,540, but both figures were higher than the honest replay, so it overstated the Flow's results. On unseen dates from 2026-09-01 to 2026-12-31, the rule as written made 29 calls at 3% right for \u20ac387, while the tightened version with lead_days >= 7 made just 1 call, which was right and gained \u20ac228, but one call is too few to trust, so I would not act on this rule yet.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Looking 0 to 45 days ahead, if the cheapest competitor is above our rate and we're over 70% booked, raise by \u20ac10.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 264,
+     "calls": 99,
+     "percent_of_calls_right": 2,
+     "right_calls_gaining_150_eur_or_more": 2,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 12,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 1612
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 252,
+     "calls": 73,
+     "percent_of_calls_right": 11,
+     "right_calls_gaining_150_eur_or_more": 8,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 3540
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     390,
+     5246
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 70,
+      "calls": 29,
+      "percent_of_calls_right": 3,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 3,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 387
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 1,
+      "calls": 1,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 228
+     }
+    }
+   }
+  },
+  {
+   "flow": "Dates 10 to 40 days out with pickup over 10 in the past week and occupancy over 60%: raise by \u20ac15.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Replayed at the 06:00 run time, the Flow listed 172 calls over 365 mornings and got 44% right. Its 76 right calls gained \u20ac150 or more each, but its 11 wrong calls lost \u20ac50 or more each, leaving an expected \u20ac36,188 if every call had been acted on. The naive backtest overstated accuracy at 69% right, which is higher than the honest figure, but it understated expected revenue at \u20ac28,930, which is lower than the honest \u20ac36,188. The tightened version with the open_rooms >= 1 guard trimmed listed dates from 291 to 282 but changed no calls, hit rate or expected revenue, and on unseen dates from 2026-09-01 to 2026-12-31 it managed only 35% right with \u20ac7,682 expected, so I would not act on the Flow as written.",
+   "drafts": [
+    {
+     "text": "Replayed at the 06:00 run time, the Flow listed 172 calls over 365 mornings and got 44% right. Its 76 right calls gained \u20ac150 or more each, but its 11 wrong calls lost \u20ac50 or more each, leaving an expected \u20ac36,188 if every call had been acted on. The naive backtest overstated accuracy at 69% right, which is higher than the honest figure, but it understated expected revenue at \u20ac28,930, which is lower than the honest \u20ac36,188. The tightened version with the open_rooms >= 1 guard trimmed listed dates from 291 to 282 but changed no calls, hit rate or expected revenue, and on unseen dates from 2026-09-01 to 2026-12-31 it managed only 35% right with \u20ac7,682 expected, so I would not act on the Flow as written.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Dates 10 to 40 days out with pickup over 10 in the past week and occupancy over 60%: raise by \u20ac15.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 1072,
+     "calls": 172,
+     "percent_of_calls_right": 44,
+     "right_calls_gaining_150_eur_or_more": 76,
+     "wrong_calls_losing_50_eur_or_more": 11,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 36188
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 428,
+     "calls": 100,
+     "percent_of_calls_right": 69,
+     "right_calls_gaining_150_eur_or_more": 69,
+     "wrong_calls_losing_50_eur_or_more": 2,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 28930
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     2364,
+     8112
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 291,
+      "calls": 49,
+      "percent_of_calls_right": 35,
+      "right_calls_gaining_150_eur_or_more": 17,
+      "wrong_calls_losing_50_eur_or_more": 5,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 7682
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 282,
+      "calls": 49,
+      "percent_of_calls_right": 35,
+      "right_calls_gaining_150_eur_or_more": 17,
+      "wrong_calls_losing_50_eur_or_more": 5,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 7682
+     }
+    }
+   }
+  },
+  {
+   "flow": "Lower the rate by 10% for Sunday nights in the next 3 weeks with under 40% on the books.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year the Flow made 50 calls across 365 mornings at 06:00, got none of them right, and had 3 wrong calls losing \u20ac50 or more, for an expected revenue change of \u2212\u20ac993 if every call had been acted on. The naive backtest reported a slightly better \u2212\u20ac952 from 53 calls, with the same 0% right, and the history-only estimate ranged from \u2212\u20ac11,338 to \u20ac0. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version's guards (open_rooms >= 1 and lead_days >= 2) only trimmed the listed dates from 216 to 214, leaving 17 calls, 0% right, and the same \u2212\u20ac258 outcome as the version as written. The guards changed almost nothing, so the Flow should not be used in either form.",
+   "drafts": [
+    {
+     "text": "Over the past year the Flow made 50 calls across 365 mornings at 06:00, got none of them right, and had 3 wrong calls losing \u20ac50 or more, for an expected revenue change of \u2212\u20ac993 if every call had been acted on. The naive backtest reported a slightly better \u2212\u20ac952 from 53 calls, with the same 0% right, and the history-only estimate ranged from \u2212\u20ac11,338 to \u20ac0. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version's guards (open_rooms >= 1 and lead_days >= 2) only trimmed the listed dates from 216 to 214, leaving 17 calls, 0% right, and the same \u2212\u20ac258 outcome as the version as written. The guards changed almost nothing, so the Flow should not be used in either form.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Lower the rate by 10% for Sunday nights in the next 3 weeks with under 40% on the books.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 516,
+     "calls": 50,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 3,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -993
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 702,
+     "calls": 53,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 4,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -952
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -11338,
+     0
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "open_rooms >= 1",
+      "lead_days >= 2"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 216,
+      "calls": 17,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 1,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -258
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 214,
+      "calls": 17,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 1,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -258
+     }
+    }
+   }
+  },
+  {
+   "flow": "Raise \u20ac5 on any date in the next 90 days where we're between \u20ac1 and \u20ac10 below the comp median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Run at 06:00 over the past year, the Flow made 755 calls across 365 mornings. Only 14% were right, but 103 of those gained \u20ac150 or more, and just one wrong call lost \u20ac50 or more, for an expected \u20ac40,235 if every call had been acted on. Thirty calls fell on dates already sold out, where no price change could help, and the naive backtest came in lower on both hit rate (13%) and expected revenue (\u20ac29,041), so it understated the Flow's performance. The history alone supports only a range of \u20ac18,336 to \u20ac105,058, so the verdict is positive but uncertain. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version cut calls from 264 to 238 and sold-out calls from 9 to 1 while keeping the same 3 big wins and no losses, though its expected gain fell from \u20ac2,661 to \u20ac2,389.",
+   "drafts": [
+    {
+     "text": "Run at 06:00 over the past year, the Flow made 755 calls across 365 mornings. Only 14% were right, but 103 of those gained \u20ac150 or more, and just one wrong call lost \u20ac50 or more, for an expected \u20ac40,235 if every call had been acted on. Thirty calls fell on dates already sold out, where no price change could help, and the naive backtest came in lower on both hit rate (13%) and expected revenue (\u20ac29,041), so it understated the Flow's performance. The history alone supports only a range of \u20ac18,336 to \u20ac105,058, so the verdict is positive but uncertain. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version cut calls from 264 to 238 and sold-out calls from 9 to 1 while keeping the same 3 big wins and no losses, though its expected gain fell from \u20ac2,661 to \u20ac2,389.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Raise \u20ac5 on any date in the next 90 days where we're between \u20ac1 and \u20ac10 below the comp median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 15375,
+     "calls": 755,
+     "percent_of_calls_right": 14,
+     "right_calls_gaining_150_eur_or_more": 103,
+     "wrong_calls_losing_50_eur_or_more": 1,
+     "calls_on_dates_already_sold_out": 30,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 40235
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 10966,
+     "calls": 625,
+     "percent_of_calls_right": 13,
+     "right_calls_gaining_150_eur_or_more": 82,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 29041
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     18336,
+     105058
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "pickup_7d >= 0"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 5639,
+      "calls": 264,
+      "percent_of_calls_right": 1,
+      "right_calls_gaining_150_eur_or_more": 3,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 9,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 2661
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 5347,
+      "calls": 238,
+      "percent_of_calls_right": 1,
+      "right_calls_gaining_150_eur_or_more": 3,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 2389
+     }
+    }
+   }
+  },
+  {
+   "flow": "Any night 0 to 7 days out with over 30 rooms open: lower by \u20ac25.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the 365 mornings the Flow ran at 06:00, it listed 240 calls and got none of them right, and 154 of those calls would have lost \u20ac50 or more. Acting on every call would have cost \u2212\u20ac14,837 in expected revenue, while a naive backtest would have shown a worse \u2212\u20ac29,369 with the same 0% hit rate. The tightened version, judged on unseen dates from 2026-09-01 to 2026-12-31, cut the calls from 87 to 8 and the expected change from \u2212\u20ac5,311 to \u2212\u20ac282, but it still got none right and lost \u20ac50 or more on 2 of them. The Flow should not be used in either form.",
+   "drafts": [
+    {
+     "text": "Over the 365 mornings the Flow ran at 06:00, it listed 240 calls and got none of them right, and 154 of those calls would have lost \u20ac50 or more. Acting on every call would have cost \u2212\u20ac14,837 in expected revenue, while a naive backtest would have shown a worse \u2212\u20ac29,369 with the same 0% hit rate. The tightened version, judged on unseen dates from 2026-09-01 to 2026-12-31, cut the calls from 87 to 8 and the expected change from \u2212\u20ac5,311 to \u2212\u20ac282, but it still got none right and lost \u20ac50 or more on 2 of them. The Flow should not be used in either form.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Any night 0 to 7 days out with over 30 rooms open: lower by \u20ac25.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 1422,
+     "calls": 240,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 154,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -14837
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 1803,
+     "calls": 304,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 210,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -29369
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -61800,
+     -912
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "otb_pct >= 70",
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 495,
+      "calls": 87,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 59,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -5311
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 8,
+      "calls": 8,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 2,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -282
+     }
+    }
+   }
+  },
+  {
+   "flow": "Raise by 12% when on-the-books is at least 20 points ahead of STLY for dates 14 to 60 days out.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the 365 mornings of the honest replay, the Flow made 38 calls across 791 listed dates and was right 66% of the time. Its 25 right calls gained \u20ac150 or more each, its 9 wrong calls lost \u20ac50 or more each, and acting on every call would have changed revenue by \u20ac25,920. The naive backtest overstated the hit rate at 79%, although its expected revenue of \u20ac23,818 was lower than the honest figure. On unseen dates from 2026-09-01 to 2026-12-31, the Flow made 14 calls, only 50% of them right, for an expected \u20ac6,185. The tightened version added no guards and gave identical results, so it changed nothing.",
+   "drafts": [
+    {
+     "text": "Over the 365 mornings of the honest replay, the Flow made 38 calls across 791 listed dates and was right 66% of the time. Its 25 right calls gained \u20ac150 or more each, its 9 wrong calls lost \u20ac50 or more each, and acting on every call would have changed revenue by \u20ac25,920. The naive backtest overstated the hit rate at 79%, although its expected revenue of \u20ac23,818 was lower than the honest figure. On unseen dates from 2026-09-01 to 2026-12-31, the Flow made 14 calls, only 50% of them right, for an expected \u20ac6,185. The tightened version added no guards and gave identical results, so it changed nothing.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Raise by 12% when on-the-books is at least 20 points ahead of STLY for dates 14 to 60 days out.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 791,
+     "calls": 38,
+     "percent_of_calls_right": 66,
+     "right_calls_gaining_150_eur_or_more": 25,
+     "wrong_calls_losing_50_eur_or_more": 9,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 25920
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 551,
+     "calls": 28,
+     "percent_of_calls_right": 79,
+     "right_calls_gaining_150_eur_or_more": 22,
+     "wrong_calls_losing_50_eur_or_more": 4,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 23818
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     2916,
+     5654
+    ],
+    "tightened_version": {
+     "guards_added": [],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 333,
+      "calls": 14,
+      "percent_of_calls_right": 50,
+      "right_calls_gaining_150_eur_or_more": 7,
+      "wrong_calls_losing_50_eur_or_more": 4,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 6185
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 333,
+      "calls": 14,
+      "percent_of_calls_right": 50,
+      "right_calls_gaining_150_eur_or_more": 7,
+      "wrong_calls_losing_50_eur_or_more": 4,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 6185
+     }
+    }
+   }
+  },
+  {
+   "flow": "Move to the comp median plus \u20ac10 for Saturdays in the next 30 days where we're more than 90% full and below the median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the 365 mornings, the Flow listed 53 dates and made 25 calls, but none of them were right, and 11 of those calls fell on dates that were already sold out. The honest replay still shows an expected \u20ac620 if every call had been acted on, yet no call gained \u20ac150 or more, so that figure doesn't reflect correct calls. The naive backtest overstated the Flow, claiming 7% right and \u20ac1,024 across 15 calls, and both its hit rate and expected revenue were higher than the honest replay's. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with lead_days >= 7 cut the calls from 8 to 1 and expected revenue from \u20ac71 to \u20ac51, but it was still 0% right, so the rule is not worth running in either form.",
+   "drafts": [
+    {
+     "text": "Over the 365 mornings, the Flow listed 53 dates and made 25 calls, but none of them were right, and 11 of those calls fell on dates that were already sold out. The honest replay still shows an expected \u20ac620 if every call had been acted on, yet no call gained \u20ac150 or more, so that figure doesn't reflect correct calls. The naive backtest overstated the Flow, claiming 7% right and \u20ac1,024 across 15 calls, and both its hit rate and expected revenue were higher than the honest replay's. On unseen dates from 2026-09-01 to 2026-12-31, the tightened version with lead_days >= 7 cut the calls from 8 to 1 and expected revenue from \u20ac71 to \u20ac51, but it was still 0% right, so the rule is not worth running in either form.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Move to the comp median plus \u20ac10 for Saturdays in the next 30 days where we're more than 90% full and below the median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 53,
+     "calls": 25,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 11,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 620
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 36,
+     "calls": 15,
+     "percent_of_calls_right": 7,
+     "right_calls_gaining_150_eur_or_more": 1,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 1024
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     60,
+     208
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 19,
+      "calls": 8,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 4,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 71
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 2,
+      "calls": 1,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 51
+     }
+    }
+   }
+  },
+  {
+   "flow": "For dates in the next 45 days where the comp median is above \u20ac220 and we're under \u20ac210, raise to \u20ac230.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year the Flow would have listed 74 dates and made 25 calls, but only 20% of them were right, though the 5 right calls each gained \u20ac150 or more and no wrong call lost \u20ac50 or more, for an expected revenue change of \u20ac4,373 if every call had been acted on. Two of those calls fell on dates that were already sold out, which the rule should have excluded. The naive backtest claimed 52% right and \u20ac12,896, both higher than the honest replay, so it overstates what the rule would have delivered, and the estimate from history alone runs from \u20ac1,406 to \u20ac7,288. The tightened version with the lead_days >= 7 guard would have made no calls at all on the unseen dates from 2026-09-01 to 2026-12-31, whereas the rule as written made 2 calls there, neither right, one on a sold-out date, for an expected \u20ac3.",
+   "drafts": [
+    {
+     "text": "Over the past year the Flow would have listed 74 dates and made 25 calls, but only 20% of them were right, though the 5 right calls each gained \u20ac150 or more and no wrong call lost \u20ac50 or more, for an expected revenue change of \u20ac4,373 if every call had been acted on. Two of those calls fell on dates that were already sold out, which the rule should have excluded. The naive backtest claimed 52% right and \u20ac12,896, both higher than the honest replay, so it overstates what the rule would have delivered, and the estimate from history alone runs from \u20ac1,406 to \u20ac7,288. The tightened version with the lead_days >= 7 guard would have made no calls at all on the unseen dates from 2026-09-01 to 2026-12-31, whereas the rule as written made 2 calls there, neither right, one on a sold-out date, for an expected \u20ac3.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "For dates in the next 45 days where the comp median is above \u20ac220 and we're under \u20ac210, raise to \u20ac230.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 74,
+     "calls": 25,
+     "percent_of_calls_right": 20,
+     "right_calls_gaining_150_eur_or_more": 5,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 2,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 4373
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 161,
+     "calls": 31,
+     "percent_of_calls_right": 52,
+     "right_calls_gaining_150_eur_or_more": 16,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 12896
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     1406,
+     7288
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 4,
+      "calls": 2,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 1,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 3
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 0,
+      "calls": 0
+     }
+    }
+   }
+  },
+  {
+   "flow": "Lower to the cheapest competitor's rate on any date in the next 5 days where we have more than 40 rooms left.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year the Flow would have been a poor fit: across 365 mornings it made 140 calls, none of them right, with no gains of \u20ac150 or more, no losses of \u20ac50 or more, and an expected revenue change of \u2212\u20ac385 if every call had been acted on. That honest figure falls within the estimate from history alone, which ranged from \u2212\u20ac4,078 to \u20ac0. The naive backtest reported 198 calls, also 0% right, with an expected \u2212\u20ac400, which is lower than the honest replay and so does not overstate the Flow's results. The tightened version, which adds the lead_days \u2265 7 guard, made no calls at all on the unseen dates 2026-09-01 to 2026-12-31, where the Flow as written made 42 calls, none right, for an expected \u2212\u20ac86.",
+   "drafts": [
+    {
+     "text": "Over the past year the Flow would have been a poor fit: across 365 mornings it made 140 calls, none of them right, with no gains of \u20ac150 or more, no losses of \u20ac50 or more, and an expected revenue change of \u2212\u20ac385 if every call had been acted on. That honest figure falls within the estimate from history alone, which ranged from \u2212\u20ac4,078 to \u20ac0. The naive backtest reported 198 calls, also 0% right, with an expected \u2212\u20ac400, which is lower than the honest replay and so does not overstate the Flow's results. The tightened version, which adds the lead_days \u2265 7 guard, made no calls at all on the unseen dates 2026-09-01 to 2026-12-31, where the Flow as written made 42 calls, none right, for an expected \u2212\u20ac86.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Lower to the cheapest competitor's rate on any date in the next 5 days where we have more than 40 rooms left.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 589,
+     "calls": 140,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -385
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 840,
+     "calls": 198,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -400
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -4078,
+     0
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 179,
+      "calls": 42,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -86
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 0,
+      "calls": 0
+     }
+    }
+   }
+  },
+  {
+   "flow": "Raise by \u20ac30 for any date in the next 60 days with pickup above 25 rooms in the last 7 days.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Over the past year, the Flow would have listed 94 calls at 06:00 and got 44% of them right, with 41 gaining \u20ac150 or more and 14 losing \u20ac50 or more, for an expected change of \u20ac19,348 if every call had been acted on. Two of those calls fell on dates that were already sold out. A naive backtest would have shown only 27% right and \u20ac10,824, so it would have understated the honest replay on both measures. The tightened version, judged on unseen dates from 2026-09-01 to 2026-12-31, made 7 calls with 71% right, 5 gaining \u20ac150 or more, and no losses of \u20ac50 or more, but its expected change of \u20ac2,629 is below the \u20ac3,815 from the version as written, which made 26 calls at 31% right and 6 losing \u20ac50 or more.",
+   "drafts": [
+    {
+     "text": "Over the past year, the Flow would have listed 94 calls at 06:00 and got 44% of them right, with 41 gaining \u20ac150 or more and 14 losing \u20ac50 or more, for an expected change of \u20ac19,348 if every call had been acted on. Two of those calls fell on dates that were already sold out. A naive backtest would have shown only 27% right and \u20ac10,824, so it would have understated the honest replay on both measures. The tightened version, judged on unseen dates from 2026-09-01 to 2026-12-31, made 7 calls with 71% right, 5 gaining \u20ac150 or more, and no losses of \u20ac50 or more, but its expected change of \u20ac2,629 is below the \u20ac3,815 from the version as written, which made 26 calls at 31% right and 6 losing \u20ac50 or more.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Raise by \u20ac30 for any date in the next 60 days with pickup above 25 rooms in the last 7 days.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 264,
+     "calls": 94,
+     "percent_of_calls_right": 44,
+     "right_calls_gaining_150_eur_or_more": 41,
+     "wrong_calls_losing_50_eur_or_more": 14,
+     "calls_on_dates_already_sold_out": 2,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 19348
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 287,
+     "calls": 110,
+     "percent_of_calls_right": 27,
+     "right_calls_gaining_150_eur_or_more": 30,
+     "wrong_calls_losing_50_eur_or_more": 5,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 10824
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     710,
+     2420
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "otb_pct >= 70"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 81,
+      "calls": 26,
+      "percent_of_calls_right": 31,
+      "right_calls_gaining_150_eur_or_more": 8,
+      "wrong_calls_losing_50_eur_or_more": 6,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 3815
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 18,
+      "calls": 7,
+      "percent_of_calls_right": 71,
+      "right_calls_gaining_150_eur_or_more": 5,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 2629
+     }
+    }
+   }
+  },
+  {
+   "flow": "Thursday nights in the next 90 days: if we're more than 5 rooms ahead of last year and below the comp median by over \u20ac10, raise by \u20ac10.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "At the 06:00 run, the Flow made 23 calls over the year, and only 9% were right. Its 2 right calls each gained \u20ac150 or more, none of its wrong calls lost \u20ac50 or more, and one call fell on a date that was already sold out. The honest replay puts the expected revenue change at \u20ac833, within the \u20ac167 to \u20ac2,087 range estimated from history alone, while the naive backtest's higher figures (28 calls, 14% right, \u20ac2,376) would have overstated its value. The tightened version, with the otb_pct and lead_days guards judged on 2026-09-01 to 2026-12-31, cut the calls to 2, with 50% right and \u20ac218 expected, but the as-written version gave 10 calls, 10% right and \u20ac199, so that sample is too small to be conclusive.",
+   "drafts": [
+    {
+     "text": "At the 06:00 run, the Flow made 23 calls over the year, and only 9% were right. Its 2 right calls each gained \u20ac150 or more, none of its wrong calls lost \u20ac50 or more, and one call fell on a date that was already sold out. The honest replay puts the expected revenue change at \u20ac833, within the \u20ac167 to \u20ac2,087 range estimated from history alone, while the naive backtest's higher figures (28 calls, 14% right, \u20ac2,376) would have overstated its value. The tightened version, with the otb_pct and lead_days guards judged on 2026-09-01 to 2026-12-31, cut the calls to 2, with 50% right and \u20ac218 expected, but the as-written version gave 10 calls, 10% right and \u20ac199, so that sample is too small to be conclusive.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Thursday nights in the next 90 days: if we're more than 5 rooms ahead of last year and below the comp median by over \u20ac10, raise by \u20ac10.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 43,
+     "calls": 23,
+     "percent_of_calls_right": 9,
+     "right_calls_gaining_150_eur_or_more": 2,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 1,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 833
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 153,
+     "calls": 28,
+     "percent_of_calls_right": 14,
+     "right_calls_gaining_150_eur_or_more": 4,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 2376
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     167,
+     2087
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "otb_pct >= 70",
+      "lead_days >= 2"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 18,
+      "calls": 10,
+      "percent_of_calls_right": 10,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 199
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 4,
+      "calls": 2,
+      "percent_of_calls_right": 50,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 218
+     }
+    }
+   }
+  },
+  {
+   "flow": "For dates 3 to 21 days out, if the average competitor rate is more than \u20ac30 above ours and occupancy is over 50%, raise by \u20ac15.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "At 06:00 the Flow would have made 110 distinct calls across 365 mornings, and 28% of them were right. Its 31 right calls gained \u20ac150 or more, but 5 wrong calls lost \u20ac50 or more, and 3 calls fell on dates already sold out. Had every call been acted on, the expected revenue change would have been \u20ac13,726, which is above the \u20ac780 to \u20ac10,042 range estimated from history alone. The tightened version, with lead days of at least 7 and at least 10 open rooms, cut calls from 5 to 2 on unseen dates from 2026-09-01 to 2026-12-31, but neither version got a call right, and the expected change was \u20ac146 as written and \u20ac94 tightened.",
+   "drafts": [
+    {
+     "text": "At 06:00 the Flow would have made 110 distinct calls across 365 mornings, and 28% of them were right. Its 31 right calls gained \u20ac150 or more, but 5 wrong calls lost \u20ac50 or more, and 3 calls fell on dates already sold out. Had every call been acted on, the expected revenue change would have been \u20ac13,726, which is above the \u20ac780 to \u20ac10,042 range estimated from history alone. The tightened version, with lead days of at least 7 and at least 10 open rooms, cut calls from 5 to 2 on unseen dates from 2026-09-01 to 2026-12-31, but neither version got a call right, and the expected change was \u20ac146 as written and \u20ac94 tightened.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "For dates 3 to 21 days out, if the average competitor rate is more than \u20ac30 above ours and occupancy is over 50%, raise by \u20ac15.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 1175,
+     "calls": 110,
+     "percent_of_calls_right": 28,
+     "right_calls_gaining_150_eur_or_more": 31,
+     "wrong_calls_losing_50_eur_or_more": 5,
+     "calls_on_dates_already_sold_out": 3,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 13726
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 910,
+     "calls": 103,
+     "percent_of_calls_right": 26,
+     "right_calls_gaining_150_eur_or_more": 27,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 12452
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     780,
+     10042
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "open_rooms >= 10"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 6,
+      "calls": 5,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 146
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 2,
+      "calls": 2,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 94
+     }
+    }
+   }
+  },
+  {
+   "flow": "If we're more than 10% above the comp median for a date in the next 14 days with under 80% occupancy, lower to the comp median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow would have been wrong on every call it made over the past year. Of its 52 calls, none were right, and 35 would have lost \u20ac50 or more. Acting on every call would have produced an expected \u2212\u20ac19,558, and the historical estimate range of \u2212\u20ac18,630 to \u2212\u20ac7,234 points the same way. The naive backtest showed the same 0% hit rate but a milder \u2212\u20ac3,156, so it flattered the Flow. The tightened version, judged on 2026-09-01 to 2026-12-31, changed little: 22 calls against 23 as written, both 0% right, with expected results of \u2212\u20ac7,164 and \u2212\u20ac7,166. The rule should not be deployed in either form.",
+   "drafts": [
+    {
+     "text": "The Flow would have been wrong on every call it made over the past year. Of its 52 calls, none were right, and 35 would have lost \u20ac50 or more. Acting on every call would have produced an expected \u2212\u20ac19,558, and the historical estimate range of \u2212\u20ac18,630 to \u2212\u20ac7,234 points the same way. The naive backtest showed the same 0% hit rate but a milder \u2212\u20ac3,156, so it flattered the Flow. The tightened version, judged on 2026-09-01 to 2026-12-31, changed little: 22 calls against 23 as written, both 0% right, with expected results of \u2212\u20ac7,164 and \u2212\u20ac7,166. The rule should not be deployed in either form.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "If we're more than 10% above the comp median for a date in the next 14 days with under 80% occupancy, lower to the comp median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 103,
+     "calls": 52,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 35,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -19558
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 37,
+     "calls": 16,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 8,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": -3156
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "same",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     -18630,
+     -7234
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "open_rooms >= 1"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 50,
+      "calls": 23,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 13,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -7166
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 46,
+      "calls": 22,
+      "percent_of_calls_right": 0,
+      "right_calls_gaining_150_eur_or_more": 0,
+      "wrong_calls_losing_50_eur_or_more": 13,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": -7164
+     }
+    }
+   }
+  },
+  {
+   "flow": "For any date in the next 30 days where the hotel is over 90% booked, raise to \u20ac20 above the comp median if we're below that.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "Run at 06:00 over 365 mornings, the Flow made 128 calls from 554 listed dates, and only 17% of them were right. Its upside was real, with 22 right calls gaining \u20ac150 or more and no wrong call losing \u20ac50 or more, but 22 of its calls fell on dates already sold out, and the honest replay puts the expected gain at \u20ac9,182 if every call were acted on. The naive backtest overstated accuracy at 20% right, against 17% in the honest replay, but understated the expected revenue at \u20ac6,348 against \u20ac9,182. The tightened version with lead_days >= 7 cut the unseen-period calls from 39 to 5 and the expected change from \u20ac1,592 to \u20ac499, so it is quieter but still earns little, and I would not act on the Flow as written.",
+   "drafts": [
+    {
+     "text": "Run at 06:00 over 365 mornings, the Flow made 128 calls from 554 listed dates, and only 17% of them were right. Its upside was real, with 22 right calls gaining \u20ac150 or more and no wrong call losing \u20ac50 or more, but 22 of its calls fell on dates already sold out, and the honest replay puts the expected gain at \u20ac9,182 if every call were acted on. The naive backtest overstated accuracy at 20% right, against 17% in the honest replay, but understated the expected revenue at \u20ac6,348 against \u20ac9,182. The tightened version with lead_days >= 7 cut the unseen-period calls from 39 to 5 and the expected change from \u20ac1,592 to \u20ac499, so it is quieter but still earns little, and I would not act on the Flow as written.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "For any date in the next 30 days where the hotel is over 90% booked, raise to \u20ac20 above the comp median if we're below that.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 554,
+     "calls": 128,
+     "percent_of_calls_right": 17,
+     "right_calls_gaining_150_eur_or_more": 22,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 22,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 9182
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 219,
+     "calls": 77,
+     "percent_of_calls_right": 20,
+     "right_calls_gaining_150_eur_or_more": 15,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 6348
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "higher",
+     "expected_revenue_is": "lower"
+    },
+    "estimate_from_history_alone_eur_range": [
+     808,
+     1714
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 156,
+      "calls": 39,
+      "percent_of_calls_right": 10,
+      "right_calls_gaining_150_eur_or_more": 4,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 7,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 1592
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 18,
+      "calls": 5,
+      "percent_of_calls_right": 20,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 2,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 499
+     }
+    }
+   }
+  },
+  {
+   "flow": "Raise by \u20ac8 when there are between 5 and 15 rooms left, 0 to 21 days out, and we're below the comp median.",
+   "first_clean": true,
+   "fallback": false,
+   "attempts": 1,
+   "ungrounded_first": [],
+   "text": "The Flow would have performed poorly at 06:00 over the past year: of 76 calls across 142 listed dates, only 3% were right, though 2 calls gained \u20ac150 or more and none lost \u20ac50 or more or landed on sold-out dates, for an expected \u20ac1,696 if every call had been acted on. That figure is above the \u20ac392 to \u20ac1,600 range estimated from history alone, so it looks more like luck in a few calls than a reliable edge. The naive backtest claimed a higher expected \u20ac3,569, but with 0% right, so it overstated the money while hiding how often the Flow was wrong. On unseen dates from 2026-09-01 to 2026-12-31, the Flow as written made 20 calls with 5% right for \u20ac331, while the tightened version with the lead_days >= 7 and pickup_7d >= 0 guards made just 1 call, which was right and gained \u20ac184 expected, too few to trust.",
+   "drafts": [
+    {
+     "text": "The Flow would have performed poorly at 06:00 over the past year: of 76 calls across 142 listed dates, only 3% were right, though 2 calls gained \u20ac150 or more and none lost \u20ac50 or more or landed on sold-out dates, for an expected \u20ac1,696 if every call had been acted on. That figure is above the \u20ac392 to \u20ac1,600 range estimated from history alone, so it looks more like luck in a few calls than a reliable edge. The naive backtest claimed a higher expected \u20ac3,569, but with 0% right, so it overstated the money while hiding how often the Flow was wrong. On unseen dates from 2026-09-01 to 2026-12-31, the Flow as written made 20 calls with 5% right for \u20ac331, while the tightened version with the lead_days >= 7 and pickup_7d >= 0 guards made just 1 call, which was right and gained \u20ac184 expected, too few to trust.",
+     "ungrounded": []
+    }
+   ],
+   "facts": {
+    "flow": "Raise by \u20ac8 when there are between 5 and 15 rooms left, 0 to 21 days out, and we're below the comp median.",
+    "hotel": "Simulated 110-room city hotel",
+    "runs_at": "06:00",
+    "honest_replay_at_0600": {
+     "mornings": 365,
+     "dates_listed_in_total": 142,
+     "calls": 76,
+     "percent_of_calls_right": 3,
+     "right_calls_gaining_150_eur_or_more": 2,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 1696
+    },
+    "what_a_naive_backtest_would_have_claimed": {
+     "mornings": 365,
+     "dates_listed_in_total": 258,
+     "calls": 78,
+     "percent_of_calls_right": 0,
+     "right_calls_gaining_150_eur_or_more": 0,
+     "wrong_calls_losing_50_eur_or_more": 0,
+     "calls_on_dates_already_sold_out": 0,
+     "expected_revenue_change_eur_if_every_call_was_acted_on": 3569
+    },
+    "naive_backtest_compared_with_honest": {
+     "percent_right_is": "lower",
+     "expected_revenue_is": "higher"
+    },
+    "estimate_from_history_alone_eur_range": [
+     392,
+     1600
+    ],
+    "tightened_version": {
+     "guards_added": [
+      "lead_days >= 7",
+      "pickup_7d >= 0"
+     ],
+     "judged_on_unseen_dates": "2026-09-01 to 2026-12-31",
+     "as_written": {
+      "mornings": 122,
+      "dates_listed_in_total": 42,
+      "calls": 20,
+      "percent_of_calls_right": 5,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 331
+     },
+     "tightened": {
+      "mornings": 122,
+      "dates_listed_in_total": 4,
+      "calls": 1,
+      "percent_of_calls_right": 100,
+      "right_calls_gaining_150_eur_or_more": 1,
+      "wrong_calls_losing_50_eur_or_more": 0,
+      "calls_on_dates_already_sold_out": 0,
+      "expected_revenue_change_eur_if_every_call_was_acted_on": 184
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "sentence": "If OTA share for a date in the next 30 days is over 60% and we're above the comp median, flag it as a risk.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "High OTA share while priced above comp median",
+  "conditions": [
+   {
+    "metric": "ota_share_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 60,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "metric": "comp_median",
+     "const": 0,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none"
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "above the comp median",
+   "chosen": "own_rate > comp_median (strictly above, any amount)",
+   "alternative": "above by some minimum EUR margin or percentage"
+  }
+ ],
+ "usage": {
+  "input": 121,
+  "output": 400,
+  "cache_read": 3849
+ }
+}

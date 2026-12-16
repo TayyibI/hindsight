@@ -1,0 +1,33 @@
+{
+ "sentence": "Flag dates 7 to 45 days out that are already over 85% on the books.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "High occupancy 7-45 days out",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 85,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none"
+  },
+  "min_lead": 7,
+  "max_lead": 45,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 109,
+  "output": 280,
+  "cache_read": 0
+ }
+}

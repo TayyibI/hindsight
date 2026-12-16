@@ -1,0 +1,24 @@
+{
+ "sentence": "Push the rate on compression nights.",
+ "model": "claude-sonnet-5-5",
+ "status": "unsupported",
+ "rule": null,
+ "reason": "\"Compression nights\" is not defined by any available metric or house convention, and the sentence gives no measurable criterion. \"Push the rate\" also has no amount (EUR or %). To compile this, please specify (1) how a compression night is identified using available metrics, e.g. otb_pct >= 85, or open_rooms <= 10, or pace_vs_stly_pts >= 5 combined with high occupancy, (2) how much to raise the rate (e.g. raise_rate by EUR X or X%, or match comp_median), and optionally (3) a lead window and weekdays. Citywide events or demand-generator calendars are not available as metrics.",
+ "ambiguities": [
+  {
+   "term": "compression nights",
+   "chosen": "Not interpreted; no measurable definition available",
+   "alternative": "Nights with high occupancy (otb_pct above some threshold), few open_rooms, or strong pace vs STLY"
+  },
+  {
+   "term": "push the rate",
+   "chosen": "Interpreted as raise_rate, but amount unspecified",
+   "alternative": "Raise by fixed EUR amount, by a percentage, or move to the comp median/max"
+  }
+ ],
+ "usage": {
+  "input": 95,
+  "output": 553,
+  "cache_read": 3849
+ }
+}

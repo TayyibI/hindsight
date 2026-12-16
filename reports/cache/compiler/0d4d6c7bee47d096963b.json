@@ -1,0 +1,45 @@
+{
+ "sentence": "Lower by \u20ac10 on dates with more than 5 cancellations in the last 7 days.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate by EUR 10 on dates with more than 5 cancellations in last 7 days",
+  "conditions": [
+   {
+    "metric": "cxl_7d",
+    "op": ">",
+    "right": {
+     "const": 5,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "abs",
+   "amount": 10,
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "dates",
+   "chosen": "all stay dates in the forward window 0..90 days",
+   "alternative": "a narrower lead window"
+  },
+  {
+   "term": "more than 5 cancellations in the last 7 days",
+   "chosen": "cxl_7d > 5 (strict)",
+   "alternative": "cxl_7d >= 5"
+  }
+ ],
+ "usage": {
+  "input": 112,
+  "output": 359,
+  "cache_read": 3850
+ }
+}

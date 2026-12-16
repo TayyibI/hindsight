@@ -1,0 +1,41 @@
+{
+ "sentence": "Lower the rate by 10% for Sunday nights in the next 3 weeks with under 40% on the books.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate 10% on soft Sunday nights",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 40,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 10,
+   "amount_type": "pct"
+  },
+  "min_lead": 0,
+  "max_lead": 21,
+  "stay_dows": [
+   6
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "Sunday nights",
+   "chosen": "Stay date is a Sunday (stay_dow = 6)",
+   "alternative": "Nights departing on Sunday (i.e., Saturday stay date)"
+  }
+ ],
+ "usage": {
+  "input": 119,
+  "output": 356,
+  "cache_read": 3849
+ }
+}

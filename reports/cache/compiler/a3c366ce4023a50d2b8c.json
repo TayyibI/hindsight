@@ -1,0 +1,64 @@
+{
+ "sentence": "Raise rates by \u20ac12 where we're at least 85% booked, 3 to 30 days out, and the comp median is above our rate.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "at least 85% booked",
+   "chosen": "otb_pct >= 85 (non-strict)",
+   "alternative": "otb_pct > 85"
+  },
+  {
+   "term": "3 to 30 days out",
+   "chosen": "min_lead 3, max_lead 30, inclusive",
+   "alternative": "exclusive of the endpoints"
+  },
+  {
+   "term": "comp median is above our rate",
+   "chosen": "comp_median > own_rate (strict)",
+   "alternative": "comp_median >= own_rate"
+  },
+  {
+   "term": "Raise rates by \u20ac12",
+   "chosen": "raise_rate by abs EUR 12 per qualifying night",
+   "alternative": "a percentage increase"
+  }
+ ],
+ "rule": {
+  "name": "Raise rate EUR 12 when 85%+ booked, 3-30 days out, comp median above BAR",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "const": 85,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "comp_median",
+    "op": ">",
+    "right": {
+     "metric": "own_rate",
+     "const": 0,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 3,
+  "max_lead": 30,
+  "stay_dows": null,
+  "action": {
+   "kind": "raise_rate",
+   "amount": 12,
+   "amount_type": "abs",
+   "target": null
+  }
+ },
+ "usage": {
+  "input": 125,
+  "output": 772,
+  "cache_read": 3850
+ }
+}

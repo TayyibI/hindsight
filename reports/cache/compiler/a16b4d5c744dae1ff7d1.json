@@ -1,0 +1,56 @@
+{
+ "sentence": "Thursday nights in the next 90 days: if we're more than 5 rooms ahead of last year and below the comp median by over \u20ac10, raise by \u20ac10.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Thursday nights: raise when ahead of STLY and well below comp median",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": ">",
+    "right": {
+     "const": 5,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "const": -10,
+     "metric": "comp_median",
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 10,
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": [
+   3
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "more than 5 rooms ahead of last year",
+   "chosen": "pace_vs_stly_rooms > 5 (strict)",
+   "alternative": "pace_vs_stly_rooms >= 5"
+  },
+  {
+   "term": "below the comp median by over \u20ac10",
+   "chosen": "own_rate < comp_median - 10 (strict)",
+   "alternative": "non-strict at exactly \u20ac10 below"
+  }
+ ],
+ "usage": {
+  "input": 132,
+  "output": 629,
+  "cache_read": 3850
+ }
+}

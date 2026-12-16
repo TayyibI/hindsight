@@ -1,0 +1,47 @@
+1
+00:00:00,300 --> 00:00:05,800
+A rule that looked 84% right was really 68% right.
+
+2
+00:00:06,200 --> 00:00:12,800
+A normal backtest reads today's database. But today's database already knows how things ended.
+
+3
+00:00:13,000 --> 00:00:19,800
+Bookings cancelled later have vanished from it, so each past morning is judged with facts nobody had yet.
+
+4
+00:00:20,200 --> 00:00:27,400
+Write an agent rule in plain English. One model call turns it into a typed rule.
+
+5
+00:00:27,600 --> 00:00:32,900
+Replay it at 06:00 on every morning of last year, seeing only what was recorded before 06:00.
+
+6
+00:00:33,100 --> 00:00:38,800
+Open any morning: what the agent could see, what it decided, and on what evidence.
+
+7
+00:00:39,000 --> 00:00:43,900
+A naive backtest sees a different morning, with the later cancellations already removed.
+
+8
+00:00:44,100 --> 00:00:49,800
+Same rule, two answers. Only one of them could have happened.
+
+9
+00:00:50,200 --> 00:00:58,800
+Before trusting a result, test that the replay can't see the future.
+
+10
+00:00:59,000 --> 00:01:07,800
+Rewind the data to any past date: the honest replay doesn't change at all. The naive one does.
+
+11
+00:01:08,200 --> 00:01:15,800
+This is the gate an agent rule should pass before it's approved for reuse.
+
+12
+00:01:16,000 --> 00:01:23,800
+Its honest quality score, what each replay costs, and how long it takes.

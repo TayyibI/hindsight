@@ -1,0 +1,54 @@
+{
+ "sentence": "Within the next 10 days, if we're more than \u20ac15 above the cheapest competitor and less than 70% full, drop \u20ac15.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Drop rate when above cheapest competitor and under 70% full (next 10 days)",
+  "min_lead": 0,
+  "max_lead": 10,
+  "stay_dows": null,
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "metric": "comp_min",
+     "scale": 1.0,
+     "const": 15.0
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "scale": 1.0,
+     "const": 70.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "abs",
+   "amount": 15.0,
+   "target": null
+  }
+ },
+ "ambiguities": [
+  {
+   "term": "more than \u20ac15 above the cheapest competitor",
+   "chosen": "own_rate > comp_min + 15 (strict)",
+   "alternative": "own_rate >= comp_min + 15 (inclusive)"
+  },
+  {
+   "term": "above the cheapest competitor",
+   "chosen": "compared against comp_min (lowest competitor rate)",
+   "alternative": "compared against comp_median, since 'comp set' defaults to the median"
+  }
+ ],
+ "usage": {
+  "input": 123,
+  "output": 744,
+  "cache_read": 3850
+ }
+}

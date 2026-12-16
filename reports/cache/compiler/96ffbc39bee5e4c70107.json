@@ -1,0 +1,33 @@
+{
+ "sentence": "Raise by \u20ac30 for any date in the next 60 days with pickup above 25 rooms in the last 7 days.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise \u20ac30 on strong 7-day pickup",
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 25,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 30,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 120,
+  "output": 260,
+  "cache_read": 3849
+ }
+}

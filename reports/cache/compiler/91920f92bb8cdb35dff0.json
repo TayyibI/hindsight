@@ -1,0 +1,23 @@
+{
+ "sentence": "Flag soft dates over the Christmas period.",
+ "model": "claude-sonnet-5-5",
+ "status": "unsupported",
+ "reason": "The \"Christmas period\" is a specific calendar date range (e.g. 20 Dec - 2 Jan), and rules can only filter by lead-day window (days until arrival) and weekday, not by calendar date or holiday. There is no metric for the stay date's calendar date or for events/seasons. \"Soft\" is also not defined in the Flow. A workable alternative: if you tell me today's lead-time offset to Christmas (e.g. \"dates 30 to 45 days out\"), and define soft (e.g. pace_vs_stly_pts < 0, or otb_pct below a threshold, or pickup_7d below N rooms), I can compile an alert_risk rule over that lead window. Note the window would shift daily and would not stay pinned to Christmas dates.",
+ "ambiguities": [
+  {
+   "term": "Christmas period",
+   "chosen": "Not interpretable: needs calendar-date filtering, which is not supported",
+   "alternative": "A lead-day window (min_lead/max_lead) approximating when Christmas falls, which would drift day to day"
+  },
+  {
+   "term": "soft",
+   "chosen": "Not defined; no threshold supplied",
+   "alternative": "Behind last year's pace (pace_vs_stly_pts < 0), low occupancy (otb_pct below a threshold), or weak pickup (pickup_7d below N rooms)"
+  }
+ ],
+ "usage": {
+  "input": 99,
+  "output": 615,
+  "cache_read": 3849
+ }
+}

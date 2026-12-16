@@ -1,0 +1,30 @@
+{
+ "sentence": "Alert me if any date 15 to 45 days out is 8 points or more behind STLY.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Behind STLY by 8+ pts, 15-45 days out",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": "<=",
+    "right": {
+     "metric": null,
+     "const": -8
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk"
+  },
+  "min_lead": 15,
+  "max_lead": 45,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 113,
+  "output": 286,
+  "cache_read": 3849
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "sentence": "If we're more than \u20ac35 cheaper than the comp median for a date 1 to 14 days out, raise \u20ac15.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "more than \u20ac35 cheaper than the comp median",
+   "chosen": "own_rate < comp_median - 35 (strict, per house convention)",
+   "alternative": "Non-strict (own_rate <= comp_median - 35)"
+  }
+ ],
+ "rule": {
+  "name": "Raise rate when >\u20ac35 below comp median (1-14 days out)",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1.0,
+     "const": -35.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 15.0,
+   "target": null
+  },
+  "min_lead": 1,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "reason": "",
+ "usage": {
+  "input": 119,
+  "output": 637,
+  "cache_read": 3850
+ }
+}

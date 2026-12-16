@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "hotel": "Real city hotel, Lisbon (Antonio et al. 2019)",
+ "rule_text": "For stay dates 7-45 days out: if otb_pct > 85, alert opportunity",
+ "fenced": {
+  "lines": 6452,
+  "episodes": 257,
+  "stay_dates": 252,
+  "mornings_with_output": 329,
+  "mornings": 365,
+  "lines_per_morning": 17.68,
+  "precision": 0.681,
+  "hits": 175,
+  "precision_ci95": [
+   0.624,
+   0.74
+  ]
+ },
+ "naive": {
+  "lines": 2535,
+  "episodes": 189,
+  "stay_dates": 189,
+  "mornings_with_output": 271,
+  "mornings": 365,
+  "lines_per_morning": 6.95,
+  "precision": 0.841,
+  "hits": 159,
+  "precision_ci95": [
+   0.788,
+   0.894
+  ]
+ },
+ "window": [
+  "2016-08-01",
+  "2017-07-31"
+ ],
+ "replay_ms": 4.7,
+ "replay_ms_runs": 20,
+ "model_calls_per_replay": 0,
+ "tighten": {
+  "guards": [
+   "pickup_7d >= 2"
+  ],
+  "train": [
+   "2016-08-01",
+   "2017-03-31"
+  ],
+  "test": [
+   "2017-04-01",
+   "2017-07-31"
+  ],
+  "original": {
+   "lines": 3322,
+   "episodes": 134,
+   "stay_dates": 132,
+   "mornings_with_output": 122,
+   "mornings": 122,
+   "lines_per_morning": 27.23,
+   "precision": 0.716,
+   "hits": 96
+  },
+  "tightened": {
+   "lines": 1679,
+   "episodes": 183,
+   "stay_dates": 130,
+   "mornings_with_output": 122,
+   "mornings": 122,
+   "lines_per_morning": 13.76,
+   "precision": 0.749,
+   "hits": 137
+  },
+  "rule_text": "For stay dates 7-45 days out: if otb_pct > 85 and pickup_7d >= 2, alert opportunity"
+ }
+}

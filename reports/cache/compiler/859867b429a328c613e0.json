@@ -1,0 +1,32 @@
+{
+ "sentence": "Any night 0 to 7 days out with over 30 rooms open: lower by \u20ac25.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate when over 30 rooms open, 0-7 days out",
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 30
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "abs",
+   "amount": 25
+  },
+  "min_lead": 0,
+  "max_lead": 7,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 112,
+  "output": 261,
+  "cache_read": 3849
+ }
+}

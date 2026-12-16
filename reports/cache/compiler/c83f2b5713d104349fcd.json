@@ -1,0 +1,59 @@
+{
+ "sentence": "Drop the rate by \u20ac10 on dates 5 to 20 days out where cancellations in the last week are 4 or more and pickup is negative.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Drop rate EUR 10 on 5-20 day out dates with cancellations and negative pickup",
+  "conditions": [
+   {
+    "metric": "cxl_7d",
+    "op": ">=",
+    "right": {
+     "const": 4
+    }
+   },
+   {
+    "metric": "pickup_7d",
+    "op": "<",
+    "right": {
+     "const": 0
+    }
+   }
+  ],
+  "min_lead": 5,
+  "max_lead": 20,
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "abs",
+   "amount": 10
+  },
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "Drop the rate by \u20ac10",
+   "chosen": "lower_rate with absolute EUR 10 amount",
+   "alternative": "Percentage reduction or moving to a target rate"
+  },
+  {
+   "term": "pickup is negative",
+   "chosen": "pickup_7d < 0 (7-day pickup, the default for 'pickup')",
+   "alternative": "pickup_1d < 0 (overnight change only)"
+  },
+  {
+   "term": "cancellations in the last week are 4 or more",
+   "chosen": "cxl_7d >= 4",
+   "alternative": "none significant"
+  },
+  {
+   "term": "dates 5 to 20 days out",
+   "chosen": "min_lead 5, max_lead 20 inclusive",
+   "alternative": "Exclusive bounds"
+  }
+ ],
+ "usage": {
+  "input": 129,
+  "output": 506,
+  "cache_read": 3850
+ }
+}

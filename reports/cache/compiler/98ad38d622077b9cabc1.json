@@ -1,0 +1,38 @@
+{
+ "sentence": "Lower to the cheapest competitor's rate on any date in the next 5 days where we have more than 40 rooms left.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower to cheapest competitor when >40 rooms left (next 5 days)",
+  "min_lead": 0,
+  "max_lead": 5,
+  "stay_dows": null,
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 40,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_min",
+    "const": 0,
+    "scale": 1
+   }
+  }
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 122,
+  "output": 338,
+  "cache_read": 3849
+ }
+}

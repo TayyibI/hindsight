@@ -1,0 +1,40 @@
+{
+ "sentence": "Dates 10 to 40 days out with pickup over 10 in the past week and occupancy over 60%: raise by \u20ac15.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate on strong pickup and occupancy 10-40 days out",
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 10
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 60
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 15,
+   "amount_type": "abs"
+  },
+  "min_lead": 10,
+  "max_lead": 40,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 124,
+  "output": 302,
+  "cache_read": 3849
+ }
+}

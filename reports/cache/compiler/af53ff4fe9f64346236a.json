@@ -1,0 +1,50 @@
+{
+ "sentence": "List midweek dates in the next 30 days that are more than 15 points ahead of last year.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "List",
+   "chosen": "alert_opportunity, since the condition signals strong demand and no rate move is requested",
+   "alternative": "alert_risk, if the list were meant as a warning"
+  },
+  {
+   "term": "more than 15 points ahead of last year",
+   "chosen": "pace_vs_stly_pts > 15 (occupancy-point gap, strict)",
+   "alternative": "pace_vs_stly_rooms, a room-count gap, but the sentence uses points"
+  }
+ ],
+ "rule": {
+  "name": "Midweek dates >15 pts ahead of STLY, next 30 days",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": ">",
+    "right": {
+     "const": 15,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  }
+ },
+ "usage": {
+  "input": 112,
+  "output": 512,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "sentence": "Flag dates where the final segment mix ends up more than 50% OTA.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "The sentence depends on the *final* OTA share of a date (\"ends up more than 50% OTA\"), which is only known after the stay night. A 06:00 run cannot know it. A knowable alternative is to use the current OTA share of rooms on the books (ota_share_pct > 50), which describes the mix booked so far rather than where it ends up. I have not substituted that automatically.",
+ "ambiguities": [],
+ "usage": {
+  "input": 108,
+  "output": 254,
+  "cache_read": 3849
+ }
+}

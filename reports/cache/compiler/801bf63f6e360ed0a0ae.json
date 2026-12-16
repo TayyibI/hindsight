@@ -1,0 +1,43 @@
+{
+ "sentence": "Dates 10 to 40 days out with pickup over 10 in the past week and occupancy over 60%: raise by \u20ac15.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [],
+ "rule": {
+  "name": "Raise rate on strong pickup, 10-40 days out",
+  "min_lead": 10,
+  "max_lead": 40,
+  "stay_dows": null,
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">",
+    "right": {
+     "const": 10,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "const": 60,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 15,
+   "target": null
+  }
+ },
+ "usage": {
+  "input": 124,
+  "output": 427,
+  "cache_read": 3850
+ }
+}

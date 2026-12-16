@@ -1,0 +1,52 @@
+{
+ "sentence": "Flag weekend dates next month where we're cheap versus the comp set.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Weekend dates priced below comp set",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1.0,
+     "const": 0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none"
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": [
+   4,
+   5
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "next month",
+   "chosen": "the next 30 days (lead 0..30)",
+   "alternative": "the upcoming calendar month (e.g. lead window covering the 1st to the last day of next calendar month)"
+  },
+  {
+   "term": "cheap versus the comp set",
+   "chosen": "own_rate strictly below comp_median (any amount)",
+   "alternative": "own_rate more than some margin (e.g. EUR 10 or 5%) below comp_median, or below comp_min / comp_mean"
+  },
+  {
+   "term": "weekend dates",
+   "chosen": "Friday and Saturday nights (4, 5)",
+   "alternative": "Friday through Sunday nights (4, 5, 6)"
+  }
+ ],
+ "usage": {
+  "input": 107,
+  "output": 577,
+  "cache_read": 3849
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "sentence": "Lower the rate 5% for any date 14 to 28 days out with under 30% on the books.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate 5% for 14-28 days out with under 30% on the books",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "const": 30,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 5,
+   "amount_type": "pct",
+   "target": null
+  },
+  "min_lead": 14,
+  "max_lead": 28,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "under 30% on the books",
+   "chosen": "otb_pct < 30 (strict)",
+   "alternative": "otb_pct <= 30"
+  },
+  {
+   "term": "any date 14 to 28 days out",
+   "chosen": "min_lead 14, max_lead 28, inclusive, all weekdays",
+   "alternative": "exclusive bounds"
+  }
+ ],
+ "usage": {
+  "input": 114,
+  "output": 357,
+  "cache_read": 3850
+ }
+}

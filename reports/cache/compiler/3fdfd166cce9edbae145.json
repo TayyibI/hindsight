@@ -1,0 +1,32 @@
+{
+ "sentence": "Alert me to dates 21 to 60 days out with fewer than 20 rooms on the books.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Low rooms on the books 21-60 days out",
+  "conditions": [
+   {
+    "metric": "otb_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 20
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 21,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 115,
+  "output": 290,
+  "cache_read": 3849
+ }
+}

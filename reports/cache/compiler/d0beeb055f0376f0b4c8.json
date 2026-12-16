@@ -1,0 +1,12 @@
+{
+ "sentence": "Raise by 10% on the nights that eventually beat last year's final occupancy.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "The rule depends on what a night \"eventually\" reaches, which is its final occupancy. That is only known after the night, so a 06:00 run cannot evaluate it. A knowable alternative would compare current pace to last year at the same point, for example pace_vs_stly_pts > 0 or pace_vs_stly_rooms > 0, and raise the rate by 10% when the date is ahead of last year's pace. I have not substituted this, because it is a different condition from beating last year's final occupancy.",
+ "ambiguities": [],
+ "usage": {
+  "input": 110,
+  "output": 303,
+  "cache_read": 3849
+ }
+}

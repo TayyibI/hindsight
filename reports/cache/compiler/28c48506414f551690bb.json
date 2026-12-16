@@ -1,0 +1,46 @@
+{
+ "sentence": "Raise 5% on any Friday in the next 90 days where we're over 75% booked.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise 5% on Fridays over 75% booked",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 75,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 5,
+   "amount_type": "pct"
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": [
+   4
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "Raise 5%",
+   "chosen": "Raise BAR (own_rate) by 5 percent",
+   "alternative": "Raise by 5 percentage points or a 5 EUR amount"
+  },
+  {
+   "term": "over 75% booked",
+   "chosen": "otb_pct > 75 (strict, includes group blocks as part of rooms on the books)",
+   "alternative": "otb_pct >= 75, or excluding group block rooms"
+  }
+ ],
+ "usage": {
+  "input": 112,
+  "output": 443,
+  "cache_read": 3849
+ }
+}

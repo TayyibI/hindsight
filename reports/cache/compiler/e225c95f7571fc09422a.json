@@ -1,0 +1,49 @@
+{
+ "sentence": "Raise to the comp median where the latest rate shop shows us more than \u20ac20 cheaper.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise to comp median when >\u20ac20 cheaper",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -20,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "const": 0,
+    "scale": 1
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "the latest rate shop",
+   "chosen": "Used the latest comp_median as given at 06:00, with no extra freshness condition on comp_shop_age_h",
+   "alternative": "Require a recent rate shop, for example comp_shop_age_h <= 24"
+  },
+  {
+   "term": "us more than \u20ac20 cheaper",
+   "chosen": "Compared against the comp median (comp_median), strictly: own_rate < comp_median - 20",
+   "alternative": "Compare against the cheapest competitor (comp_min) or the mean (comp_mean)"
+  }
+ ],
+ "usage": {
+  "input": 113,
+  "output": 513,
+  "cache_read": 3849
+ }
+}

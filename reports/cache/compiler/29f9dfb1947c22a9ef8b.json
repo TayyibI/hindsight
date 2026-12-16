@@ -1,0 +1,59 @@
+{
+ "sentence": "Flag weekend dates next month where we're cheap versus the comp set.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Flag cheap weekend dates next month vs comp set",
+  "conditions": [
+   {
+    "metric": "is_weekend",
+    "op": "==",
+    "right": {
+     "const": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 60,
+  "action": {
+   "kind": "alert_opportunity"
+  },
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "next month",
+   "chosen": "lead window 0 to 60 days (approximating the next calendar month)",
+   "alternative": "the exact calendar month after today, which no listed metric can express; the window would need to be set from the actual date"
+  },
+  {
+   "term": "cheap versus the comp set",
+   "chosen": "own_rate strictly below comp_median",
+   "alternative": "a margin below the median (e.g. X% below), which the sentence does not specify"
+  },
+  {
+   "term": "weekend dates",
+   "chosen": "is_weekend = 1 (Friday and Saturday nights)",
+   "alternative": "Sunday included as a weekend night"
+  },
+  {
+   "term": "Flag",
+   "chosen": "alert_opportunity (underpricing signal, no rate move)",
+   "alternative": "alert_risk"
+  }
+ ],
+ "reason": "Compiled with an approximate window: 'next month' is a calendar-month phrase, and the lead-day window of 0 to 60 days is an approximation. Adjust max_lead or min_lead if the exact month boundaries matter.",
+ "usage": {
+  "input": 107,
+  "output": 1320,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "sentence": "Lower to the cheapest competitor's rate on any date in the next 5 days where we have more than 40 rooms left.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "reason": "",
+ "rule": {
+  "name": "Lower to cheapest competitor when >40 rooms open (next 5 days)",
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": ">",
+    "right": {
+     "const": 40,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_min",
+    "scale": 1.0,
+    "const": 0.0
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 5,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "next 5 days",
+   "chosen": "lead 0 to 5 days (min_lead 0, max_lead 5)",
+   "alternative": "lead 0 to 4 days, treating the window as exclusive of day 5"
+  },
+  {
+   "term": "Lower to the cheapest competitor's rate",
+   "chosen": "lower_rate to comp_min (cheapest competitor rate)",
+   "alternative": "if own_rate is already below comp_min the move would actually be a rise; a guard own_rate > comp_min could be added but was not in the sentence"
+  },
+  {
+   "term": "more than 40 rooms left",
+   "chosen": "open_rooms > 40 (strict)",
+   "alternative": "open_rooms >= 40"
+  }
+ ],
+ "usage": {
+  "input": 122,
+  "output": 865,
+  "cache_read": 3850
+ }
+}

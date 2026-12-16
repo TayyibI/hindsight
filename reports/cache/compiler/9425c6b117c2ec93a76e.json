@@ -1,0 +1,44 @@
+{
+ "sentence": "Warn me about dates where cancellations are spiking.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Cancellation spike warning",
+  "conditions": [
+   {
+    "metric": "cxl_7d",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 5,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount_type": "none",
+   "amount": 0
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "spiking",
+   "chosen": "cxl_7d >= 5 (5 or more cancellations recorded in the last 7 days)",
+   "alternative": "A different threshold (e.g. 3 or 10), or a relative spike such as cancellations well above the recent norm or above pickup; only absolute metrics are available, so a fixed count was used"
+  },
+  {
+   "term": "dates (no window given)",
+   "chosen": "All stay dates 0-90 days out (house default)",
+   "alternative": "A shorter window such as the next 30 days"
+  }
+ ],
+ "usage": {
+  "input": 101,
+  "output": 480,
+  "cache_read": 3849
+ }
+}

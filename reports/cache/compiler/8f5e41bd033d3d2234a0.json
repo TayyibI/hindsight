@@ -1,0 +1,41 @@
+{
+ "sentence": "When a date within 30 days is more than 20 rooms behind last year and has had more than 3 cancellations in the last 7 days, alert me.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Behind STLY with cancellations alert",
+  "min_lead": 0,
+  "max_lead": 30,
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -20,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "cxl_7d",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 3,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none"
+  }
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 129,
+  "output": 311,
+  "cache_read": 3849
+ }
+}

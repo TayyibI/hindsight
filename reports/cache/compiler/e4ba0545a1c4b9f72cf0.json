@@ -1,0 +1,49 @@
+{
+ "sentence": "Alert me when pickup is strong for upcoming dates.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Strong pickup alert",
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 10,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none"
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "strong pickup",
+   "chosen": "pickup_7d >= 10 rooms (net gain over the last 7 days)",
+   "alternative": "A different threshold, or pace relative to last year (pace_vs_stly_rooms > 0), or pickup since yesterday (pickup_1d)"
+  },
+  {
+   "term": "upcoming dates",
+   "chosen": "Default window of 0 to 90 days out",
+   "alternative": "A shorter window such as the next 30 days"
+  },
+  {
+   "term": "pickup",
+   "chosen": "pickup_7d (last 7 days), per house convention",
+   "alternative": "pickup_1d if overnight pickup was meant"
+  }
+ ],
+ "usage": {
+  "input": 103,
+  "output": 499,
+  "cache_read": 3849
+ }
+}

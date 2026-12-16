@@ -1,0 +1,45 @@
+{
+ "sentence": "Alert me to dates 21 to 60 days out with fewer than 20 rooms on the books.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Low on-the-books alert, 21-60 days out",
+  "conditions": [
+   {
+    "metric": "otb_rooms",
+    "op": "<",
+    "right": {
+     "const": 20,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 21,
+  "max_lead": 60,
+  "stay_dows": null,
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  }
+ },
+ "ambiguities": [
+  {
+   "term": "Alert me",
+   "chosen": "alert_risk, since low rooms on the books signals weak demand",
+   "alternative": "alert_opportunity"
+  },
+  {
+   "term": "fewer than 20 rooms on the books",
+   "chosen": "otb_rooms < 20 (room count, strict)",
+   "alternative": "otb_pct below 20%"
+  }
+ ],
+ "usage": {
+  "input": 115,
+  "output": 349,
+  "cache_read": 3850
+ }
+}

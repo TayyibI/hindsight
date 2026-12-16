@@ -1,0 +1,13 @@
+{
+ "sentence": "Lower the rate on dates where the cancellations still to come will exceed 10.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "ambiguities": [],
+ "rule": null,
+ "reason": "The condition depends on cancellations that have not happened yet (\"cancellations still to come will exceed 10\"). These future cancellations are not known at the 06:00 run, so this cannot be compiled. If you want a knowable proxy, you could base the rule on cancellations recorded in the last 7 days (cxl_7d > 10), but that measures past cancellations, not future ones, so it would need your confirmation before I compile it.",
+ "usage": {
+  "input": 109,
+  "output": 358,
+  "cache_read": 3850
+ }
+}

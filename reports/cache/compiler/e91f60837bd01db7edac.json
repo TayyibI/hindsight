@@ -1,0 +1,33 @@
+{
+ "sentence": "If we have fewer than 5 rooms left for a date 2 or more days out, raise the rate by 20%.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when fewer than 5 rooms left (2+ days out)",
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 5,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 20,
+   "amount_type": "pct"
+  },
+  "min_lead": 2,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 119,
+  "output": 326,
+  "cache_read": 3849
+ }
+}

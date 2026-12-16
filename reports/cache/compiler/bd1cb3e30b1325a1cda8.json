@@ -1,0 +1,13 @@
+{
+ "sentence": "Lower rates on dates where the RMS is going to drop its rate later anyway.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "ambiguities": [],
+ "reason": "The condition \"the RMS is going to drop its rate later anyway\" depends on future pricing decisions that are not known at the 06:00 run and are not among the available metrics. No listed metric captures whether the RMS will lower its rate later. A knowable alternative would need a stated condition on current data, for example \"lower rate when own_rate is more than EUR X above comp_median\" (rate_gap_vs_comp_median), or \"lower rate on dates with otb_pct below Y% at lead days under Z\". Please restate the Flow using one of those conditions.",
+ "usage": {
+  "input": 110,
+  "output": 391,
+  "cache_read": 3850
+ }
+}

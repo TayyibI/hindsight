@@ -1,0 +1,29 @@
+{
+ "sentence": "Discount the late dates that are lagging.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "reason": "Cannot compile yet: the Flow does not say how much to discount. A lower_rate action needs an amount (EUR off, % off, or a target rate). Please specify the discount, e.g. \"discount by EUR 10\" or \"by 5%\". Please also confirm what \"late dates\" means: (a) stay dates far out in the forward window (for example 30 to 90 days out), or (b) late-week stay dates such as Friday and Saturday. Once you confirm, I can compile it as lagging = pace_vs_stly_rooms < 0 on those dates.",
+ "ambiguities": [
+  {
+   "term": "discount",
+   "chosen": "lower_rate (rate reduction), amount still missing",
+   "alternative": "a percentage or fixed EUR reduction; the amount is not given"
+  },
+  {
+   "term": "late dates",
+   "chosen": "not resolved; needs confirmation",
+   "alternative": "far-out stay dates (lead window) versus late-week stay dates (Fri/Sat)"
+  },
+  {
+   "term": "lagging",
+   "chosen": "pace_vs_stly_rooms < 0 (behind last year on rooms)",
+   "alternative": "pace_vs_stly_pts < 0 (behind on occupancy points), or behind the on-the-books pace of another period"
+  }
+ ],
+ "usage": {
+  "input": 97,
+  "output": 1157,
+  "cache_read": 3850
+ }
+}

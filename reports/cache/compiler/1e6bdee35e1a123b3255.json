@@ -1,0 +1,44 @@
+{
+ "sentence": "Raise to the highest competitor rate for any night in the next 14 days that's 98% or more on the books.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "raise to the highest competitor rate",
+   "chosen": "raise_rate to_metric comp_max, applied as stated even if comp_max is below own_rate",
+   "alternative": "add a guard so the rule only fires when own_rate < comp_max, so it never lowers the rate"
+  }
+ ],
+ "rule": {
+  "name": "Raise to highest comp rate on 98%+ nights (next 14 days)",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "const": 98,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 0,
+   "amount_type": "to_metric",
+   "target": {
+    "metric": "comp_max",
+    "const": 0,
+    "scale": 1.0
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 117,
+  "output": 658,
+  "cache_read": 3850
+ }
+}

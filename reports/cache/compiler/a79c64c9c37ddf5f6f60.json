@@ -1,0 +1,33 @@
+{
+ "sentence": "If we're more than \u20ac35 cheaper than the comp median for a date 1 to 14 days out, raise \u20ac15.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise when >\u20ac35 below comp median",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1.0,
+     "const": -35
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 15
+  },
+  "min_lead": 1,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 119,
+  "output": 265,
+  "cache_read": 3849
+ }
+}

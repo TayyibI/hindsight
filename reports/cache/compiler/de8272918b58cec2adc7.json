@@ -1,0 +1,51 @@
+{
+ "sentence": "Watch for dates in the next 2 weeks with more than 5 cancellations in the past 7 days.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "next 2 weeks",
+   "chosen": "min_lead 0, max_lead 14 (14 days = 2 weeks)",
+   "alternative": "a window starting at lead 1 or excluding tonight"
+  },
+  {
+   "term": "more than 5 cancellations in the past 7 days",
+   "chosen": "cxl_7d > 5 (strict)",
+   "alternative": "cxl_7d >= 5"
+  },
+  {
+   "term": "watch for (no rate move specified)",
+   "chosen": "alert_risk, since cancellation spikes signal weakening demand",
+   "alternative": "alert_opportunity"
+  }
+ ],
+ "rule": {
+  "name": "Cancellation spike in next 2 weeks",
+  "conditions": [
+   {
+    "metric": "cxl_7d",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 5,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "reason": "",
+ "usage": {
+  "input": 117,
+  "output": 551,
+  "cache_read": 3850
+ }
+}

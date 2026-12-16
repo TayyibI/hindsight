@@ -1,0 +1,63 @@
+{
+ "sentence": "Lower rates where we're overpriced and not selling.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rates where overpriced and not selling",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": ">",
+    "right": {
+     "const": 0
+    }
+   },
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "const": 0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "to_metric",
+   "target": {
+    "metric": "comp_median",
+    "scale": 1.0,
+    "const": 0
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "overpriced",
+   "chosen": "own_rate above the comp median (rate_gap_vs_comp_median > 0)",
+   "alternative": "own rate exceeding comp_mean or comp_min, or by a set margin above the median"
+  },
+  {
+   "term": "not selling",
+   "chosen": "on the books behind last year for the stay date (pace_vs_stly_rooms < 0)",
+   "alternative": "low occupancy (otb_pct below a threshold), high open_rooms, or weak pickup_7d"
+  },
+  {
+   "term": "lower rates (amount)",
+   "chosen": "lower the rate to the comp median (to_metric comp_median), the natural target for an overpriced rate",
+   "alternative": "a fixed EUR or percentage cut, which the sentence does not specify"
+  },
+  {
+   "term": "lead window",
+   "chosen": "no window given, so 0 to 90 days",
+   "alternative": "a shorter horizon such as the next 14 or 30 days"
+  }
+ ],
+ "usage": {
+  "input": 101,
+  "output": 1351,
+  "cache_read": 3850
+ }
+}

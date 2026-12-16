@@ -1,0 +1,41 @@
+{
+ "sentence": "Within the next 10 days, if we're more than \u20ac15 above the cheapest competitor and less than 70% full, drop \u20ac15.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Drop rate when overpriced vs cheapest competitor and under 70% full",
+  "min_lead": 0,
+  "max_lead": 10,
+  "stay_dows": null,
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "metric": "comp_min",
+     "scale": 1.0,
+     "const": 15
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 70
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "abs",
+   "amount": 15
+  }
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 123,
+  "output": 362,
+  "cache_read": 3849
+ }
+}

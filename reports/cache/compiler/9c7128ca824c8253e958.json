@@ -1,0 +1,33 @@
+{
+ "sentence": "If pickup over the last week is above 12 rooms for a date at least 14 days out, raise the rate by 8%.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate 8% on strong 7-day pickup (14+ days out)",
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 12,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 8,
+   "amount_type": "pct"
+  },
+  "min_lead": 14,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 121,
+  "output": 259,
+  "cache_read": 3849
+ }
+}

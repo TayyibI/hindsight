@@ -1,0 +1,60 @@
+{
+ "sentence": "Raise rates on busy midweek nights.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "busy",
+   "chosen": "otb_pct >= 80 (occupancy on the books at or above 80%)",
+   "alternative": "a different occupancy threshold, or a pace-based definition such as pace_vs_stly_pts > 0"
+  },
+  {
+   "term": "Raise rates (amount not given)",
+   "chosen": "raise_rate by 5% (pct 5) as a placeholder proposal the manager should confirm",
+   "alternative": "a fixed EUR amount, or a move to comp_median; the sentence gives no amount"
+  },
+  {
+   "term": "midweek",
+   "chosen": "stay_dows 0-3 (Mon-Thu), per house convention",
+   "alternative": "Mon-Wed only, or including Fri as a weeknight"
+  },
+  {
+   "term": "lead window (not stated)",
+   "chosen": "0 to 90 days, per house default",
+   "alternative": "a shorter forward window"
+  }
+ ],
+ "rule": {
+  "name": "Raise rates on busy midweek nights",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "const": 80,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 5,
+   "amount_type": "pct",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "usage": {
+  "input": 98,
+  "output": 1366,
+  "cache_read": 3850
+ }
+}

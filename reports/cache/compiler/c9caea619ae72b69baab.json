@@ -1,0 +1,68 @@
+{
+ "sentence": "Lower rates where we're overpriced and not selling.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate where overpriced and not selling",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 0,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "pickup_7d",
+    "op": "<=",
+    "right": {
+     "metric": null,
+     "const": 0,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "const": 0,
+    "scale": 1
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "overpriced",
+   "chosen": "own_rate above comp_median (rate_gap_vs_comp_median > 0)",
+   "alternative": "priced a set margin (e.g. EUR 10 or 10%) above the comp median, or above comp_mean/comp_min"
+  },
+  {
+   "term": "not selling",
+   "chosen": "pickup_7d <= 0 (no net pickup in the last 7 days)",
+   "alternative": "pace behind last year (pace_vs_stly_rooms < 0), or low occupancy"
+  },
+  {
+   "term": "lower rates (amount)",
+   "chosen": "lower to the comp median (to_metric comp_median)",
+   "alternative": "lower by a fixed EUR or % amount"
+  },
+  {
+   "term": "lead window",
+   "chosen": "no window given, so 0..90 days",
+   "alternative": "a shorter window such as the next 30 days"
+  }
+ ],
+ "usage": {
+  "input": 101,
+  "output": 619,
+  "cache_read": 3849
+ }
+}

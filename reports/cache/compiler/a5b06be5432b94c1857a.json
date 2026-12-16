@@ -1,0 +1,12 @@
+{
+ "sentence": "Tell me about nights that realise more than \u20ac25k in room revenue.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "\"Realise more than \u20ac25k in room revenue\" depends on realized_room_revenue, which is only known after checkout and can't be known at 06:00. A knowable alternative would be to alert on nights whose current room revenue on the books is already high (otb_rooms * adr_otb), but only metrics listed can appear in a rule and a product of two metrics isn't expressible, so you could instead alert on a rooms-on-the-books threshold (e.g. otb_rooms >= N) or on occupancy (otb_pct) as a proxy. I haven't substituted any of these for you.",
+ "ambiguities": [],
+ "usage": {
+  "input": 105,
+  "output": 312,
+  "cache_read": 3849
+ }
+}

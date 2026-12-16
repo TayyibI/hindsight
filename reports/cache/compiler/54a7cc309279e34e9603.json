@@ -1,0 +1,64 @@
+{
+ "sentence": "Flag any date in the next 30 days where last year at this point we had more than 90% on the books but this year we have under 75%.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "Flag",
+   "chosen": "alert_risk, since the condition signals weak demand (this year well behind a strong last year)",
+   "alternative": "alert_opportunity"
+  },
+  {
+   "term": "next 30 days",
+   "chosen": "lead 0 to 30 days",
+   "alternative": "lead 1 to 30 days"
+  },
+  {
+   "term": "more than 90% / under 75%",
+   "chosen": "strict inequalities: stly_otb_pct > 90 and otb_pct < 75",
+   "alternative": "inclusive bounds"
+  },
+  {
+   "term": "last year at this point",
+   "chosen": "stly_otb_pct (same weekday last year, same days before arrival)",
+   "alternative": "last year's final occupancy for the date, which is not available at 06:00"
+  }
+ ],
+ "rule": {
+  "name": "STLY high / pace low occupancy flag",
+  "conditions": [
+   {
+    "metric": "stly_otb_pct",
+    "op": ">",
+    "right": {
+     "const": 90,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "const": 75,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 122,
+  "output": 705,
+  "cache_read": 3850
+ }
+}

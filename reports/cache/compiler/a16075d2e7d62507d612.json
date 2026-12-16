@@ -1,0 +1,55 @@
+{
+ "sentence": "If OTB is under 40% for a date 30 to 60 days out and pickup in the last week is zero or negative, alert me.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "OTB under 40%",
+   "chosen": "otb_pct < 40",
+   "alternative": "otb_rooms below a room count, but the sentence uses a percentage, so occupancy is the reading"
+  },
+  {
+   "term": "alert me",
+   "chosen": "alert_risk, since the condition signals weak demand",
+   "alternative": "alert_opportunity, which the house convention reserves for strong demand"
+  }
+ ],
+ "rule": {
+  "name": "Low OTB with no recent pickup - alert",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "const": 40,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "pickup_7d",
+    "op": "<=",
+    "right": {
+     "const": 0,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0.0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 30,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "reason": "",
+ "usage": {
+  "input": 124,
+  "output": 610,
+  "cache_read": 3850
+ }
+}

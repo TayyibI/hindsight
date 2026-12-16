@@ -1,0 +1,55 @@
+{
+ "sentence": "Alert me when pickup is strong for upcoming dates.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "strong pickup",
+   "chosen": "pickup_7d >= 10 rooms (net rooms on the books gained over the last 7 days)",
+   "alternative": "Any other threshold, or a comparison against last year's pace (e.g. pickup relative to STLY). The sentence gives no number, so 10 rooms is a placeholder to confirm."
+  },
+  {
+   "term": "pickup",
+   "chosen": "pickup_7d, since the sentence does not say 'since yesterday' or 'overnight'",
+   "alternative": "pickup_1d"
+  },
+  {
+   "term": "upcoming dates",
+   "chosen": "no window given, so 0 to 90 days out (min_lead 0, max_lead 90)",
+   "alternative": "A shorter horizon such as the next 30 or 60 days"
+  },
+  {
+   "term": "Alert me",
+   "chosen": "alert_opportunity, since strong pickup signals strong demand",
+   "alternative": "No alert type; a rate move would be a different action"
+  }
+ ],
+ "rule": {
+  "name": "Strong pickup alert",
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 10,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 103,
+  "output": 1117,
+  "cache_read": 3850
+ }
+}

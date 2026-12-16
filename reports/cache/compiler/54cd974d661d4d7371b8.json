@@ -1,0 +1,67 @@
+{
+ "sentence": "For any date in the next 30 days where the hotel is over 90% booked, raise to \u20ac20 above the comp median if we're below that.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise BAR to comp median + EUR 20 when over 90% booked (next 30 days)",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "const": 90,
+     "metric": null
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 1.0,
+     "const": 20
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "scale": 1.0,
+    "const": 20
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "next 30 days",
+   "chosen": "lead 0 to 30 days (min_lead 0, max_lead 30)",
+   "alternative": "lead 0 to 29 days"
+  },
+  {
+   "term": "over 90% booked",
+   "chosen": "otb_pct strictly greater than 90",
+   "alternative": "90% or more (non-strict)"
+  },
+  {
+   "term": "\u20ac20 above the comp median",
+   "chosen": "target = comp_median + 20 (to_metric with constant offset)",
+   "alternative": "a flat \u20ac20 raise"
+  },
+  {
+   "term": "if we're below that",
+   "chosen": "own_rate strictly less than comp_median + 20, so the rule only moves rates upward to that target",
+   "alternative": "applying the move regardless of current rate"
+  }
+ ],
+ "usage": {
+  "input": 124,
+  "output": 853,
+  "cache_read": 3850
+ }
+}

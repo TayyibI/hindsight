@@ -1,0 +1,12 @@
+.env
+data/
+reports/cache/truth.pkl
+__pycache__/
+.pytest_cache/
+.hypothesis/
+video/*.mp4
+video/still_*.png
+video/footage/
+video/out/
+video/*.part.mp4
+video/still_*.jpg

@@ -1,0 +1,41 @@
+{
+ "sentence": "Raise by \u20ac30 for any date in the next 60 days with pickup above 25 rooms in the last 7 days.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise 30 EUR on strong 7-day pickup",
+  "conditions": [
+   {
+    "metric": "pickup_7d",
+    "op": ">",
+    "right": {
+     "const": 25,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 30,
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "above 25 rooms",
+   "chosen": "strictly greater than 25 (pickup_7d > 25)",
+   "alternative": "25 or more (non-strict)"
+  },
+  "{\"term\": \"pickup in the last 7 days\", \"chosen\": \"pickup_7d\", \"alternative\": \"pickup_1d\"}"
+ ],
+ "usage": {
+  "input": 120,
+  "output": 355,
+  "cache_read": 3850
+ }
+}

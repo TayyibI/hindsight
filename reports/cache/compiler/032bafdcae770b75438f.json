@@ -1,0 +1,41 @@
+{
+ "sentence": "Every morning list dates 0-14 days out where overnight pickup was 5 rooms or more.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "overnight pickup",
+   "chosen": "pickup_1d (change in rooms on the books since yesterday's run)",
+   "alternative": "pickup_7d (seven-day pickup)"
+  },
+  "{\"term\": \"list\" (no rate move)\", \"chosen\": \"alert_opportunity, since high overnight pickup signals strong demand\", \"alternative\": \"alert_risk or a neutral listing with no action type\"}"
+ ],
+ "rule": {
+  "name": "Overnight pickup of 5+ rooms, next 14 days",
+  "conditions": [
+   {
+    "metric": "pickup_1d",
+    "op": ">=",
+    "right": {
+     "const": 5,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0.0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 14,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 115,
+  "output": 482,
+  "cache_read": 3850
+ }
+}

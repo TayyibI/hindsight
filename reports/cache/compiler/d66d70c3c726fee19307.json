@@ -1,0 +1,13 @@
+{
+ "sentence": "Alert me on dates where our final ADR comes in below last year.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "reason": "The sentence depends on \"final ADR\", which is actual_adr: the average rate actually achieved is only known after checkout, so a 06:00 run cannot evaluate it. The comparison also needs a last-year ADR figure, and no same-time-last-year rate metric is available (only stly_otb_rooms and stly_otb_pct). A knowable alternative would be an alert on current rates, e.g. adr_otb below last year, but no last-year ADR metric exists to compare against, so that cannot be built either.",
+ "ambiguities": [],
+ "usage": {
+  "input": 104,
+  "output": 342,
+  "cache_read": 3850
+ }
+}

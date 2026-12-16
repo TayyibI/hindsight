@@ -1,0 +1,42 @@
+{
+ "sentence": "For the next 30 days, if we're cheaper than the cheapest competitor and still have rooms, raise by \u20ac10.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise when below cheapest competitor with rooms left",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_min",
+     "scale": 1.0,
+     "const": 0
+    }
+   },
+   {
+    "metric": "open_rooms",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 1,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 10,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 121,
+  "output": 347,
+  "cache_read": 3849
+ }
+}

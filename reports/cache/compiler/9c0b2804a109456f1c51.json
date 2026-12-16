@@ -1,0 +1,47 @@
+{
+ "sentence": "For Friday and Saturday nights in the next 45 days, if we're below the comp median by more than \u20ac25, move to the median minus \u20ac5.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Weekend underpriced vs comp median: move to median minus 5",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": -25,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "scale": 1,
+    "const": -5
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 45,
+  "stay_dows": [
+   4,
+   5
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "move to the median minus \u20ac5",
+   "chosen": "raise_rate with to_metric target comp_median - 5 (since we are priced below the median, the move is upward)",
+   "alternative": "lower_rate, which would not make sense given the condition"
+  }
+ ],
+ "usage": {
+  "input": 126,
+  "output": 466,
+  "cache_read": 3849
+ }
+}

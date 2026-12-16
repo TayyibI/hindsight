@@ -1,0 +1,54 @@
+{
+ "sentence": "Next 60 days: if the average rate on the books is more than \u20ac20 below our current BAR and occupancy is over 70%, raise BAR by \u20ac10.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise BAR when ADR on books lags BAR and occupancy is high",
+  "conditions": [
+   {
+    "metric": "adr_otb",
+    "op": "<",
+    "right": {
+     "metric": "own_rate",
+     "scale": 1.0,
+     "const": -20.0
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 70.0,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 10.0,
+   "amount_type": "abs",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "over 70%",
+   "chosen": "otb_pct > 70 (strict)",
+   "alternative": "otb_pct >= 70"
+  },
+  {
+   "term": "more than \u20ac20 below our current BAR",
+   "chosen": "adr_otb < own_rate - 20 (strict)",
+   "alternative": "non-strict comparison"
+  }
+ ],
+ "usage": {
+  "input": 131,
+  "output": 759,
+  "cache_read": 3850
+ }
+}

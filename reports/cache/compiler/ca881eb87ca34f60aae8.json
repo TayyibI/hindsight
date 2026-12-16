@@ -1,0 +1,24 @@
+{
+ "sentence": "Hold rate on high-demand weekends rather than dropping it.",
+ "model": "claude-sonnet-5-5",
+ "status": "unsupported",
+ "rule": null,
+ "reason": "This Flow asks for a \"hold\" (no rate change) action. Rules can only raise or lower the rate, or raise an opportunity/risk alert; there is no hold or suppress-drop action, and a rule that fires nothing cannot block other rules from lowering the rate. \"High-demand\" is also undefined. Knowable alternatives: (1) an alert_opportunity rule on weekend nights (stay_dows 4,5) where otb_pct is high or pace_vs_stly_pts > 0, to flag dates where the rate should not be dropped; or (2) a raise_rate rule for those dates if you want to push the rate rather than hold it. Tell me the demand threshold and which you prefer, and I can compile it.",
+ "ambiguities": [
+  {
+   "term": "high-demand",
+   "chosen": "not interpreted (no threshold given)",
+   "alternative": "otb_pct above a threshold, or pace_vs_stly_pts ahead of last year"
+  },
+  {
+   "term": "hold rate rather than dropping it",
+   "chosen": "not representable as an action",
+   "alternative": "alert_opportunity flagging dates where the rate should be held"
+  }
+ ],
+ "usage": {
+  "input": 105,
+  "output": 581,
+  "cache_read": 3849
+ }
+}

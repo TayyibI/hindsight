@@ -1,0 +1,33 @@
+{
+ "sentence": "Flag dates likely to sell out, meaning over 90% on the books 14 or more days out.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Likely sell-out: over 90% on the books, 14+ days out",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 90,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount": 0,
+   "amount_type": "none"
+  },
+  "min_lead": 14,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 114,
+  "output": 340,
+  "cache_read": 3849
+ }
+}

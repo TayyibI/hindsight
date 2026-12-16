@@ -1,0 +1,58 @@
+{
+ "sentence": "For dates 3 to 21 days out, if the average competitor rate is more than \u20ac30 above ours and occupancy is over 50%, raise by \u20ac15.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when comp mean is well above ours and occupancy over 50%",
+  "conditions": [
+   {
+    "metric": "comp_mean",
+    "op": ">",
+    "right": {
+     "metric": "own_rate",
+     "scale": 1.0,
+     "const": 30
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 50,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 15
+  },
+  "min_lead": 3,
+  "max_lead": 21,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "more than \u20ac30 above ours",
+   "chosen": "comp_mean > own_rate + 30 (strict)",
+   "alternative": "comp_mean >= own_rate + 30"
+  },
+  {
+   "term": "over 50%",
+   "chosen": "otb_pct > 50 (strict)",
+   "alternative": "otb_pct >= 50"
+  },
+  {
+   "term": "average competitor rate",
+   "chosen": "comp_mean",
+   "alternative": "comp_median (house default for 'comp set' only when no aggregate is named)"
+  }
+ ],
+ "usage": {
+  "input": 131,
+  "output": 634,
+  "cache_read": 3850
+ }
+}

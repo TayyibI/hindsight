@@ -1,0 +1,24 @@
+{
+ "sentence": "Push the rate on compression nights.",
+ "model": "claude-haiku-5-5",
+ "status": "unsupported",
+ "ambiguities": [
+  {
+   "term": "compression nights",
+   "chosen": "not defined in the house conventions, so no threshold was set",
+   "alternative": "a threshold such as otb_pct >= 85, or open_rooms <= 0 (sold out)"
+  },
+  {
+   "term": "push the rate",
+   "chosen": "raise_rate, but with no size given",
+   "alternative": "raise by EUR X (abs), by X% (pct), or to a target such as comp_median"
+  }
+ ],
+ "reason": "The Flow can't be compiled as written because it has two missing pieces: (1) what counts as a compression night (for example, occupancy at or above a set level, such as otb_pct >= 85, or sold out, open_rooms <= 0), and (2) how far to push the rate (for example, +EUR 10, +10%, or to comp_median). Reply with both and I will compile it. Example of a complete version: \"Raise rate by 10% on nights with otb_pct >= 85 within the next 90 days.\"",
+ "rule": null,
+ "usage": {
+  "input": 95,
+  "output": 1361,
+  "cache_read": 3850
+ }
+}

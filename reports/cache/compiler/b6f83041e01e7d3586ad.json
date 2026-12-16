@@ -1,0 +1,41 @@
+{
+ "sentence": "Raise rates by \u20ac12 where we're at least 85% booked, 3 to 30 days out, and the comp median is above our rate.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise \u20ac12 when \u226585% booked and below comp median",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 85
+    }
+   },
+   {
+    "metric": "comp_median",
+    "op": ">",
+    "right": {
+     "metric": "own_rate",
+     "scale": 1.0,
+     "const": 0
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount": 12,
+   "amount_type": "abs"
+  },
+  "min_lead": 3,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 125,
+  "output": 307,
+  "cache_read": 3849
+ }
+}

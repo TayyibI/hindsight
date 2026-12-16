@@ -1,0 +1,42 @@
+{
+ "sentence": "For any night 45 to 90 days out where on-the-books is already ahead of last year by more than 10 rooms and our rate is under \u20ac180, raise by \u20ac15.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when pacing ahead of STLY and rate under 180",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 10,
+     "scale": 1
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 180,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 15
+  },
+  "min_lead": 45,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 134,
+  "output": 383,
+  "cache_read": 3849
+ }
+}

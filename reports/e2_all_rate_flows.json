@@ -1,0 +1,1830 @@
+[
+ {
+  "flow": "Flag any date in the next 60 days where our rate is more than \u20ac15 below the comp set median, and suggest moving to the median.",
+  "fenced": {
+   "lines": 2263,
+   "episodes": 424,
+   "stay_dates": 254,
+   "mornings_with_output": 351,
+   "mornings": 365,
+   "lines_per_morning": 6.2,
+   "right": 51,
+   "wrong": 21,
+   "sold out": 12,
+   "marginal": 340,
+   "precision": 0.12,
+   "truth_eur": 33026,
+   "proxy_eur": 12319,
+   "proxy_naive_eur": 127241,
+   "precision_ci95": [
+    0.087,
+    0.158
+   ]
+  },
+  "naive": {
+   "lines": 5884,
+   "episodes": 389,
+   "stay_dates": 243,
+   "mornings_with_output": 363,
+   "mornings": 365,
+   "lines_per_morning": 16.12,
+   "right": 82,
+   "wrong": 48,
+   "sold out": 0,
+   "marginal": 259,
+   "precision": 0.211,
+   "truth_eur": 45791,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 7787,
+   "precision_ci95": [
+    0.157,
+    0.269
+   ]
+  },
+  "episodes_overstated": -35,
+  "precision_overstated_pts": 9.1,
+  "eur_overstated": 12765
+ },
+ {
+  "flow": "For the next 30 days, if we're cheaper than the cheapest competitor and still have rooms, raise by \u20ac10.",
+  "fenced": {
+   "lines": 1771,
+   "episodes": 324,
+   "stay_dates": 237,
+   "mornings_with_output": 351,
+   "mornings": 365,
+   "lines_per_morning": 4.85,
+   "right": 7,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 317,
+   "precision": 0.022,
+   "truth_eur": 5627,
+   "proxy_eur": 1534,
+   "proxy_naive_eur": 46858,
+   "precision_ci95": [
+    0.006,
+    0.038
+   ]
+  },
+  "naive": {
+   "lines": 3497,
+   "episodes": 325,
+   "stay_dates": 253,
+   "mornings_with_output": 363,
+   "mornings": 365,
+   "lines_per_morning": 9.58,
+   "right": 29,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 296,
+   "precision": 0.089,
+   "truth_eur": 11433,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 3041,
+   "precision_ci95": [
+    0.056,
+    0.124
+   ]
+  },
+  "episodes_overstated": 1,
+  "precision_overstated_pts": 6.7,
+  "eur_overstated": 5806
+ },
+ {
+  "flow": "If pickup over the last week is above 12 rooms for a date at least 14 days out, raise the rate by 8%.",
+  "fenced": {
+   "lines": 1932,
+   "episodes": 332,
+   "stay_dates": 285,
+   "mornings_with_output": 354,
+   "mornings": 365,
+   "lines_per_morning": 5.29,
+   "right": 96,
+   "wrong": 19,
+   "sold out": 0,
+   "marginal": 217,
+   "precision": 0.289,
+   "truth_eur": 60342,
+   "proxy_eur": 5636,
+   "proxy_naive_eur": 31452,
+   "precision_ci95": [
+    0.234,
+    0.347
+   ]
+  },
+  "naive": {
+   "lines": 1080,
+   "episodes": 232,
+   "stay_dates": 208,
+   "mornings_with_output": 324,
+   "mornings": 365,
+   "lines_per_morning": 2.96,
+   "right": 89,
+   "wrong": 8,
+   "sold out": 0,
+   "marginal": 135,
+   "precision": 0.384,
+   "truth_eur": 50471,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 1143,
+   "precision_ci95": [
+    0.312,
+    0.454
+   ]
+  },
+  "episodes_overstated": -100,
+  "precision_overstated_pts": 9.5,
+  "eur_overstated": -9871
+ },
+ {
+  "flow": "Midweek nights in the next 6 weeks where we're over 80% on the books and below the comp median: raise to the median.",
+  "fenced": {
+   "lines": 264,
+   "episodes": 84,
+   "stay_dates": 81,
+   "mornings_with_output": 160,
+   "mornings": 365,
+   "lines_per_morning": 0.72,
+   "right": 5,
+   "wrong": 0,
+   "sold out": 15,
+   "marginal": 64,
+   "precision": 0.06,
+   "truth_eur": 2480,
+   "proxy_eur": 722,
+   "proxy_naive_eur": 2420,
+   "precision_ci95": [
+    0.012,
+    0.112
+   ]
+  },
+  "naive": {
+   "lines": 257,
+   "episodes": 60,
+   "stay_dates": 60,
+   "mornings_with_output": 158,
+   "mornings": 365,
+   "lines_per_morning": 0.7,
+   "right": 4,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 56,
+   "precision": 0.067,
+   "truth_eur": 3018,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 8,
+   "precision_ci95": [
+    0.017,
+    0.133
+   ]
+  },
+  "episodes_overstated": -24,
+  "precision_overstated_pts": 0.7,
+  "eur_overstated": 538
+ },
+ {
+  "flow": "Lower the rate by \u20ac10 on any date 7 to 30 days out that's more than 15 points behind last year and priced above the comp median.",
+  "fenced": {
+   "lines": 52,
+   "episodes": 13,
+   "stay_dates": 13,
+   "mornings_with_output": 52,
+   "mornings": 365,
+   "lines_per_morning": 0.14,
+   "right": 0,
+   "wrong": 7,
+   "sold out": 0,
+   "marginal": 6,
+   "precision": 0.0,
+   "truth_eur": -2151,
+   "proxy_eur": -590,
+   "proxy_naive_eur": -2760,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 38,
+   "episodes": 7,
+   "stay_dates": 7,
+   "mornings_with_output": 36,
+   "mornings": 365,
+   "lines_per_morning": 0.1,
+   "right": 0,
+   "wrong": 4,
+   "sold out": 0,
+   "marginal": 3,
+   "precision": 0.0,
+   "truth_eur": -1436,
+   "proxy_eur": -595,
+   "proxy_naive_eur": -1940,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": -6,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": 715
+ },
+ {
+  "flow": "Any night in the next 90 days that's 95% full or more and still under \u20ac200: put the rate up \u20ac25.",
+  "fenced": {
+   "lines": 217,
+   "episodes": 73,
+   "stay_dates": 73,
+   "mornings_with_output": 153,
+   "mornings": 365,
+   "lines_per_morning": 0.59,
+   "right": 14,
+   "wrong": 0,
+   "sold out": 22,
+   "marginal": 37,
+   "precision": 0.192,
+   "truth_eur": 5575,
+   "proxy_eur": 208,
+   "proxy_naive_eur": 364,
+   "precision_ci95": [
+    0.096,
+    0.288
+   ]
+  },
+  "naive": {
+   "lines": 68,
+   "episodes": 37,
+   "stay_dates": 37,
+   "mornings_with_output": 62,
+   "mornings": 365,
+   "lines_per_morning": 0.19,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 1,
+   "marginal": 36,
+   "precision": 0.0,
+   "truth_eur": 499,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": -36,
+  "precision_overstated_pts": -19.2,
+  "eur_overstated": -5076
+ },
+ {
+  "flow": "If a date within 21 days has fewer than 10 rooms left and we're priced below the average competitor rate, raise by 15%.",
+  "fenced": {
+   "lines": 349,
+   "episodes": 104,
+   "stay_dates": 101,
+   "mornings_with_output": 176,
+   "mornings": 365,
+   "lines_per_morning": 0.96,
+   "right": 30,
+   "wrong": 0,
+   "sold out": 28,
+   "marginal": 46,
+   "precision": 0.288,
+   "truth_eur": 12908,
+   "proxy_eur": 736,
+   "proxy_naive_eur": 1397,
+   "precision_ci95": [
+    0.204,
+    0.375
+   ]
+  },
+  "naive": {
+   "lines": 143,
+   "episodes": 59,
+   "stay_dates": 59,
+   "mornings_with_output": 111,
+   "mornings": 365,
+   "lines_per_morning": 0.39,
+   "right": 13,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 46,
+   "precision": 0.22,
+   "truth_eur": 5943,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.119,
+    0.322
+   ]
+  },
+  "episodes_overstated": -45,
+  "precision_overstated_pts": -6.8,
+  "eur_overstated": -6965
+ },
+ {
+  "flow": "Raise rates by \u20ac12 where we're at least 85% booked, 3 to 30 days out, and the comp median is above our rate.",
+  "fenced": {
+   "lines": 100,
+   "episodes": 47,
+   "stay_dates": 47,
+   "mornings_with_output": 87,
+   "mornings": 365,
+   "lines_per_morning": 0.27,
+   "right": 6,
+   "wrong": 0,
+   "sold out": 9,
+   "marginal": 32,
+   "precision": 0.128,
+   "truth_eur": 3872,
+   "proxy_eur": 902,
+   "proxy_naive_eur": 1981,
+   "precision_ci95": [
+    0.043,
+    0.234
+   ]
+  },
+  "naive": {
+   "lines": 192,
+   "episodes": 45,
+   "stay_dates": 45,
+   "mornings_with_output": 140,
+   "mornings": 365,
+   "lines_per_morning": 0.53,
+   "right": 4,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 41,
+   "precision": 0.089,
+   "truth_eur": 4965,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.022,
+    0.178
+   ]
+  },
+  "episodes_overstated": -2,
+  "precision_overstated_pts": -3.9,
+  "eur_overstated": 1093
+ },
+ {
+  "flow": "For Friday and Saturday nights in the next 45 days, if we're below the comp median by more than \u20ac25, move to the median minus \u20ac5.",
+  "fenced": {
+   "lines": 176,
+   "episodes": 42,
+   "stay_dates": 31,
+   "mornings_with_output": 127,
+   "mornings": 365,
+   "lines_per_morning": 0.48,
+   "right": 2,
+   "wrong": 0,
+   "sold out": 1,
+   "marginal": 39,
+   "precision": 0.048,
+   "truth_eur": 2048,
+   "proxy_eur": 1130,
+   "proxy_naive_eur": 12806,
+   "precision_ci95": [
+    0.0,
+    0.146
+   ]
+  },
+  "naive": {
+   "lines": 721,
+   "episodes": 56,
+   "stay_dates": 39,
+   "mornings_with_output": 288,
+   "mornings": 365,
+   "lines_per_morning": 1.98,
+   "right": 11,
+   "wrong": 7,
+   "sold out": 0,
+   "marginal": 38,
+   "precision": 0.196,
+   "truth_eur": 5864,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 1145,
+   "precision_ci95": [
+    0.075,
+    0.328
+   ]
+  },
+  "episodes_overstated": 14,
+  "precision_overstated_pts": 14.8,
+  "eur_overstated": 3816
+ },
+ {
+  "flow": "Next 60 days: if the average rate on the books is more than \u20ac20 below our current BAR and occupancy is over 70%, raise BAR by \u20ac10.",
+  "fenced": {
+   "lines": 333,
+   "episodes": 31,
+   "stay_dates": 30,
+   "mornings_with_output": 219,
+   "mornings": 365,
+   "lines_per_morning": 0.91,
+   "right": 28,
+   "wrong": 0,
+   "sold out": 1,
+   "marginal": 2,
+   "precision": 0.903,
+   "truth_eur": 9624,
+   "proxy_eur": 660,
+   "proxy_naive_eur": 1300,
+   "precision_ci95": [
+    0.8,
+    1.0
+   ]
+  },
+  "naive": {
+   "lines": 123,
+   "episodes": 6,
+   "stay_dates": 6,
+   "mornings_with_output": 98,
+   "mornings": 365,
+   "lines_per_morning": 0.34,
+   "right": 6,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 0,
+   "precision": 1.0,
+   "truth_eur": 1581,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "episodes_overstated": -25,
+  "precision_overstated_pts": 9.7,
+  "eur_overstated": -8043
+ },
+ {
+  "flow": "Lower the rate 5% for any date 14 to 28 days out with under 30% on the books.",
+  "fenced": {
+   "lines": 1193,
+   "episodes": 185,
+   "stay_dates": 185,
+   "mornings_with_output": 314,
+   "mornings": 365,
+   "lines_per_morning": 3.27,
+   "right": 0,
+   "wrong": 13,
+   "sold out": 0,
+   "marginal": 172,
+   "precision": 0.0,
+   "truth_eur": -3380,
+   "proxy_eur": -360,
+   "proxy_naive_eur": -32579,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 2251,
+   "episodes": 281,
+   "stay_dates": 281,
+   "mornings_with_output": 360,
+   "mornings": 365,
+   "lines_per_morning": 6.17,
+   "right": 0,
+   "wrong": 54,
+   "sold out": 0,
+   "marginal": 227,
+   "precision": 0.0,
+   "truth_eur": -11351,
+   "proxy_eur": -4248,
+   "proxy_naive_eur": -57916,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": 96,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": -7971
+ },
+ {
+  "flow": "If we have more than 60 rooms left 3 days or less out, cut the rate by \u20ac20.",
+  "fenced": {
+   "lines": 45,
+   "episodes": 20,
+   "stay_dates": 20,
+   "mornings_with_output": 41,
+   "mornings": 365,
+   "lines_per_morning": 0.12,
+   "right": 0,
+   "wrong": 1,
+   "sold out": 0,
+   "marginal": 19,
+   "precision": 0.0,
+   "truth_eur": -455,
+   "proxy_eur": 0,
+   "proxy_naive_eur": -1560,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 89,
+   "episodes": 37,
+   "stay_dates": 37,
+   "mornings_with_output": 75,
+   "mornings": 365,
+   "lines_per_morning": 0.24,
+   "right": 0,
+   "wrong": 2,
+   "sold out": 0,
+   "marginal": 35,
+   "precision": 0.0,
+   "truth_eur": -938,
+   "proxy_eur": 0,
+   "proxy_naive_eur": -3090,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": 17,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": -483
+ },
+ {
+  "flow": "Within the next 10 days, if we're more than \u20ac15 above the cheapest competitor and less than 70% full, drop \u20ac15.",
+  "fenced": {
+   "lines": 187,
+   "episodes": 83,
+   "stay_dates": 83,
+   "mornings_with_output": 145,
+   "mornings": 365,
+   "lines_per_morning": 0.51,
+   "right": 0,
+   "wrong": 4,
+   "sold out": 0,
+   "marginal": 79,
+   "precision": 0.0,
+   "truth_eur": -1095,
+   "proxy_eur": 0,
+   "proxy_naive_eur": -15038,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 259,
+   "episodes": 103,
+   "stay_dates": 103,
+   "mornings_with_output": 188,
+   "mornings": 365,
+   "lines_per_morning": 0.71,
+   "right": 0,
+   "wrong": 49,
+   "sold out": 0,
+   "marginal": 54,
+   "precision": 0.0,
+   "truth_eur": -12533,
+   "proxy_eur": -6180,
+   "proxy_naive_eur": -23048,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": 20,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": -11438
+ },
+ {
+  "flow": "Weekend nights 30 to 90 days out where we're ahead of same time last year by 15 points or more: raise by 10%.",
+  "fenced": {
+   "lines": 136,
+   "episodes": 5,
+   "stay_dates": 5,
+   "mornings_with_output": 110,
+   "mornings": 365,
+   "lines_per_morning": 0.37,
+   "right": 3,
+   "wrong": 2,
+   "sold out": 0,
+   "marginal": 0,
+   "precision": 0.6,
+   "truth_eur": 3535,
+   "proxy_eur": 1034,
+   "proxy_naive_eur": 1034,
+   "precision_ci95": [
+    0.2,
+    1.0
+   ]
+  },
+  "naive": {
+   "lines": 58,
+   "episodes": 2,
+   "stay_dates": 2,
+   "mornings_with_output": 58,
+   "mornings": 365,
+   "lines_per_morning": 0.16,
+   "right": 1,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 1,
+   "precision": 0.5,
+   "truth_eur": 1654,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "episodes_overstated": -3,
+  "precision_overstated_pts": -10.0,
+  "eur_overstated": -1881
+ },
+ {
+  "flow": "Raise by \u20ac20 any date in the next 30 days where pickup in the last 7 days exceeds 20 rooms and we're under the comp median.",
+  "fenced": {
+   "lines": 328,
+   "episodes": 130,
+   "stay_dates": 122,
+   "mornings_with_output": 201,
+   "mornings": 365,
+   "lines_per_morning": 0.9,
+   "right": 12,
+   "wrong": 1,
+   "sold out": 3,
+   "marginal": 114,
+   "precision": 0.092,
+   "truth_eur": 5083,
+   "proxy_eur": 918,
+   "proxy_naive_eur": 7152,
+   "precision_ci95": [
+    0.046,
+    0.147
+   ]
+  },
+  "naive": {
+   "lines": 523,
+   "episodes": 177,
+   "stay_dates": 167,
+   "mornings_with_output": 251,
+   "mornings": 365,
+   "lines_per_morning": 1.43,
+   "right": 47,
+   "wrong": 4,
+   "sold out": 0,
+   "marginal": 126,
+   "precision": 0.266,
+   "truth_eur": 19234,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 732,
+   "precision_ci95": [
+    0.2,
+    0.333
+   ]
+  },
+  "episodes_overstated": 47,
+  "precision_overstated_pts": 17.4,
+  "eur_overstated": 14151
+ },
+ {
+  "flow": "If the competitor median is more than \u20ac40 above us for a date in the next 21 days, move to the median.",
+  "fenced": {
+   "lines": 24,
+   "episodes": 15,
+   "stay_dates": 13,
+   "mornings_with_output": 24,
+   "mornings": 365,
+   "lines_per_morning": 0.07,
+   "right": 2,
+   "wrong": 0,
+   "sold out": 1,
+   "marginal": 12,
+   "precision": 0.133,
+   "truth_eur": 940,
+   "proxy_eur": 215,
+   "proxy_naive_eur": 3546,
+   "precision_ci95": [
+    0.0,
+    0.333
+   ]
+  },
+  "naive": {
+   "lines": 60,
+   "episodes": 20,
+   "stay_dates": 16,
+   "mornings_with_output": 53,
+   "mornings": 365,
+   "lines_per_morning": 0.16,
+   "right": 2,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 18,
+   "precision": 0.1,
+   "truth_eur": 1214,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 625,
+   "precision_ci95": [
+    0.0,
+    0.263
+   ]
+  },
+  "episodes_overstated": 5,
+  "precision_overstated_pts": -3.3,
+  "eur_overstated": 274
+ },
+ {
+  "flow": "For any night 45 to 90 days out where on-the-books is already ahead of last year by more than 10 rooms and our rate is under \u20ac180, raise by \u20ac15.",
+  "fenced": {
+   "lines": 197,
+   "episodes": 12,
+   "stay_dates": 11,
+   "mornings_with_output": 140,
+   "mornings": 365,
+   "lines_per_morning": 0.54,
+   "right": 8,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 4,
+   "precision": 0.667,
+   "truth_eur": 7296,
+   "proxy_eur": 2562,
+   "proxy_naive_eur": 5122,
+   "precision_ci95": [
+    0.385,
+    1.0
+   ]
+  },
+  "naive": {
+   "lines": 117,
+   "episodes": 10,
+   "stay_dates": 9,
+   "mornings_with_output": 76,
+   "mornings": 365,
+   "lines_per_morning": 0.32,
+   "right": 4,
+   "wrong": 5,
+   "sold out": 0,
+   "marginal": 1,
+   "precision": 0.4,
+   "truth_eur": 1766,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.1,
+    0.778
+   ]
+  },
+  "episodes_overstated": -2,
+  "precision_overstated_pts": -26.7,
+  "eur_overstated": -5530
+ },
+ {
+  "flow": "Drop the rate by \u20ac10 on dates 5 to 20 days out where cancellations in the last week are 4 or more and pickup is negative.",
+  "fenced": {
+   "lines": 20,
+   "episodes": 7,
+   "stay_dates": 7,
+   "mornings_with_output": 20,
+   "mornings": 365,
+   "lines_per_morning": 0.05,
+   "right": 0,
+   "wrong": 5,
+   "sold out": 0,
+   "marginal": 2,
+   "precision": 0.0,
+   "truth_eur": -783,
+   "proxy_eur": -270,
+   "proxy_naive_eur": -1225,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 0,
+   "episodes": 0,
+   "stay_dates": 0,
+   "mornings_with_output": 0,
+   "mornings": 365,
+   "lines_per_morning": 0.0,
+   "precision_ci95": null
+  },
+  "episodes_overstated": -7,
+  "eur_overstated": 783
+ },
+ {
+  "flow": "If we're more expensive than every competitor and under 60% booked within 30 days, lower to the comp median.",
+  "fenced": {
+   "lines": 213,
+   "episodes": 72,
+   "stay_dates": 68,
+   "mornings_with_output": 152,
+   "mornings": 365,
+   "lines_per_morning": 0.58,
+   "right": 0,
+   "wrong": 43,
+   "sold out": 0,
+   "marginal": 29,
+   "precision": 0.0,
+   "truth_eur": -27062,
+   "proxy_eur": -10002,
+   "proxy_naive_eur": -27130,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 197,
+   "episodes": 49,
+   "stay_dates": 46,
+   "mornings_with_output": 136,
+   "mornings": 365,
+   "lines_per_morning": 0.54,
+   "right": 0,
+   "wrong": 21,
+   "sold out": 0,
+   "marginal": 28,
+   "precision": 0.0,
+   "truth_eur": -19235,
+   "proxy_eur": -8388,
+   "proxy_naive_eur": -20412,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": -23,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": 7827
+ },
+ {
+  "flow": "Raise 5% on any Friday in the next 90 days where we're over 75% booked.",
+  "fenced": {
+   "lines": 345,
+   "episodes": 41,
+   "stay_dates": 41,
+   "mornings_with_output": 241,
+   "mornings": 365,
+   "lines_per_morning": 0.95,
+   "right": 15,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 26,
+   "precision": 0.366,
+   "truth_eur": 4686,
+   "proxy_eur": 148,
+   "proxy_naive_eur": 745,
+   "precision_ci95": [
+    0.22,
+    0.512
+   ]
+  },
+  "naive": {
+   "lines": 200,
+   "episodes": 35,
+   "stay_dates": 35,
+   "mornings_with_output": 179,
+   "mornings": 365,
+   "lines_per_morning": 0.55,
+   "right": 12,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 23,
+   "precision": 0.343,
+   "truth_eur": 2873,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.2,
+    0.514
+   ]
+  },
+  "episodes_overstated": -6,
+  "precision_overstated_pts": -2.3,
+  "eur_overstated": -1813
+ },
+ {
+  "flow": "If we're more than \u20ac35 cheaper than the comp median for a date 1 to 14 days out, raise \u20ac15.",
+  "fenced": {
+   "lines": 40,
+   "episodes": 18,
+   "stay_dates": 18,
+   "mornings_with_output": 40,
+   "mornings": 365,
+   "lines_per_morning": 0.11,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 4,
+   "marginal": 14,
+   "precision": 0.0,
+   "truth_eur": 559,
+   "proxy_eur": 75,
+   "proxy_naive_eur": 1905,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 91,
+   "episodes": 27,
+   "stay_dates": 25,
+   "mornings_with_output": 82,
+   "mornings": 365,
+   "lines_per_morning": 0.25,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 27,
+   "precision": 0.0,
+   "truth_eur": 891,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 338,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": 9,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": 332
+ },
+ {
+  "flow": "Any date in the next 60 days with more than 100 rooms on the books and a rate below \u20ac220: raise by \u20ac20.",
+  "fenced": {
+   "lines": 482,
+   "episodes": 113,
+   "stay_dates": 113,
+   "mornings_with_output": 253,
+   "mornings": 365,
+   "lines_per_morning": 1.32,
+   "right": 31,
+   "wrong": 0,
+   "sold out": 18,
+   "marginal": 64,
+   "precision": 0.274,
+   "truth_eur": 10881,
+   "proxy_eur": 484,
+   "proxy_naive_eur": 1060,
+   "precision_ci95": [
+    0.195,
+    0.354
+   ]
+  },
+  "naive": {
+   "lines": 232,
+   "episodes": 85,
+   "stay_dates": 85,
+   "mornings_with_output": 163,
+   "mornings": 365,
+   "lines_per_morning": 0.64,
+   "right": 1,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 84,
+   "precision": 0.012,
+   "truth_eur": 3551,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.0,
+    0.035
+   ]
+  },
+  "episodes_overstated": -28,
+  "precision_overstated_pts": -26.2,
+  "eur_overstated": -7330
+ },
+ {
+  "flow": "If we have fewer than 5 rooms left for a date 2 or more days out, raise the rate by 20%.",
+  "fenced": {
+   "lines": 419,
+   "episodes": 71,
+   "stay_dates": 71,
+   "mornings_with_output": 213,
+   "mornings": 365,
+   "lines_per_morning": 1.15,
+   "right": 63,
+   "wrong": 0,
+   "sold out": 1,
+   "marginal": 7,
+   "precision": 0.887,
+   "truth_eur": 28895,
+   "proxy_eur": 530,
+   "proxy_naive_eur": 721,
+   "precision_ci95": [
+    0.803,
+    0.958
+   ]
+  },
+  "naive": {
+   "lines": 9,
+   "episodes": 5,
+   "stay_dates": 5,
+   "mornings_with_output": 9,
+   "mornings": 365,
+   "lines_per_morning": 0.02,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 5,
+   "precision": 0.0,
+   "truth_eur": 336,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": -66,
+  "precision_overstated_pts": -88.7,
+  "eur_overstated": -28559
+ },
+ {
+  "flow": "Where we're under 70% on the books 7 to 14 days out and more than \u20ac5 above the comp median, lower by \u20ac15.",
+  "fenced": {
+   "lines": 258,
+   "episodes": 114,
+   "stay_dates": 114,
+   "mornings_with_output": 186,
+   "mornings": 365,
+   "lines_per_morning": 0.71,
+   "right": 0,
+   "wrong": 46,
+   "sold out": 0,
+   "marginal": 68,
+   "precision": 0.0,
+   "truth_eur": -14109,
+   "proxy_eur": -5768,
+   "proxy_naive_eur": -30262,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 223,
+   "episodes": 72,
+   "stay_dates": 72,
+   "mornings_with_output": 166,
+   "mornings": 365,
+   "lines_per_morning": 0.61,
+   "right": 0,
+   "wrong": 39,
+   "sold out": 0,
+   "marginal": 33,
+   "precision": 0.0,
+   "truth_eur": -11855,
+   "proxy_eur": -6780,
+   "proxy_naive_eur": -20752,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": -42,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": 2254
+ },
+ {
+  "flow": "Raise to the highest competitor rate for any night in the next 14 days that's 98% or more on the books.",
+  "fenced": {
+   "lines": 416,
+   "episodes": 81,
+   "stay_dates": 81,
+   "mornings_with_output": 207,
+   "mornings": 365,
+   "lines_per_morning": 1.14,
+   "right": 7,
+   "wrong": 14,
+   "sold out": 33,
+   "marginal": 27,
+   "precision": 0.086,
+   "truth_eur": 1066,
+   "proxy_eur": 90,
+   "proxy_naive_eur": 246,
+   "precision_ci95": [
+    0.037,
+    0.148
+   ]
+  },
+  "naive": {
+   "lines": 18,
+   "episodes": 14,
+   "stay_dates": 14,
+   "mornings_with_output": 18,
+   "mornings": 365,
+   "lines_per_morning": 0.05,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 1,
+   "marginal": 13,
+   "precision": 0.0,
+   "truth_eur": 0,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": -67,
+  "precision_overstated_pts": -8.6,
+  "eur_overstated": -1066
+ },
+ {
+  "flow": "Looking 0 to 45 days ahead, if the cheapest competitor is above our rate and we're over 70% booked, raise by \u20ac10.",
+  "fenced": {
+   "lines": 264,
+   "episodes": 99,
+   "stay_dates": 99,
+   "mornings_with_output": 178,
+   "mornings": 365,
+   "lines_per_morning": 0.72,
+   "right": 2,
+   "wrong": 0,
+   "sold out": 12,
+   "marginal": 85,
+   "precision": 0.02,
+   "truth_eur": 1612,
+   "proxy_eur": 390,
+   "proxy_naive_eur": 5246,
+   "precision_ci95": [
+    0.0,
+    0.051
+   ]
+  },
+  "naive": {
+   "lines": 252,
+   "episodes": 73,
+   "stay_dates": 72,
+   "mornings_with_output": 154,
+   "mornings": 365,
+   "lines_per_morning": 0.69,
+   "right": 8,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 65,
+   "precision": 0.11,
+   "truth_eur": 3540,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 185,
+   "precision_ci95": [
+    0.042,
+    0.181
+   ]
+  },
+  "episodes_overstated": -26,
+  "precision_overstated_pts": 9.0,
+  "eur_overstated": 1928
+ },
+ {
+  "flow": "Dates 10 to 40 days out with pickup over 10 in the past week and occupancy over 60%: raise by \u20ac15.",
+  "fenced": {
+   "lines": 1072,
+   "episodes": 172,
+   "stay_dates": 169,
+   "mornings_with_output": 308,
+   "mornings": 365,
+   "lines_per_morning": 2.94,
+   "right": 76,
+   "wrong": 11,
+   "sold out": 0,
+   "marginal": 85,
+   "precision": 0.442,
+   "truth_eur": 36188,
+   "proxy_eur": 2364,
+   "proxy_naive_eur": 8112,
+   "precision_ci95": [
+    0.371,
+    0.52
+   ]
+  },
+  "naive": {
+   "lines": 428,
+   "episodes": 100,
+   "stay_dates": 100,
+   "mornings_with_output": 222,
+   "mornings": 365,
+   "lines_per_morning": 1.17,
+   "right": 69,
+   "wrong": 2,
+   "sold out": 0,
+   "marginal": 29,
+   "precision": 0.69,
+   "truth_eur": 28930,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 208,
+   "precision_ci95": [
+    0.6,
+    0.78
+   ]
+  },
+  "episodes_overstated": -72,
+  "precision_overstated_pts": 24.8,
+  "eur_overstated": -7258
+ },
+ {
+  "flow": "Lower the rate by 10% for Sunday nights in the next 3 weeks with under 40% on the books.",
+  "fenced": {
+   "lines": 516,
+   "episodes": 50,
+   "stay_dates": 50,
+   "mornings_with_output": 305,
+   "mornings": 365,
+   "lines_per_morning": 1.41,
+   "right": 0,
+   "wrong": 3,
+   "sold out": 0,
+   "marginal": 47,
+   "precision": 0.0,
+   "truth_eur": -993,
+   "proxy_eur": 0,
+   "proxy_naive_eur": -11338,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 702,
+   "episodes": 53,
+   "stay_dates": 53,
+   "mornings_with_output": 348,
+   "mornings": 365,
+   "lines_per_morning": 1.92,
+   "right": 0,
+   "wrong": 4,
+   "sold out": 0,
+   "marginal": 49,
+   "precision": 0.0,
+   "truth_eur": -952,
+   "proxy_eur": 0,
+   "proxy_naive_eur": -11960,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": 3,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": 41
+ },
+ {
+  "flow": "Raise \u20ac5 on any date in the next 90 days where we're between \u20ac1 and \u20ac10 below the comp median.",
+  "fenced": {
+   "lines": 15375,
+   "episodes": 755,
+   "stay_dates": 449,
+   "mornings_with_output": 351,
+   "mornings": 365,
+   "lines_per_morning": 42.12,
+   "right": 103,
+   "wrong": 1,
+   "sold out": 30,
+   "marginal": 621,
+   "precision": 0.136,
+   "truth_eur": 40235,
+   "proxy_eur": 18336,
+   "proxy_naive_eur": 105058,
+   "precision_ci95": [
+    0.105,
+    0.169
+   ]
+  },
+  "naive": {
+   "lines": 10966,
+   "episodes": 625,
+   "stay_dates": 364,
+   "mornings_with_output": 363,
+   "mornings": 365,
+   "lines_per_morning": 30.04,
+   "right": 82,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 543,
+   "precision": 0.131,
+   "truth_eur": 29041,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 2942,
+   "precision_ci95": [
+    0.098,
+    0.168
+   ]
+  },
+  "episodes_overstated": -130,
+  "precision_overstated_pts": -0.5,
+  "eur_overstated": -11194
+ },
+ {
+  "flow": "Any night 0 to 7 days out with over 30 rooms open: lower by \u20ac25.",
+  "fenced": {
+   "lines": 1422,
+   "episodes": 240,
+   "stay_dates": 240,
+   "mornings_with_output": 357,
+   "mornings": 365,
+   "lines_per_morning": 3.9,
+   "right": 0,
+   "wrong": 154,
+   "sold out": 0,
+   "marginal": 86,
+   "precision": 0.0,
+   "truth_eur": -14837,
+   "proxy_eur": -912,
+   "proxy_naive_eur": -61800,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 1803,
+   "episodes": 304,
+   "stay_dates": 304,
+   "mornings_with_output": 363,
+   "mornings": 365,
+   "lines_per_morning": 4.94,
+   "right": 0,
+   "wrong": 210,
+   "sold out": 0,
+   "marginal": 94,
+   "precision": 0.0,
+   "truth_eur": -29369,
+   "proxy_eur": -5912,
+   "proxy_naive_eur": -83075,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": 64,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": -14532
+ },
+ {
+  "flow": "Raise by 12% when on-the-books is at least 20 points ahead of STLY for dates 14 to 60 days out.",
+  "fenced": {
+   "lines": 791,
+   "episodes": 38,
+   "stay_dates": 38,
+   "mornings_with_output": 300,
+   "mornings": 365,
+   "lines_per_morning": 2.17,
+   "right": 25,
+   "wrong": 9,
+   "sold out": 0,
+   "marginal": 4,
+   "precision": 0.658,
+   "truth_eur": 25920,
+   "proxy_eur": 2916,
+   "proxy_naive_eur": 5654,
+   "precision_ci95": [
+    0.5,
+    0.789
+   ]
+  },
+  "naive": {
+   "lines": 551,
+   "episodes": 28,
+   "stay_dates": 28,
+   "mornings_with_output": 298,
+   "mornings": 365,
+   "lines_per_morning": 1.51,
+   "right": 22,
+   "wrong": 4,
+   "sold out": 0,
+   "marginal": 2,
+   "precision": 0.786,
+   "truth_eur": 23818,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.643,
+    0.929
+   ]
+  },
+  "episodes_overstated": -10,
+  "precision_overstated_pts": 12.8,
+  "eur_overstated": -2102
+ },
+ {
+  "flow": "Move to the comp median plus \u20ac10 for Saturdays in the next 30 days where we're more than 90% full and below the median.",
+  "fenced": {
+   "lines": 53,
+   "episodes": 25,
+   "stay_dates": 25,
+   "mornings_with_output": 53,
+   "mornings": 365,
+   "lines_per_morning": 0.15,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 11,
+   "marginal": 14,
+   "precision": 0.0,
+   "truth_eur": 620,
+   "proxy_eur": 60,
+   "proxy_naive_eur": 208,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 36,
+   "episodes": 15,
+   "stay_dates": 15,
+   "mornings_with_output": 36,
+   "mornings": 365,
+   "lines_per_morning": 0.1,
+   "right": 1,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 14,
+   "precision": 0.067,
+   "truth_eur": 1024,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.0,
+    0.2
+   ]
+  },
+  "episodes_overstated": -10,
+  "precision_overstated_pts": 6.7,
+  "eur_overstated": 404
+ },
+ {
+  "flow": "For dates in the next 45 days where the comp median is above \u20ac220 and we're under \u20ac210, raise to \u20ac230.",
+  "fenced": {
+   "lines": 74,
+   "episodes": 25,
+   "stay_dates": 17,
+   "mornings_with_output": 58,
+   "mornings": 365,
+   "lines_per_morning": 0.2,
+   "right": 5,
+   "wrong": 0,
+   "sold out": 2,
+   "marginal": 18,
+   "precision": 0.2,
+   "truth_eur": 4373,
+   "proxy_eur": 1406,
+   "proxy_naive_eur": 7288,
+   "precision_ci95": [
+    0.045,
+    0.364
+   ]
+  },
+  "naive": {
+   "lines": 161,
+   "episodes": 31,
+   "stay_dates": 17,
+   "mornings_with_output": 124,
+   "mornings": 365,
+   "lines_per_morning": 0.44,
+   "right": 16,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 15,
+   "precision": 0.516,
+   "truth_eur": 12896,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.296,
+    0.75
+   ]
+  },
+  "episodes_overstated": 6,
+  "precision_overstated_pts": 31.6,
+  "eur_overstated": 8523
+ },
+ {
+  "flow": "Lower to the cheapest competitor's rate on any date in the next 5 days where we have more than 40 rooms left.",
+  "fenced": {
+   "lines": 589,
+   "episodes": 140,
+   "stay_dates": 140,
+   "mornings_with_output": 270,
+   "mornings": 365,
+   "lines_per_morning": 1.61,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 140,
+   "precision": 0.0,
+   "truth_eur": -385,
+   "proxy_eur": 0,
+   "proxy_naive_eur": -4078,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 840,
+   "episodes": 198,
+   "stay_dates": 198,
+   "mornings_with_output": 312,
+   "mornings": 365,
+   "lines_per_morning": 2.3,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 198,
+   "precision": 0.0,
+   "truth_eur": -400,
+   "proxy_eur": 0,
+   "proxy_naive_eur": -6888,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": 58,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": -15
+ },
+ {
+  "flow": "Raise by \u20ac30 for any date in the next 60 days with pickup above 25 rooms in the last 7 days.",
+  "fenced": {
+   "lines": 264,
+   "episodes": 94,
+   "stay_dates": 92,
+   "mornings_with_output": 174,
+   "mornings": 365,
+   "lines_per_morning": 0.72,
+   "right": 41,
+   "wrong": 14,
+   "sold out": 2,
+   "marginal": 37,
+   "precision": 0.436,
+   "truth_eur": 19348,
+   "proxy_eur": 710,
+   "proxy_naive_eur": 2420,
+   "precision_ci95": [
+    0.333,
+    0.538
+   ]
+  },
+  "naive": {
+   "lines": 287,
+   "episodes": 110,
+   "stay_dates": 110,
+   "mornings_with_output": 178,
+   "mornings": 365,
+   "lines_per_morning": 0.79,
+   "right": 30,
+   "wrong": 5,
+   "sold out": 0,
+   "marginal": 75,
+   "precision": 0.273,
+   "truth_eur": 10824,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 90,
+   "precision_ci95": [
+    0.191,
+    0.355
+   ]
+  },
+  "episodes_overstated": 16,
+  "precision_overstated_pts": -16.3,
+  "eur_overstated": -8524
+ },
+ {
+  "flow": "Thursday nights in the next 90 days: if we're more than 5 rooms ahead of last year and below the comp median by over \u20ac10, raise by \u20ac10.",
+  "fenced": {
+   "lines": 43,
+   "episodes": 23,
+   "stay_dates": 16,
+   "mornings_with_output": 40,
+   "mornings": 365,
+   "lines_per_morning": 0.12,
+   "right": 2,
+   "wrong": 0,
+   "sold out": 1,
+   "marginal": 20,
+   "precision": 0.087,
+   "truth_eur": 833,
+   "proxy_eur": 167,
+   "proxy_naive_eur": 2087,
+   "precision_ci95": [
+    0.0,
+    0.238
+   ]
+  },
+  "naive": {
+   "lines": 153,
+   "episodes": 28,
+   "stay_dates": 20,
+   "mornings_with_output": 133,
+   "mornings": 365,
+   "lines_per_morning": 0.42,
+   "right": 4,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 24,
+   "precision": 0.143,
+   "truth_eur": 2376,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.0,
+    0.32
+   ]
+  },
+  "episodes_overstated": 5,
+  "precision_overstated_pts": 5.6,
+  "eur_overstated": 1543
+ },
+ {
+  "flow": "For dates 3 to 21 days out, if the average competitor rate is more than \u20ac30 above ours and occupancy is over 50%, raise by \u20ac15.",
+  "fenced": {
+   "lines": 1175,
+   "episodes": 110,
+   "stay_dates": 110,
+   "mornings_with_output": 115,
+   "mornings": 365,
+   "lines_per_morning": 3.22,
+   "right": 31,
+   "wrong": 5,
+   "sold out": 3,
+   "marginal": 71,
+   "precision": 0.282,
+   "truth_eur": 13726,
+   "proxy_eur": 780,
+   "proxy_naive_eur": 10042,
+   "precision_ci95": [
+    0.2,
+    0.364
+   ]
+  },
+  "naive": {
+   "lines": 910,
+   "episodes": 103,
+   "stay_dates": 103,
+   "mornings_with_output": 140,
+   "mornings": 365,
+   "lines_per_morning": 2.49,
+   "right": 27,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 76,
+   "precision": 0.262,
+   "truth_eur": 12452,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 612,
+   "precision_ci95": [
+    0.175,
+    0.35
+   ]
+  },
+  "episodes_overstated": -7,
+  "precision_overstated_pts": -2.0,
+  "eur_overstated": -1274
+ },
+ {
+  "flow": "If we're more than 10% above the comp median for a date in the next 14 days with under 80% occupancy, lower to the comp median.",
+  "fenced": {
+   "lines": 103,
+   "episodes": 52,
+   "stay_dates": 52,
+   "mornings_with_output": 93,
+   "mornings": 365,
+   "lines_per_morning": 0.28,
+   "right": 0,
+   "wrong": 35,
+   "sold out": 0,
+   "marginal": 17,
+   "precision": 0.0,
+   "truth_eur": -19558,
+   "proxy_eur": -7234,
+   "proxy_naive_eur": -18630,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "naive": {
+   "lines": 37,
+   "episodes": 16,
+   "stay_dates": 16,
+   "mornings_with_output": 33,
+   "mornings": 365,
+   "lines_per_morning": 0.1,
+   "right": 0,
+   "wrong": 8,
+   "sold out": 0,
+   "marginal": 8,
+   "precision": 0.0,
+   "truth_eur": -3156,
+   "proxy_eur": -1431,
+   "proxy_naive_eur": -5082,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": -36,
+  "precision_overstated_pts": 0.0,
+  "eur_overstated": 16402
+ },
+ {
+  "flow": "For any date in the next 30 days where the hotel is over 90% booked, raise to \u20ac20 above the comp median if we're below that.",
+  "fenced": {
+   "lines": 554,
+   "episodes": 128,
+   "stay_dates": 127,
+   "mornings_with_output": 249,
+   "mornings": 365,
+   "lines_per_morning": 1.52,
+   "right": 22,
+   "wrong": 0,
+   "sold out": 22,
+   "marginal": 84,
+   "precision": 0.172,
+   "truth_eur": 9182,
+   "proxy_eur": 808,
+   "proxy_naive_eur": 1714,
+   "precision_ci95": [
+    0.11,
+    0.239
+   ]
+  },
+  "naive": {
+   "lines": 219,
+   "episodes": 77,
+   "stay_dates": 77,
+   "mornings_with_output": 155,
+   "mornings": 365,
+   "lines_per_morning": 0.6,
+   "right": 15,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 62,
+   "precision": 0.195,
+   "truth_eur": 6348,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.117,
+    0.286
+   ]
+  },
+  "episodes_overstated": -51,
+  "precision_overstated_pts": 2.3,
+  "eur_overstated": -2834
+ },
+ {
+  "flow": "Raise by \u20ac8 when there are between 5 and 15 rooms left, 0 to 21 days out, and we're below the comp median.",
+  "fenced": {
+   "lines": 142,
+   "episodes": 76,
+   "stay_dates": 76,
+   "mornings_with_output": 115,
+   "mornings": 365,
+   "lines_per_morning": 0.39,
+   "right": 2,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 74,
+   "precision": 0.026,
+   "truth_eur": 1696,
+   "proxy_eur": 392,
+   "proxy_naive_eur": 1600,
+   "precision_ci95": [
+    0.0,
+    0.066
+   ]
+  },
+  "naive": {
+   "lines": 258,
+   "episodes": 78,
+   "stay_dates": 78,
+   "mornings_with_output": 159,
+   "mornings": 365,
+   "lines_per_morning": 0.71,
+   "right": 0,
+   "wrong": 0,
+   "sold out": 0,
+   "marginal": 78,
+   "precision": 0.0,
+   "truth_eur": 3569,
+   "proxy_eur": 0,
+   "proxy_naive_eur": 0,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "episodes_overstated": 2,
+  "precision_overstated_pts": -2.6,
+  "eur_overstated": 1873
+ }
+]

@@ -1,0 +1,51 @@
+{
+ "sentence": "Tell me if we're behind last year.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "behind last year",
+   "chosen": "pace_vs_stly_rooms < 0 (otb_rooms below same-time-last-year rooms on the books)",
+   "alternative": "pace_vs_stly_pts < 0 (occupancy-point comparison), since the sentence names neither unit"
+  },
+  {
+   "term": "Tell me",
+   "chosen": "alert_risk, because being behind last year signals weak demand and there is no rate move",
+   "alternative": "alert_opportunity, or a neutral notification with no demand reading"
+  },
+  {
+   "term": "lead window",
+   "chosen": "No window given, so 0 to 90 days",
+   "alternative": "A shorter horizon such as the next 30 days"
+  }
+ ],
+ "rule": {
+  "name": "Behind last year (rooms)",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "const": 0,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "reason": "",
+ "usage": {
+  "input": 96,
+  "output": 688,
+  "cache_read": 3850
+ }
+}

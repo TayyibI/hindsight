@@ -1,0 +1,43 @@
+{
+ "sentence": "Flag as a risk any date in the next 90 days where our rate is above \u20ac220 and we're under 70% booked.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [],
+ "rule": {
+  "name": "Flag high-rate dates under 70% booked (next 90 days)",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "const": 220,
+     "metric": null,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "const": 70,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk",
+   "amount": 0.0,
+   "amount_type": "none",
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 119,
+  "output": 395,
+  "cache_read": 3850
+ }
+}

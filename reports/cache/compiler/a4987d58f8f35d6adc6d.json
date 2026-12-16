@@ -1,0 +1,13 @@
+{
+ "sentence": "Alert me on dates where our final ADR comes in below last year.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "\"Final ADR\" (actual_adr) is the average rate actually achieved, which is only known after checkout, so a 06:00 run cannot evaluate it. There is also no last-year ADR metric available. A knowable alternative is to alert on the current average rate on the books (adr_otb) compared with a fixed EUR amount, or on own_rate versus comp_median. Both are available at 06:00, but they are different conditions from the one you described.",
+ "rule": null,
+ "ambiguities": [],
+ "usage": {
+  "input": 104,
+  "output": 331,
+  "cache_read": 3849
+ }
+}

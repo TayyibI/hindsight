@@ -1,0 +1,13 @@
+{
+ "sentence": "Raise by \u20ac20 wherever total pickup between now and arrival will exceed 30 rooms.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "ambiguities": [],
+ "reason": "The condition depends on \"total pickup between now and arrival\" that \"will exceed 30 rooms\". Pickup still to come is only known after the fact, which is the final_pickup case, and the word \"will\" makes it a forecast of future bookings. This cannot be evaluated at the 06:00 run. I have not substituted pickup_7d (past 7 days) or pace metrics, since those measure different things. If you want a knowable version, you could rephrase it as, for example, \"raise by \u20ac20 where pickup_7d exceeds 30 rooms\" (pickup over the last 7 days, known at 06:00), or \"where pace_vs_stly_rooms is above 30\" for a comparison against last year.",
+ "usage": {
+  "input": 115,
+  "output": 512,
+  "cache_read": 3850
+ }
+}

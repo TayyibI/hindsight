@@ -1,0 +1,13 @@
+{
+ "sentence": "When the rate shop that comes in tomorrow night is higher than our rate, raise today.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "The condition depends on a rate shop that arrives tomorrow night, which a 06:00 run cannot know. Only the latest rate shop already received is available (comp_median, comp_min, comp_mean, comp_max, comp_shop_age_h). A knowable alternative is to use the latest shop: raise the rate when comp_median > own_rate, optionally requiring comp_shop_age_h to be low so the shop is fresh. I did not substitute that, because it changes the meaning of the Flow.",
+ "rule": null,
+ "ambiguities": [],
+ "usage": {
+  "input": 112,
+  "output": 311,
+  "cache_read": 3849
+ }
+}

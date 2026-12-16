@@ -1,0 +1,13 @@
+{
+ "sentence": "Flag dates that will have more than 5 no-shows.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "The number of no-shows a date will have is only known after the night (it falls under future cancellations/no-shows still to come), so a 06:00 run cannot evaluate it. A knowable alternative is to flag dates with high recent cancellations (cxl_7d above a threshold you choose) as an at-risk signal, but that is not the same as predicting no-shows.",
+ "rule": null,
+ "ambiguities": [],
+ "usage": {
+  "input": 102,
+  "output": 258,
+  "cache_read": 3849
+ }
+}

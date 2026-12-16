@@ -1,0 +1,13 @@
+{
+ "sentence": "Raise rates by \u20ac10 on nights that finish above 95% occupancy.",
+ "model": "claude-sonnet-5-5",
+ "status": "refused",
+ "reason": "\"Nights that finish above 95% occupancy\" depends on final_occupancy_pct, which is only known after the night. A 06:00 run cannot know it. A knowable alternative you could use instead is a rule on current occupancy (e.g. otb_pct > 95) or on pace (e.g. pace_vs_stly_pts ahead of last year combined with a high otb_pct), but I have not substituted either one.",
+ "rule": null,
+ "ambiguities": [],
+ "usage": {
+  "input": 108,
+  "output": 291,
+  "cache_read": 3849
+ }
+}

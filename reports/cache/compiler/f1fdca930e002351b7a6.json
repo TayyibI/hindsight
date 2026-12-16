@@ -1,0 +1,52 @@
+{
+ "sentence": "Lower the rate by 10% for Sunday nights in the next 3 weeks with under 40% on the books.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate 10% for Sunday nights with low occupancy",
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "const": 40,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "pct",
+   "amount": 10,
+   "target": null
+  },
+  "min_lead": 0,
+  "max_lead": 21,
+  "stay_dows": [
+   6
+  ]
+ },
+ "ambiguities": [
+  {
+   "term": "next 3 weeks",
+   "chosen": "lead 0 to 21 days",
+   "alternative": "lead 1 to 21 days, excluding tonight"
+  },
+  {
+   "term": "under 40% on the books",
+   "chosen": "otb_pct < 40 (strict)",
+   "alternative": "otb_pct <= 40"
+  },
+  {
+   "term": "Sunday nights",
+   "chosen": "stay_dow 6 (Sunday)",
+   "alternative": "none; Sunday is unambiguous under the weekday convention"
+  }
+ ],
+ "usage": {
+  "input": 119,
+  "output": 409,
+  "cache_read": 3850
+ }
+}

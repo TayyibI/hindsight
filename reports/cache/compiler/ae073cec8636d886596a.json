@@ -1,0 +1,13 @@
+{
+ "sentence": "Raise by 10% on the nights that eventually beat last year's final occupancy.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "ambiguities": [],
+ "reason": "The sentence depends on occupancy the nights \"eventually\" reach, which is final_occupancy_pct and is only known after the night, so a 06:00 run cannot evaluate it. It also needs last year's final occupancy, which is not among the available metrics (stly_otb_pct is last year's occupancy at the same point before arrival, not its final figure). If you want a knowable version, you could instead raise by 10% on nights that are already ahead of last year at this point, e.g. pace_vs_stly_pts >= 0 with the rate move set to a 10% increase. That would be a different rule, so it needs your confirmation before compiling.",
+ "usage": {
+  "input": 110,
+  "output": 482,
+  "cache_read": 3850
+ }
+}

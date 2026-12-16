@@ -1,0 +1,59 @@
+{
+ "sentence": "If we're well below the market close in, go up.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "well below the market",
+   "chosen": "own_rate < 90% of comp_median (more than 10% below the competitor median)",
+   "alternative": "a different percentage or a flat EUR gap, e.g. own_rate < comp_median - X"
+  },
+  {
+   "term": "the market",
+   "chosen": "comp_median",
+   "alternative": "comp_mean or comp_min"
+  },
+  {
+   "term": "close in",
+   "chosen": "lead 0 to 14 days (next two weeks)",
+   "alternative": "a shorter or longer window, e.g. 0 to 7 or 0 to 21 days"
+  },
+  {
+   "term": "go up",
+   "chosen": "raise_rate to comp_median (move the BAR to the market median)",
+   "alternative": "a fixed EUR or percentage increase, which the sentence does not specify"
+  }
+ ],
+ "rule": {
+  "name": "Raise rate when well below market, close in",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "metric": "comp_median",
+     "scale": 0.9,
+     "const": 0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 14,
+  "stay_dows": null,
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "scale": 1.0,
+    "const": 0
+   }
+  }
+ },
+ "usage": {
+  "input": 97,
+  "output": 1020,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "sentence": "Raise by \u20ac10 where pace suggests we'll beat last year: more than 10 rooms ahead of STLY.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise rate when pace is >10 rooms ahead of STLY",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 10,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 10
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 121,
+  "output": 284,
+  "cache_read": 3849
+ }
+}

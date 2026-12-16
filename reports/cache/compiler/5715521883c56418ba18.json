@@ -1,0 +1,24 @@
+{
+ "sentence": "Flag soft dates over the Christmas period.",
+ "model": "claude-haiku-5-5",
+ "status": "unsupported",
+ "rule": null,
+ "reason": "The rule language can select stay dates only by lead time (days until arrival) and by weekday. It has no calendar-date filter, so \"the Christmas period\" cannot be expressed. Two ways to make it runnable: (1) a rule that can select a date range such as 20 Dec to 2 Jan, which the platform would need to support; or (2) a rule limited to a lead-time window that covers the Christmas dates on a given run, which would need to be re-set each year and would not stay correct. \"Soft\" would also need defining, for example otb_pct below stly_otb_pct, or open_rooms high, or pace_vs_stly_pts below a threshold.",
+ "ambiguities": [
+  {
+   "term": "Christmas period",
+   "chosen": "Calendar date range (about 20 Dec to 2 Jan), which the rule language cannot express",
+   "alternative": "A lead-time window that approximates the dates on a given run, which would go stale"
+  },
+  {
+   "term": "soft dates",
+   "chosen": "Not defined, since the sentence gives no metric or threshold",
+   "alternative": "Low occupancy (otb_pct below a threshold) or pace behind last year (pace_vs_stly_pts below 0)"
+  }
+ ],
+ "usage": {
+  "input": 99,
+  "output": 801,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "sentence": "If we're more expensive than every competitor and under 60% booked within 30 days, lower to the comp median.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "more expensive than every competitor",
+   "chosen": "own_rate > comp_max (strictly above the highest competitor rate)",
+   "alternative": "own_rate >= comp_max, which would also fire when tied with the highest competitor"
+  }
+ ],
+ "rule": {
+  "name": "Overpriced and under 60% booked within 30 days: lower to comp median",
+  "conditions": [
+   {
+    "metric": "own_rate",
+    "op": ">",
+    "right": {
+     "metric": "comp_max",
+     "const": 0,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 60,
+     "scale": 1.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "to_metric",
+   "amount": 0,
+   "target": {
+    "metric": "comp_median",
+    "const": 0,
+    "scale": 1.0
+   }
+  },
+  "min_lead": 0,
+  "max_lead": 30,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 117,
+  "output": 650,
+  "cache_read": 3850
+ }
+}

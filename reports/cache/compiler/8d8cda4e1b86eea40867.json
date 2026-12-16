@@ -1,0 +1,47 @@
+{
+ "sentence": "Any night 0 to 7 days out with over 30 rooms open: lower by \u20ac25.",
+ "model": "claude-haiku-5-5",
+ "ambiguities": [
+  {
+   "term": "over 30 rooms open",
+   "chosen": "open_rooms > 30 (strict)",
+   "alternative": "open_rooms >= 30"
+  },
+  {
+   "term": "lower by \u20ac25",
+   "chosen": "lower_rate with abs amount 25",
+   "alternative": "none significant"
+  },
+  {
+   "term": "0 to 7 days out",
+   "chosen": "min_lead 0, max_lead 7 (inclusive)",
+   "alternative": "none; house convention"
+  }
+ ],
+ "rule": {
+  "name": "Lower rate by EUR 25 when 0-7 days out with over 30 rooms open",
+  "conditions": [
+   {
+    "metric": "open_rooms",
+    "op": ">",
+    "right": {
+     "const": 30
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 25,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 7,
+  "stay_dows": null
+ },
+ "status": "ok",
+ "usage": {
+  "input": 112,
+  "output": 376,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "sentence": "For dates in the next 45 days where the comp median is above \u20ac220 and we're under \u20ac210, raise to \u20ac230.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "we're under \u20ac210",
+   "chosen": "own_rate < 210 (our public BAR for the stay date)",
+   "alternative": "adr_otb < 210 (average rate of bookings on the books)"
+  },
+  {
+   "term": "comp median is above \u20ac220",
+   "chosen": "comp_median > 220 (strict)",
+   "alternative": "comp_median >= 220"
+  },
+  {
+   "term": "next 45 days",
+   "chosen": "lead 0 to 45 days",
+   "alternative": "lead 1 to 45 days"
+  }
+ ],
+ "rule": {
+  "name": "Raise to EUR 230 when comp median above 220 and own rate under 210",
+  "conditions": [
+   {
+    "metric": "comp_median",
+    "op": ">",
+    "right": {
+     "const": 220
+    }
+   },
+   {
+    "metric": "own_rate",
+    "op": "<",
+    "right": {
+     "const": 210
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 45,
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "to_metric",
+   "target": {
+    "metric": null,
+    "const": 230,
+    "scale": 1.0
+   }
+  },
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 117,
+  "output": 567,
+  "cache_read": 3850
+ }
+}

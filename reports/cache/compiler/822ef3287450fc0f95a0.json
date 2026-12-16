@@ -1,0 +1,13 @@
+{
+ "sentence": "Raise rates by \u20ac10 on nights that finish above 95% occupancy.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "reason": "The condition \"nights that finish above 95% occupancy\" depends on final_occupancy_pct, which is only known after the night, so a 06:00 run cannot evaluate it. I have not substituted a knowable proxy such as otb_pct above 95%, since that would measure current bookings rather than the final outcome. If you want a rule that runs at 06:00, you could restate it in terms of current pace, for example \"raise rates by \u20ac10 on nights above 95% on the books\" (otb_pct > 95), which the system can evaluate.",
+ "ambiguities": [],
+ "usage": {
+  "input": 108,
+  "output": 334,
+  "cache_read": 3850
+ }
+}

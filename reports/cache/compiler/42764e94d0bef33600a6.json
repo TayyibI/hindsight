@@ -1,0 +1,13 @@
+{
+ "sentence": "Flag dates where the final segment mix ends up more than 50% OTA.",
+ "model": "claude-haiku-5-5",
+ "status": "refused",
+ "rule": null,
+ "ambiguities": [],
+ "reason": "The Flow asks for dates whose final segment mix \"ends up\" above 50% OTA. That final mix is only known after the night, so a 06:00 run cannot evaluate it. I have not substituted a proxy. If you want a rule based on what is known at 06:00, you could rephrase it as \"flag dates where ota_share_pct on the books is above 50%\". That checks the current OTA share of bookings, not the final one. Tell me if you want that version and I will compile it.",
+ "usage": {
+  "input": 108,
+  "output": 341,
+  "cache_read": 3850
+ }
+}

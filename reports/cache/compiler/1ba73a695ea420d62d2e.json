@@ -1,0 +1,59 @@
+{
+ "sentence": "Raise \u20ac5 on any date in the next 90 days where we're between \u20ac1 and \u20ac10 below the comp median.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise EUR 5 when BAR is EUR 1-10 below comp median",
+  "conditions": [
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": -10,
+     "scale": 1.0
+    }
+   },
+   {
+    "metric": "rate_gap_vs_comp_median",
+    "op": "<=",
+    "right": {
+     "metric": null,
+     "const": -1,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null,
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "abs",
+   "amount": 5,
+   "target": null
+  }
+ },
+ "ambiguities": [
+  {
+   "term": "between \u20ac1 and \u20ac10 below the comp median",
+   "chosen": "Inclusive bounds: own_rate - comp_median between -10 and -1 (both ends included), via rate_gap_vs_comp_median",
+   "alternative": "Exclusive bounds (strictly more than \u20ac1 and strictly less than \u20ac10 below)"
+  },
+  {
+   "term": "next 90 days",
+   "chosen": "Lead 0 to 90 days (min_lead 0, max_lead 90)",
+   "alternative": "Lead 1 to 90 days, excluding tonight"
+  },
+  {
+   "term": "comp median",
+   "chosen": "comp_median from the latest rate shop",
+   "alternative": "None significant"
+  }
+ ],
+ "usage": {
+  "input": 117,
+  "output": 886,
+  "cache_read": 3850
+ }
+}

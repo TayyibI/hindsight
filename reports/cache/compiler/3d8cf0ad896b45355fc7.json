@@ -1,0 +1,38 @@
+{
+ "sentence": "Raise by 12% when on-the-books is at least 20 points ahead of STLY for dates 14 to 60 days out.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Raise 12% when OTB 20+ pts ahead of STLY (14-60 days out)",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": ">=",
+    "right": {
+     "metric": null,
+     "const": 20
+    }
+   }
+  ],
+  "action": {
+   "kind": "raise_rate",
+   "amount_type": "pct",
+   "amount": 12
+  },
+  "min_lead": 14,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "ambiguities": [
+  {
+   "term": "at least 20 points ahead",
+   "chosen": "pace_vs_stly_pts >= 20 (occupancy percentage points, non-strict)",
+   "alternative": "pace_vs_stly_rooms >= 20 (20 rooms ahead)"
+  }
+ ],
+ "usage": {
+  "input": 124,
+  "output": 392,
+  "cache_read": 3849
+ }
+}

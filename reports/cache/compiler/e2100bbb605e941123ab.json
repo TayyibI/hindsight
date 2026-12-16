@@ -1,0 +1,48 @@
+{
+ "sentence": "Discount the late dates that are lagging.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Discount lagging close-in dates",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_rooms",
+    "op": "<",
+    "right": {
+     "metric": null,
+     "const": 0,
+     "scale": 1
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 14,
+  "action": {
+   "kind": "lower_rate",
+   "amount_type": "none",
+   "amount": 0
+  }
+ },
+ "ambiguities": [
+  {
+   "term": "late dates",
+   "chosen": "close-in stay dates, 0 to 14 days out",
+   "alternative": "dates far in the future (e.g. 60-90 days out), or a different near-term window such as 0-7 or 0-30 days"
+  },
+  {
+   "term": "lagging",
+   "chosen": "pace behind same time last year in rooms (pace_vs_stly_rooms < 0)",
+   "alternative": "behind last year in occupancy points (pace_vs_stly_pts < 0), low pickup_7d, or low otb_pct"
+  },
+  {
+   "term": "discount",
+   "chosen": "lower_rate proposal with no amount specified (amount_type none)",
+   "alternative": "a fixed EUR or percentage cut, or moving the rate to the comp median"
+  }
+ ],
+ "usage": {
+  "input": 97,
+  "output": 645,
+  "cache_read": 3849
+ }
+}

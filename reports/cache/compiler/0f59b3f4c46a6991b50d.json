@@ -1,0 +1,47 @@
+{
+ "sentence": "If OTA share is under 40% and occupancy is over 80% for a date in the next 60 days, flag it.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "flag it",
+   "chosen": "alert_opportunity (no rate move; condition signals strong demand)",
+   "alternative": "alert_risk, which would treat the flag as a warning rather than a strong-demand signal"
+  },
+  {
+   "term": "occupancy",
+   "chosen": "otb_pct (on-the-books occupancy %), since the sentence uses a percentage",
+   "alternative": "stly_otb_pct or final occupancy, which are not what the sentence describes"
+  }
+ ],
+ "rule": {
+  "name": "Low OTA share, high occupancy alert",
+  "conditions": [
+   {
+    "metric": "ota_share_pct",
+    "op": "<",
+    "right": {
+     "const": 40
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "const": 80
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity"
+  },
+  "min_lead": 0,
+  "max_lead": 60,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 119,
+  "output": 544,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "sentence": "Alert me if same-time-last-year occupancy was above 85% and we're below 70% now.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "alert me",
+   "chosen": "alert_risk, since the condition (last year high, we are well below) signals weak demand",
+   "alternative": "alert_opportunity"
+  },
+  {
+   "term": "now",
+   "chosen": "otb_pct as of the 06:00 run",
+   "alternative": "a different current-occupancy measure such as otb_rooms as a percentage"
+  }
+ ],
+ "rule": {
+  "name": "STLY occupancy high but we are below 70%",
+  "conditions": [
+   {
+    "metric": "stly_otb_pct",
+    "op": ">",
+    "right": {
+     "const": 85
+    }
+   },
+   {
+    "metric": "otb_pct",
+    "op": "<",
+    "right": {
+     "const": 70
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_risk"
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "usage": {
+  "input": 114,
+  "output": 588,
+  "cache_read": 3850
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "sentence": "Raise prices where we're nearly full and the market has moved up.",
+ "model": "claude-haiku-5-5",
+ "status": "unsupported",
+ "rule": null,
+ "reason": "\"The market has moved up\" means a change in competitor rates over time. The available metrics only give a current snapshot of competitor rates (comp_median, comp_min, comp_mean, comp_max); there is no metric for prior competitor rates or their change. Two things would make this compilable: (1) a metric for competitor rate change (e.g. comp_median change over N days), or (2) confirmation that a proxy is acceptable, such as \"own_rate below comp_median\" (rate_gap_vs_comp_median < 0). Also, \"nearly full\" needs a threshold, e.g. otb_pct >= 90, and you should pick the action (raise_rate by EUR X, by X%, or to_metric comp_median).",
+ "ambiguities": [
+  {
+   "term": "the market has moved up",
+   "chosen": "Not compiled: requires a change in competitor rates over time, which no available metric provides",
+   "alternative": "Proxy: own rate sits below the competitor median (rate_gap_vs_comp_median < 0), which is a current-state reading rather than a movement"
+  },
+  {
+   "term": "nearly full",
+   "chosen": "Not set: no threshold given",
+   "alternative": "otb_pct >= 90 (or another % threshold the user specifies)"
+  },
+  {
+   "term": "raise prices",
+   "chosen": "Not set: no amount given",
+   "alternative": "raise_rate by a fixed EUR amount, by a percentage, or to_metric comp_median"
+  }
+ ],
+ "usage": {
+  "input": 104,
+  "output": 930,
+  "cache_read": 3850
+ }
+}

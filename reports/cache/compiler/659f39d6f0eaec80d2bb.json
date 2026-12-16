@@ -1,0 +1,33 @@
+{
+ "sentence": "Lower by \u20ac10 on dates with more than 5 cancellations in the last 7 days.",
+ "model": "claude-sonnet-5-5",
+ "status": "ok",
+ "rule": {
+  "name": "Lower rate on high cancellations",
+  "conditions": [
+   {
+    "metric": "cxl_7d",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "const": 5,
+     "scale": 1
+    }
+   }
+  ],
+  "action": {
+   "kind": "lower_rate",
+   "amount": 10,
+   "amount_type": "abs"
+  },
+  "min_lead": 0,
+  "max_lead": 90,
+  "stay_dows": null
+ },
+ "ambiguities": [],
+ "usage": {
+  "input": 112,
+  "output": 312,
+  "cache_read": 3849
+ }
+}

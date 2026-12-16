@@ -1,0 +1,64 @@
+{
+ "sentence": "Flag dates 7 to 45 days out that are already over 85% on the books.",
+ "status": "ok",
+ "ambiguities": [],
+ "reason": "",
+ "model": "claude-sonnet-5-5",
+ "usage": {
+  "input": 109,
+  "output": 280,
+  "cache_read": 0
+ },
+ "rule": {
+  "name": "High occupancy 7-45 days out",
+  "min_lead": 7,
+  "max_lead": 45,
+  "stay_dows": null,
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "scale": 1.0,
+     "const": 85.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount_type": "none",
+   "amount": 0.0,
+   "target": null
+  }
+ },
+ "rule_text": "For stay dates 7-45 days out: if otb_pct > 85, alert opportunity",
+ "valid": true,
+ "errors": [],
+ "warnings": [],
+ "injected": [],
+ "final_rule": {
+  "name": "High occupancy 7-45 days out",
+  "min_lead": 7,
+  "max_lead": 45,
+  "stay_dows": null,
+  "conditions": [
+   {
+    "metric": "otb_pct",
+    "op": ">",
+    "right": {
+     "metric": null,
+     "scale": 1.0,
+     "const": 85.0
+    }
+   }
+  ],
+  "action": {
+   "kind": "alert_opportunity",
+   "amount_type": "none",
+   "amount": 0.0,
+   "target": null
+  }
+ },
+ "final_text": "For stay dates 7-45 days out: if otb_pct > 85, alert opportunity"
+}

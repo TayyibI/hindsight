@@ -1,0 +1,40 @@
+{
+ "sentence": "Flag dates in the next 120 days where we're below last year's on-the-books percentage by more than 10 points.",
+ "model": "claude-haiku-5-5",
+ "status": "ok",
+ "ambiguities": [
+  {
+   "term": "flag ... below last year's on-the-books percentage by more than 10 points",
+   "chosen": "alert_risk, since the condition signals weak demand",
+   "alternative": "alert_opportunity, which would be the wrong direction for a shortfall"
+  }
+ ],
+ "rule": {
+  "name": "Occupancy pace more than 10 points behind STLY, next 120 days",
+  "conditions": [
+   {
+    "metric": "pace_vs_stly_pts",
+    "op": "<",
+    "right": {
+     "const": -10,
+     "metric": null,
+     "scale": 1.0
+    }
+   }
+  ],
+  "min_lead": 0,
+  "max_lead": 120,
+  "stay_dows": null,
+  "action": {
+   "kind": "alert_risk",
+   "amount_type": "none",
+   "amount": 0.0,
+   "target": null
+  }
+ },
+ "usage": {
+  "input": 119,
+  "output": 528,
+  "cache_read": 3850
+ }
+}
